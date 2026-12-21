@@ -1,0 +1,176 @@
+-- Core of Item Kits: giving a kit, one-time claims, the staff and starter commands.
+-- The paid edition adds server/paid.lua on top of this file.
+
+Kits = { edition = 'free', hooks = {} }
+
+local busy = {}
+
+function Kits.debug(text, ...)
+    if Config.Debug then
+        print(('[gi0rgi0_kits] ' .. text):format(...))
+    end
+end
+
+-- The language a player reads: their own choice (paid edition), else the server's default.
+function Kits.lang(src)
+    if src and src > 0 and Config.PlayerLanguage then
+        local lang = Player(src).state.kitsLang
+        if LanguageExists(lang) then return lang end
+    end
+    return Config.Locale
+end
+
+function Kits.say(src, kind, key, ...)
+    local text = T(Kits.lang(src), key, ...)
+    Bridge.notify(src, text, kind)
+    return text
+end
+
+function Kits.label(src, kitId)
+    local kit = Config.Kits[kitId]
+    return kit and KitText(Kits.lang(src), kit.label, kitId) or tostring(kitId)
+end
+
+-- Runs one claim at a time per player, so two quick requests cannot overlap.
+function Kits.locked(src, fn)
+    if busy[src] then return false, 'busy' end
+    busy[src] = true
+    local ok, a, b, c = pcall(fn)
+    busy[src] = nil
+    if not ok then
+        print(('[gi0rgi0_kits] ^1error: %s^7'):format(a))
+        return false, 'failed'
+    end
+    return a, b, c
+end
+
+AddEventHandler('playerDropped', function()
+    busy[source] = nil
+end)
+
+-- Gives the whole kit to a player, or nothing. Returns true, or false and a reason key.
+function Kits.give(target, kitId, givenBy)
+    local kit = Config.Kits[kitId]
+    local fits, why = Bridge.canCarry(target, kit.items or {})
+    if not fits then
+        return false, why
+    end
+
+    local money = Kits.edition == 'paid' and kit.money or nil
+    if not Bridge.giveAll(target, kit.items, money) then
+        return false, 'failed'
+    end
+
+    for _, hook in ipairs(Kits.hooks) do
+        hook(target, kitId, givenBy)
+    end
+    return true
+end
+
+-- One-time claim: refused if this owner already has the kit.
+function Kits.claimOnce(src, kitId)
+    local owner = Bridge.owner(src, Config.ClaimPer)
+    if not owner then return false, 'not_loaded' end
+
+    -- Checked before space, so a player who already claimed hears that, not "not enough room".
+    if MySQL.scalar.await('SELECT 1 FROM gi0rgi0_kit_claims WHERE owner = ? AND kit = ?', { owner, kitId }) then
+        return false, 'already_claimed'
+    end
+
+    local fits, why = Bridge.canCarry(src, Config.Kits[kitId].items or {})
+    if not fits then return false, why end
+
+    -- The primary key stops a second claim even if two servers or sessions race.
+    local inserted = MySQL.update.await('INSERT IGNORE INTO gi0rgi0_kit_claims (owner, kit) VALUES (?, ?)', { owner, kitId })
+    if inserted == 0 then return false, 'already_claimed' end
+
+    local ok, reason = Kits.give(src, kitId, nil)
+    if not ok then
+        MySQL.update.await('DELETE FROM gi0rgi0_kit_claims WHERE owner = ? AND kit = ?', { owner, kitId })
+        return false, reason
+    end
+    return true
+end
+
+local function checkKits()
+    for id, kit in pairs(Config.Kits) do
+        for _, item in ipairs(kit.items or {}) do
+            if not Bridge.itemExists(item.name) then
+                print(('[gi0rgi0_kits] ^3kit "%s": item "%s" does not exist in your inventory; this kit will fail^7'):format(id, item.name))
+            end
+        end
+    end
+end
+
+MySQL.ready(function()
+    MySQL.query.await([[
+        CREATE TABLE IF NOT EXISTS gi0rgi0_kit_claims (
+            owner VARCHAR(80) NOT NULL,
+            kit VARCHAR(50) NOT NULL,
+            claimed_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+            PRIMARY KEY (owner, kit)
+        )
+    ]])
+    if Kits.onReady then Kits.onReady() end
+
+    local framework, inventory = Bridge.detect()
+    if not framework or not inventory then
+        print('[gi0rgi0_kits] ^1No supported framework or inventory found. Start this resource after Qbox or ESX Legacy.^7')
+        return
+    end
+    print(('[gi0rgi0_kits] ready: %s with %s inventory (%s edition)'):format(framework, inventory, Kits.edition))
+    checkKits()
+end)
+
+RegisterCommand(Config.StaffCommand, function(src, args)
+    -- /givekit [server id] [kit], or /givekit [kit] to give it to yourself.
+    local target, kitId = tonumber(args[1]), args[2]
+    if not target and args[1] and not args[2] and src ~= 0 then
+        target, kitId = src, args[1]
+    end
+    local kit = kitId and Config.Kits[kitId]
+
+    if not kit then
+        return Kits.say(src, 'error', 'unknown_kit', kitId or '')
+    end
+    if not target or not GetPlayerName(target) or not Bridge.isLoaded(target) then
+        return Kits.say(src, 'error', 'unknown_player', args[1] or '')
+    end
+
+    local ok, reason = Kits.give(target, kitId, src)
+    Kits.debug('staff %s gave %s to %s: %s', src, kitId, target, ok and 'ok' or reason)
+
+    if ok then
+        Kits.say(target, 'success', 'claimed', Kits.label(target, kitId))
+        if src ~= target then
+            Kits.say(src, 'success', 'gave_staff', Kits.label(src, kitId), GetPlayerName(target))
+        end
+    else
+        Kits.say(src, 'error', reason, Kits.label(src, kitId))
+    end
+end, true)
+
+if Config.StarterCommand then
+    RegisterCommand(Config.StarterCommand, function(src)
+        if src == 0 then return end
+        local kitId = Config.StarterKit
+        local kit = Config.Kits[kitId]
+        if not kit then
+            return print(('[gi0rgi0_kits] ^1Config.StarterKit "%s" is not in Config.Kits^7'):format(kitId))
+        end
+
+        -- The paid edition checks every rule (jobs, permission, cooldown) through Kits.claim.
+        local claim = Kits.claim or Kits.claimOnce
+        local ok, reason, remaining = Kits.locked(src, function() return claim(src, kitId) end)
+        Kits.debug('%s claim of %s: %s', src, kitId, ok and 'ok' or reason)
+        if reason == 'busy' then return end
+
+        if ok then
+            Kits.say(src, 'success', 'claimed', Kits.label(src, kitId))
+        elseif reason == 'cooldown' then
+            Kits.say(src, 'error', 'cooldown', Kits.label(src, kitId), FormatDuration(Kits.lang(src), remaining))
+        else
+            Kits.say(src, 'error', reason, Kits.label(src, kitId))
+        end
+    end, false)
+end

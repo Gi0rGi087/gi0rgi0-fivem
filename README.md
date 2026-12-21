@@ -1,46 +1,28 @@
-# gi0rgi0_livery — livery showcase
+# Gi0rGi0 FiveM scripts
 
-![Livery Showcase cycling a Sultan RS](media/livery-cycle.gif)
+Free FiveM scripts by Gi0rGi0, one folder per script. Each folder is a ready-to-use resource: copy it into your server's `resources` folder.
 
-Cycles a vehicle's liveries on a timer so everyone nearby sees the same one. For showrooms, car meets and screenshots. Standalone: no framework needed.
+| Script | What it does | Frameworks | Version |
+|---|---|---|---|
+| [Livery Showcase](gi0rgi0_livery) | Cycles a vehicle's liveries on a timer, for showrooms and meet-ups | Standalone | 1.0.0 |
+| [Item Kits](gi0rgi0_kits) | Staff kit command and a one-time starter kit | Qbox, ESX Legacy | 1.1.0 |
 
-Version 1.0.0. Tested in the game on 21 December 2026: FXServer build 38435, txAdmin 8.1.2, CFX Default recipe, GTA V Legacy. Works on ESX, QBCore, Qbox or no framework, because it uses none.
+![Livery Showcase](media/livery/livery-cycle.gif)
 
-## Install
-1. Download this repository (Code, then Download ZIP, or the latest release), unzip it and put the folder in your server's `resources` folder. Rename it to `gi0rgi0_livery` to match the line below.
-2. Add `ensure gi0rgi0_livery` to `server.cfg`.
-3. Restart the server.
+## Download
 
-## Use
-Sit in a vehicle that has more than one livery, then type in chat:
+Each script has its own ZIP on the [Releases](https://github.com/Gi0rGi087/gi0rgi0-fivem/releases) page. You can also download the whole repository (Code, then Download ZIP) and take only the folders you need.
 
-| Command | What it does |
-|---|---|
-| `/liverycycle` | Start with the default timing; type it again to stop |
-| `/liverycycle 8` | Start, changing every 8 seconds |
-| `/liverycycle stop` | Stop |
+## Paid editions
 
-Not every vehicle has several liveries. Tested: `sultanrs` (8), `sanchez` (several), `rumpo` (2: Weazel News and plain). `mule` and `adder` have one, and the command says so.
-
-You can get out; the vehicle keeps cycling. By default it stops when someone next takes the driver's seat, and the vehicle returns to the livery it had before.
-
-## Who can use it
-Staff only by default (FiveM's permission system). txAdmin admins normally already qualify. To allow a group:
-
-    add_ace group.admin command.liverycycle allow
-
-Set `Config.AllowEveryone = true` in `config.lua` to open it to all players.
-
-## Permanent display vehicles
-List them in `Config.DisplayVehicles` in `config.lua`. The script creates them when it starts, locks and holds them in place, cycles them, and removes them when it stops. Needs OneSync. The file has a tested outdoor example; spots inside interiors (such as the car dealership) only work if your server loads that interior.
-
-## Settings
-Everything is in `config.lua`, with a comment on each line: command name, timing, limits, messages. `Config.Debug = true` prints what the script does in the F8 console and the server console, for troubleshooting.
+Some scripts have a paid edition with more features, sold on the Gi0rGi0 store: https://gi0rgi0.tebex.store
 
 ## Support
-Open an issue here, or email gi0rgi087gaming@gmail.com.
+
+Open an issue on GitHub and start the title with the script name, for example `[Kits] ...`, or email gi0rgi087gaming@gmail.com.
 
 ## Licence
-MIT: see `LICENSE`.
+
+MIT for every script in this repository. See `LICENSE`.
 
 This product is not approved, sponsored, or endorsed by Rockstar Games.
