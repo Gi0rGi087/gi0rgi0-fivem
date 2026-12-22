@@ -148,7 +148,7 @@ MySQL.ready(function()
         framework, inventory = Bridge.detect()
     end
     if not framework or not inventory then
-        print('[gi0rgi0_kits] ^1No supported framework or inventory found. This script needs Qbox or ESX Legacy.^7')
+        print('[gi0rgi0_kits] ^1No supported framework or inventory found. This script needs Qbox, QBCore or ESX Legacy.^7')
         return
     end
     print(('[gi0rgi0_kits] ready: %s with %s inventory (%s edition)'):format(framework, inventory, Kits.edition))

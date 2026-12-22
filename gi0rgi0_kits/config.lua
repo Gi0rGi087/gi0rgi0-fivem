@@ -20,12 +20,12 @@ Config.StarterKit = 'starter'
 --   add_ace group.admin command.givekit allow
 Config.StaffCommand = 'givekit'
 
--- Kits. Item names must exist in your inventory (ox_inventory: data/items.lua; ESX: the items table).
+-- Kits. Item names must exist in your inventory (ox_inventory: data/items.lua; QBCore: qb-core/shared/items.lua; ESX: the items table).
 Config.Kits = {
     starter = {
         label = 'Starter kit',
         items = {
-            { name = 'water', count = 3 },
+            { name = 'phone', count = 1 },
             { name = 'bandage', count = 2 },
         },
     },

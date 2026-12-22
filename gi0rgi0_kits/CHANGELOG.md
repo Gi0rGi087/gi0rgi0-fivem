@@ -1,5 +1,33 @@
 # Changelog
 
+## 1.2.0 (22 December 2026)
+
+Both editions:
+- New: QBCore, with its own inventory (qb-inventory) or with ox_inventory.
+- Fixed: with ox_inventory, a kit that failed halfway could take back the player's own copy of something that does not stack, such as a weapon with attachments, and leave the new one. The script now takes back exactly what it gave. This was rare, because it checks for room first.
+- The example kits only use items that every framework has.
+
+Paid edition:
+- The NPC also works with qb-target.
+
+## 1.1.3 (22 December 2026)
+
+Paid edition only; nothing changed in the free edition.
+
+- The message after a claim now has its own place at the bottom of the menu. Before, it pushed the menu apart for four seconds, and buttons moved away under the mouse.
+- The "Press E" prompt at the NPC, used on servers without ox_target, costs the player's game less.
+
+## 1.1.2 (22 December 2026)
+
+Paid edition only; nothing changed in the free edition.
+
+- The claim menu now works with the mouse as well as the keyboard: a cursor appears, and kits, the language list and the close button can be clicked.
+- The menu keeps its size relative to the screen; it was small on 1440p and 4K.
+- The menu no longer opens on top of GTA's pause menu.
+- The NPC wears the same clothes for every player.
+- The example kits come translated into all four languages.
+- README: what happens when you change the menu key after players have joined.
+
 ## 1.1.1 (22 December 2026)
 
 Update if you run ESX.
