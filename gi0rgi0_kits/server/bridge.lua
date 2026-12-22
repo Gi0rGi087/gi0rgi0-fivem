@@ -5,10 +5,15 @@
 Bridge = {}
 
 local framework, inventory
-local ESX
+local ESX, fetchedAt
 
 local function started(name)
     return GetResourceState(name) == 'started'
+end
+
+-- ESX hands other resources a copy of itself: its functions stay live, its item list does not.
+local function fetchESX()
+    ESX, fetchedAt = exports['es_extended']:getSharedObject(), GetGameTimer()
 end
 
 function Bridge.detect()
@@ -16,7 +21,7 @@ function Bridge.detect()
         framework = 'qbox'
     elseif started('es_extended') then
         framework = 'esx'
-        ESX = exports['es_extended']:getSharedObject()
+        fetchESX()
     end
 
     if started('ox_inventory') then
@@ -28,10 +33,19 @@ function Bridge.detect()
     return framework, inventory
 end
 
+-- False while ESX is still reading its items from the database, just after a server start.
+function Bridge.itemsReady()
+    if inventory ~= 'esx' or next(ESX.Items) then return true end
+    fetchESX()
+    return next(ESX.Items) ~= nil
+end
+
 -- The owner a claim is recorded against: the character, or the Rockstar licence.
 function Bridge.owner(src, per)
     if per == 'account' then
-        return GetPlayerIdentifierByType(src, 'license')
+        -- Without its "license:" prefix: ESX 1.7 to 1.10 cut columns named "owner" to 46 characters.
+        local licence = GetPlayerIdentifierByType(src, 'license')
+        return licence and (licence:gsub('^license:', ''))
     end
 
     if framework == 'qbox' then
@@ -69,6 +83,8 @@ local function itemData(name)
     if inventory == 'ox' then
         return exports.ox_inventory:Items(name)
     elseif inventory == 'esx' then
+        -- Not in our copy: staff may have added the item since. Look again, at most every 5 seconds.
+        if not ESX.Items[name] and GetGameTimer() - fetchedAt > 5000 then fetchESX() end
         return ESX.Items[name]
     end
 end
@@ -108,12 +124,24 @@ function Bridge.canCarry(src, items)
     return true
 end
 
+-- Both adders return true, or false and a reason key when they know it.
 local function addOne(src, name, count)
     if inventory == 'ox' then
-        return exports.ox_inventory:AddItem(src, name, count) == true
+        local added, why = exports.ox_inventory:AddItem(src, name, count)
+        return added == true, why == 'inventory_full' and 'no_room' or nil
     elseif inventory == 'esx' then
         local xPlayer = ESX.GetPlayerFromId(src)
-        return xPlayer ~= nil and xPlayer.addInventoryItem(name, count) == true
+        if not xPlayer then return false end
+        -- ESX before 1.15 does not say whether it added the item, so count what the player holds.
+        local function held()
+            local item = xPlayer.getInventoryItem(name)
+            return item and item.count or 0
+        end
+        local before = held()
+        xPlayer.addInventoryItem(name, count)
+        local gained = held() - before
+        if gained >= count then return true end
+        if gained > 0 then xPlayer.removeInventoryItem(name, gained) end
     end
     return false
 end
@@ -127,18 +155,32 @@ local function removeOne(src, name, count)
     end
 end
 
+-- With ox_inventory, cash is normally an item and takes a slot (its inventory:accounts setting).
+local function cashIsItem()
+    if inventory ~= 'ox' then return false end
+    for _, name in ipairs(json.decode(GetConvar('inventory:accounts', '["money"]')) or {}) do
+        if name == 'money' then return true end
+    end
+    return false
+end
+
 -- account: 'cash' or 'bank'
 local esxAccount = { cash = 'money', bank = 'bank' }
 
 function Bridge.addMoney(src, account, amount)
+    -- The framework does not say when the cash found no free slot, so look before adding it.
+    if account == 'cash' and cashIsItem() and not exports.ox_inventory:CanCarryItem(src, 'money', amount) then
+        return false, 'no_room'
+    end
+
     if framework == 'qbox' then
         return exports.qbx_core:AddMoney(src, account, amount, 'gi0rgi0_kits') == true
     elseif framework == 'esx' then
         local xPlayer = ESX.GetPlayerFromId(src)
         local name = esxAccount[account]
         if not xPlayer or not name or not xPlayer.getAccount(name) then return false end
-        xPlayer.addAccountMoney(name, amount, 'gi0rgi0_kits')
-        return true
+        -- Old ESX versions return nothing here; ESX 1.16 returns false when it refuses.
+        return xPlayer.addAccountMoney(name, amount, 'gi0rgi0_kits') ~= false
     end
     return false
 end
@@ -154,27 +196,37 @@ function Bridge.removeMoney(src, account, amount)
 end
 
 -- Gives every item (and money, if any) or none: on any failure, what was already given is taken back.
+-- Returns true, or false and a reason key.
 function Bridge.giveAll(src, items, money)
     local given, paid = {}, {}
 
-    local function undo()
-        for _, back in ipairs(given) do removeOne(src, back.name, back.count) end
-        for _, back in ipairs(paid) do Bridge.removeMoney(src, back.account, back.amount) end
-        return false
+    -- pcall: an error inside the framework counts as a failure, so the undo still runs.
+    local function try(add, ...)
+        local ok, added, why = pcall(add, src, ...)
+        if not ok then
+            print(('[gi0rgi0_kits] ^1%s^7'):format(added))
+            return false
+        end
+        return added, why
     end
 
-    -- pcall: an error inside the framework counts as a failure, so the undo still runs.
+    local function undo(why)
+        for _, back in ipairs(given) do removeOne(src, back.name, back.count) end
+        for _, back in ipairs(paid) do Bridge.removeMoney(src, back.account, back.amount) end
+        return false, why or 'failed'
+    end
+
     for _, item in ipairs(items or {}) do
-        local ok, added = pcall(addOne, src, item.name, item.count)
-        if not ok or not added then return undo() end
+        local added, why = try(addOne, item.name, item.count)
+        if not added then return undo(why) end
         given[#given + 1] = item
     end
 
     for _, account in ipairs({ 'cash', 'bank' }) do
-        local amount = money and tonumber(money[account])
-        if amount and amount > 0 then
-            local ok, added = pcall(Bridge.addMoney, src, account, amount)
-            if not ok or not added then return undo() end
+        local amount = money and money[account]
+        if amount then
+            local added, why = try(Bridge.addMoney, account, amount)
+            if not added then return undo(why) end
             paid[#paid + 1] = { account = account, amount = amount }
         end
     end

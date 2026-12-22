@@ -2,9 +2,9 @@
 
 Give players bundles of items in one go. Staff hand out any kit with a command, and every player can claim one starter kit, once.
 
-Works on **Qbox** and **ESX Legacy**, with **ox_inventory** or **ESX's own inventory**. The script finds which one your server runs.
+Works on **Qbox** and **ESX Legacy**, with **ox_inventory** or **ESX's own inventory**. The script finds which one your server runs. QBCore is not supported.
 
-![Staff giving a kit](../media/kits/kits-staff-give.jpg)
+![Staff giving a kit](https://raw.githubusercontent.com/Gi0rGi087/gi0rgi0-fivem/main/media/kits/kits-staff-give.jpg)
 
 ## Features
 
@@ -13,7 +13,7 @@ Works on **Qbox** and **ESX Legacy**, with **ox_inventory** or **ESX's own inven
 - All or nothing: the script checks that every item fits before giving any, and takes back what it gave if one item fails.
 - No double claims: the claim is saved in the database before the items are given, so two quick commands cannot claim twice.
 - Clear messages: wrong kit name, unknown player, full inventory, already claimed.
-- Typos caught at start: the server console names any kit item your inventory does not have.
+- Mistakes named at start: the server console says which kit has an unknown item or a wrong count.
 - Server-side only: no client script, nothing runs while nobody uses a command.
 
 ## Requirements
@@ -24,7 +24,7 @@ Works on **Qbox** and **ESX Legacy**, with **ox_inventory** or **ESX's own inven
 
 ## Install
 
-1. Download `gi0rgi0_kits-1.1.0-free.zip` from the [Releases](https://github.com/Gi0rGi087/gi0rgi0-fivem/releases) page (or Code, then Download ZIP, and take the `gi0rgi0_kits` folder), and put the `gi0rgi0_kits` folder in your `resources` folder.
+1. Download the newest Item Kits ZIP from the [Releases](https://github.com/Gi0rGi087/gi0rgi0-fivem/releases) page or from https://gi0rgi0.tebex.store, and put its `gi0rgi0_kits` folder in your `resources` folder.
 2. In `server.cfg`, start it after your framework and inventory:
    ```
    ensure gi0rgi0_kits
@@ -61,16 +61,23 @@ Config.Kits = {
 ## Good to know
 
 - ESX's default carry limit is 24 kg (Qbox: 85 kg). A large kit can be refused on ESX with "not enough room" where it fits on Qbox.
+- With ox_inventory, weapons are items like any other: `{ name = 'WEAPON_NIGHTSTICK', count = 1 }`. ESX's own inventory keeps weapons apart from items, so kits cannot hold them there.
+- `/givekit` does not use up a player's own claim: they can still claim the same kit themselves.
+- With `Config.ClaimPer = 'character'`, a player who deletes a character and makes a new one can claim the starter kit again. If your players can delete characters, `'account'` stops that.
 - To let a player claim again, delete their row in `gi0rgi0_kit_claims`.
 
 ## Tested
 
-21 December 2026, FXServer build 38435, txAdmin 8.1.2, GTA V Legacy:
+22 December 2026, with a player in the game, on FXServer build 38435 and GTA V Legacy:
 
 - Qbox (qbx_core 1.24.1) with ox_inventory 2.48.3
-- ESX Legacy 1.16.3 with esx_inventory 1.16.3
+- ESX Legacy 1.16.3 with ox_inventory 2.48.3
+- ESX Legacy 1.16.3 with ESX's own inventory
+- ESX Legacy 1.10.10 with ESX's own inventory
 
-Not yet tested: QBCore, ESX with ox_inventory.
+Every ESX Legacy release from 1.3 to 1.16.4 also passes our automated tests.
+
+Not tested: GTA V Enhanced, and two real players claiming at the same moment (the automated tests cover that one).
 
 ## Support
 

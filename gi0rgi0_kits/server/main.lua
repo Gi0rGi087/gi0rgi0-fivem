@@ -3,7 +3,7 @@
 
 Kits = { edition = 'free', hooks = {} }
 
-local busy = {}
+local busy, last = {}, {}
 
 function Kits.debug(text, ...)
     if Config.Debug then
@@ -31,10 +31,11 @@ function Kits.label(src, kitId)
     return kit and KitText(Kits.lang(src), kit.label, kitId) or tostring(kitId)
 end
 
--- Runs one claim at a time per player, so two quick requests cannot overlap.
+-- Runs one claim at a time per player, and at most two a second, so quick requests can neither overlap nor pile up.
 function Kits.locked(src, fn)
-    if busy[src] then return false, 'busy' end
-    busy[src] = true
+    local now = GetGameTimer()
+    if busy[src] or (last[src] and now - last[src] < 500) then return false, 'busy' end
+    busy[src], last[src] = true, now
     local ok, a, b, c = pcall(fn)
     busy[src] = nil
     if not ok then
@@ -45,20 +46,26 @@ function Kits.locked(src, fn)
 end
 
 AddEventHandler('playerDropped', function()
-    busy[source] = nil
+    busy[source], last[source] = nil, nil
 end)
+
+-- True if the kit is set up correctly and all its items fit; else false and a reason key.
+function Kits.fits(src, kit)
+    if kit.broken then return false, 'bad_item' end
+    return Bridge.canCarry(src, kit.items or {})
+end
 
 -- Gives the whole kit to a player, or nothing. Returns true, or false and a reason key.
 function Kits.give(target, kitId, givenBy)
     local kit = Config.Kits[kitId]
-    local fits, why = Bridge.canCarry(target, kit.items or {})
+    local fits, why = Kits.fits(target, kit)
     if not fits then
         return false, why
     end
 
-    local money = Kits.edition == 'paid' and kit.money or nil
-    if not Bridge.giveAll(target, kit.items, money) then
-        return false, 'failed'
+    local given, reason = Bridge.giveAll(target, kit.items, Kits.edition == 'paid' and kit.money or nil)
+    if not given then
+        return false, reason
     end
 
     for _, hook in ipairs(Kits.hooks) do
@@ -77,7 +84,7 @@ function Kits.claimOnce(src, kitId)
         return false, 'already_claimed'
     end
 
-    local fits, why = Bridge.canCarry(src, Config.Kits[kitId].items or {})
+    local fits, why = Kits.fits(src, Config.Kits[kitId])
     if not fits then return false, why end
 
     -- The primary key stops a second claim even if two servers or sessions race.
@@ -92,13 +99,32 @@ function Kits.claimOnce(src, kitId)
     return true
 end
 
+function Kits.isWhole(number)
+    return type(number) == 'number' and number >= 1 and number % 1 == 0
+end
+
+-- Names every mistake in Config.Kits in the console, and marks a kit that cannot be given as broken.
 local function checkKits()
     for id, kit in pairs(Config.Kits) do
+        local function warn(text, ...)
+            print(('[gi0rgi0_kits] ^3kit "%s": %s^7'):format(id, text:format(...)))
+        end
+
         for _, item in ipairs(kit.items or {}) do
+            if item.count == nil then item.count = 1 end
+            if not Kits.isWhole(item.count) then
+                kit.broken = true
+                warn('the count of "%s" must be a whole number, 1 or more', item.name)
+            end
             if not Bridge.itemExists(item.name) then
-                print(('[gi0rgi0_kits] ^3kit "%s": item "%s" does not exist in your inventory; this kit will fail^7'):format(id, item.name))
+                warn('item "%s" does not exist in your inventory; this kit will fail', item.name)
             end
         end
+        if Kits.checkRules then Kits.checkRules(kit, warn) end
+    end
+
+    if Config.StarterCommand and not Config.Kits[Config.StarterKit] then
+        print(('[gi0rgi0_kits] ^3Config.StarterKit is "%s", which is not in Config.Kits^7'):format(Config.StarterKit))
     end
 end
 
@@ -113,9 +139,16 @@ MySQL.ready(function()
     ]])
     if Kits.onReady then Kits.onReady() end
 
+    -- Waits up to a minute for a framework that starts after this resource, then for its items.
     local framework, inventory = Bridge.detect()
+    local waited = 0
+    while waited < 60 and not (framework and inventory and Bridge.itemsReady()) do
+        Wait(1000)
+        waited = waited + 1
+        framework, inventory = Bridge.detect()
+    end
     if not framework or not inventory then
-        print('[gi0rgi0_kits] ^1No supported framework or inventory found. Start this resource after Qbox or ESX Legacy.^7')
+        print('[gi0rgi0_kits] ^1No supported framework or inventory found. This script needs Qbox or ESX Legacy.^7')
         return
     end
     print(('[gi0rgi0_kits] ready: %s with %s inventory (%s edition)'):format(framework, inventory, Kits.edition))
@@ -154,9 +187,8 @@ if Config.StarterCommand then
     RegisterCommand(Config.StarterCommand, function(src)
         if src == 0 then return end
         local kitId = Config.StarterKit
-        local kit = Config.Kits[kitId]
-        if not kit then
-            return print(('[gi0rgi0_kits] ^1Config.StarterKit "%s" is not in Config.Kits^7'):format(kitId))
+        if not Config.Kits[kitId] then
+            return Kits.say(src, 'error', 'unknown_kit', kitId)
         end
 
         -- The paid edition checks every rule (jobs, permission, cooldown) through Kits.claim.
