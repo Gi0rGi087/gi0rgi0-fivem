@@ -1,0 +1,41 @@
+/* A road sign of San Andreas: orange for what is temporary, red for stop, green for go, numbers in amber LEDs on black.
+   The typeface is Overpass, drawn after the one on American highway signs. All sizes in vh, so the sign takes the same share of every screen. */
+@font-face { font-family: Overpass; font-weight: 700; src: url(overpass-latin-700-normal.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: Overpass; font-weight: 700; src: url(overpass-latin-ext-700-normal.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1E00-1E9F, U+1EF2-1EFF, U+20A0-20AB, U+20AD-20C0, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: Overpass; font-weight: 700; src: url(overpass-cyrillic-700-normal.woff2) format('woff2'); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+
+:root { --orange: #f28a1c; --red: #b3202c; --green: #0b6b4a; --black: #0c0b09; --white: #f6f4ee; }
+* { margin: 0; box-sizing: border-box; }
+html, body { height: 100%; overflow: hidden; background: transparent; font: 700 2vh/1.2 Overpass, 'Segoe UI', sans-serif; user-select: none; }
+
+#sign { position: absolute; left: 50%; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: .5vh; }
+#sign[data-form=''] { display: none; }
+
+/* The border of a road sign lies a little inside the edge. */
+#plate, #plaque { background: var(--orange); color: var(--black); border-radius: 1vh; box-shadow: inset 0 0 0 .3vh var(--orange), inset 0 0 0 .55vh currentColor, 0 .2vh 1vh #0006; }
+#plate { display: flex; align-items: center; gap: 1.2vh; padding: 1.3vh 2vh; font-size: 3vh; line-height: 1.1; white-space: nowrap; }
+#plaque { padding: .95vh 1.6vh .85vh; font-size: 2vh; line-height: 1.1; border-radius: .7vh; white-space: nowrap; }
+#plaque:empty, #unit:empty, #led[hidden] { display: none; }
+#words, #unit { position: relative; top: .12em; }      /* Overpass sits high on its line */
+#led { display: block; border-radius: .5vh; }
+
+/* The quiet clock: only the numbers and one word. */
+[data-form=clock] #plate { gap: .9vh; padding: .5vh .6vh .5vh 1.2vh; background: var(--black); color: var(--white); box-shadow: 0 .1vh .8vh #0008; font-size: 1.8vh; border-radius: .7vh; }
+[data-form=clock] #plaque { font-size: 1.8vh; }
+
+[data-form=last] #plate, [data-form=final] #plate { gap: 1.8vh; padding: 1.4vh 1.6vh 1.4vh 2.6vh; font-size: 3.8vh; border-radius: 1.3vh; }
+[data-form=final].words-only #plate { padding: 1.8vh 2.6vh; }
+[data-form=last] #plaque, [data-form=final] #plaque { font-size: 2.2vh; }
+[data-form=final] #plate, [data-form=final] #plaque { --orange: var(--red); color: var(--white); }
+[data-form=cancelled] #plate { --orange: var(--green); color: var(--white); padding: 1.6vh 2.6vh; }
+
+/* A sentence of txAdmin in a language that we do not have. */
+.sentence #plate { max-width: 74vh; white-space: normal; font-size: 2.3vh; line-height: 1.3; text-align: center; padding: 1.6vh 2.4vh; }
+
+@keyframes up { from { opacity: 0; transform: translateY(-1.2vh); } }
+#plate, #plaque { animation: up .25s ease-out; }
+@media (prefers-reduced-motion: reduce) { #plate, #plaque { animation: none; } }
+
+#night { position: absolute; inset: 0; background: #000; opacity: 0; visibility: hidden; transition: opacity .8s, visibility 0s .8s; display: grid; place-items: center; }
+#night.on { opacity: 1; visibility: visible; transition: opacity 3s linear; }
+#bye { color: var(--white); font-size: 3.4vh; }

@@ -7,8 +7,11 @@ Free FiveM scripts by Gi0rGi0, one folder per script. Each folder is a ready-to-
 | [Livery Showcase](gi0rgi0_livery) | Cycles a vehicle's liveries on a timer, for showrooms and meet-ups | Standalone | 1.0.0 |
 | [Item Kits](gi0rgi0_kits) | Staff kit command and a one-time starter kit | Qbox, QBCore, ESX Legacy | 1.2.0 |
 | [Car Meet](gi0rgi0_carmeet) | A complete car meet with one command, and its 34 objects for your own map | Standalone | 1.0.0 |
+| [Restart Clock](gi0rgi0_restart) | A live countdown before a server restart, which also says when it is cancelled | Standalone, for txAdmin | 1.0.0 |
 
 ![Car Meet at night](media/carmeet/meet-night.jpg)
+
+![Restart Clock in the last minute](media/restart/last-minute.jpg)
 
 ![Livery Showcase](media/livery/livery-cycle.gif)
 
