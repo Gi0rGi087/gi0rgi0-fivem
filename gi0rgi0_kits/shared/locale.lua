@@ -1,10 +1,19 @@
 -- Text lookup. Each file in locales/ fills Locales['<code>'].
 Locales = Locales or {}
 
+-- Texts that are newer than 1.2.0, for servers that keep their own locales/en.lua from before.
+local added = {
+    dead = 'You cannot claim the %s while you are dead or down.',
+    handcuffed = 'You cannot claim the %s while you are handcuffed.',
+    menu_only_for = 'Only for: %s',
+    menu_or_higher = '%s (%s or higher)',
+    menu_grade = 'grade %s',
+}
+
 -- T(lang, key, ...) returns the text in that language, falling back to the default language, then English.
 function T(lang, key, ...)
     local list = Locales[lang] or Locales[Config.Locale] or Locales.en or {}
-    local text = list[key] or (Locales[Config.Locale] or {})[key] or (Locales.en or {})[key] or key
+    local text = list[key] or (Locales[Config.Locale] or {})[key] or (Locales.en or {})[key] or added[key] or key
     if select('#', ...) > 0 then
         return text:format(...)
     end

@@ -99,6 +99,17 @@ function Kits.claimOnce(src, kitId)
     return true
 end
 
+-- A player claims a kit: by command, or from the menu of the paid edition. /givekit does not come through here.
+function Kits.tryClaim(src, kitId)
+    return Kits.locked(src, function()
+        -- An owner's own bridge.lua from before 1.3.0 cannot answer these two.
+        if not Config.ClaimWhileDead and Bridge.isDown and Bridge.isDown(src) then return false, 'dead' end
+        if not Config.ClaimWhileHandcuffed and Bridge.isHandcuffed and Bridge.isHandcuffed(src) then return false, 'handcuffed' end
+        -- The paid edition checks every rule (jobs, permission, cooldown) through Kits.claim.
+        return (Kits.claim or Kits.claimOnce)(src, kitId)
+    end)
+end
+
 function Kits.isWhole(number)
     return type(number) == 'number' and number >= 1 and number % 1 == 0
 end
@@ -191,9 +202,7 @@ if Config.StarterCommand then
             return Kits.say(src, 'error', 'unknown_kit', kitId)
         end
 
-        -- The paid edition checks every rule (jobs, permission, cooldown) through Kits.claim.
-        local claim = Kits.claim or Kits.claimOnce
-        local ok, reason, remaining = Kits.locked(src, function() return claim(src, kitId) end)
+        local ok, reason, remaining = Kits.tryClaim(src, kitId)
         Kits.debug('%s claim of %s: %s', src, kitId, ok and 'ok' or reason)
         if reason == 'busy' then return end
 

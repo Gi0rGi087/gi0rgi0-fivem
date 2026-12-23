@@ -1,5 +1,22 @@
 # Changelog
 
+## 1.3.0 (23 December 2026)
+
+Your `config.lua`, your language files and your data keep working without a change.
+
+Both editions:
+- New: a player who is dead, in last stand or handcuffed cannot claim a kit. `Config.ClaimWhileDead = true` and `Config.ClaimWhileHandcuffed = true` allow it. Staff can always give one.
+
+Paid edition:
+- New: the menu shows a picture of every item. It finds them in ox_inventory, qb-inventory and esx_inventory; for another inventory, set `Config.Menu.images`. An item without a picture gets a plain drawing.
+- New: a locked kit says why, for example "Only for: LSPD (Sergeant or higher)" or "Only for: VIP". `aceLabel` in a kit gives a permission the name you want.
+- The menu has a new look. It no longer moves when it opens, when a kit is claimed or when the language changes.
+- The VIP example kit gives a radio and bandages, and no money. Rockstar's license agreement forbids selling in-game money, and many servers sell VIP.
+- Fixed: after quick changes of the language the menu could end in the wrong one, and after closing and opening it quickly it could stay empty.
+- Fixed: one wrong `jobs` line left the whole menu empty.
+- Fixed: a click could get lost when the list was updated at the same moment.
+- New texts in `locales/`: a language file of your own shows them in English until you add them.
+
 ## 1.2.0 (22 December 2026)
 
 Both editions:

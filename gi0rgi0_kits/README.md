@@ -14,6 +14,7 @@ See it: [the starter kit in the game](https://youtu.be/7vTVSOqdpBA).
 - `/starterkit`: a player claims the starter kit once. By default once per character; one setting makes it once per account.
 - All or nothing: the script checks that every item fits before giving any, and takes back what it gave if one item fails.
 - No double claims: the claim is saved in the database before the items are given, so two quick commands cannot claim twice.
+- No claims while dead, in last stand or handcuffed: checked on the server, with one setting for each. Staff can always give a kit.
 - Clear messages: wrong kit name, unknown player, full inventory, already claimed.
 - Mistakes named at start: the server console says which kit has an unknown item or a wrong count.
 - Server-side only: no client script, nothing runs while nobody uses a command.
@@ -59,7 +60,22 @@ Config.Kits = {
 - Item names must exist in your inventory: `ox_inventory/data/items.lua`, `qb-core/shared/items.lua`, or ESX's `items` database table. They differ: water is `water` on ox_inventory and ESX, and `water_bottle` on QBCore.
 - `Config.ClaimPer = 'character'` or `'account'`.
 - `Config.StarterCommand = false` turns the player claim off.
+- `Config.ClaimWhileDead` and `Config.ClaimWhileHandcuffed`: `true` lets dead or handcuffed players claim (see below).
 - Every message is in `locales/en.lua`, to reword or translate.
+
+## Dead, in last stand or handcuffed
+
+Such a player cannot claim a kit, unless you allow it. The script asks what your server already knows:
+
+- **Qbox and QBCore** keep all three with the character (`isdead`, `inlaststand`, `ishandcuffed`).
+- **ESX, dead**: esx_ambulancejob (since May 2025) and esx_death set the state `isDead`, ars_ambulancejob sets `dead`. With an older one, the script looks for a body without health.
+- **ESX, handcuffed**: esx_policejob uses the game's own handcuffs, and the script asks the game.
+
+If nothing says that a player is dead or handcuffed, they can claim. For another medical or police script, adapt `Bridge.isDown` and `Bridge.isHandcuffed` in `server/bridge.lua`.
+
+## Update from an older version
+
+Replace the folder, then put your own `config.lua` and `locales/en.lua` back. New settings have a default, and new texts come by themselves. If you changed `server/bridge.lua`, copy your changes into the new one: with the old file there is no check for dead or handcuffed players. The database stays as it is.
 
 ## Good to know
 
@@ -72,7 +88,7 @@ Config.Kits = {
 
 ## Tested
 
-22 December 2026, with a player in the game, on FXServer build 38435 and GTA V Legacy:
+Version 1.3.0, on 23 December 2026, with a player in the game, on FXServer build 38435 and GTA V Legacy:
 
 - Qbox (qbx_core 1.24.1) with ox_inventory 2.48.3
 - QBCore (qb-core 1.3.0) with qb-inventory 2.2.3
@@ -92,7 +108,7 @@ Bug reports and questions: open an issue on GitHub (start the title with [Kits])
 
 ## Paid edition
 
-The paid edition adds a claim menu (command, key or NPC), cooldown kits, job and VIP kits, money in kits, four languages that each player can pick, a claim log and a reset command: https://gi0rgi0.tebex.store
+The paid edition adds a claim menu with pictures of the items (command, key or NPC), cooldown kits, job and VIP kits, money in kits, four languages that each player can pick, a claim log and a reset command: https://gi0rgi0.tebex.store
 
 ## Licence
 

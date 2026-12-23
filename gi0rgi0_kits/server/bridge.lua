@@ -90,16 +90,64 @@ function Bridge.job(src)
     return job and job.name, job and job.grade and job.grade.level or 0
 end
 
+-- Not in our copy of ESX or QBCore: staff may have added it since. Take a new copy, at most once in so many seconds.
+local function lookUp(find, seconds)
+    if not find() and GetGameTimer() - fetchedAt > seconds * 1000 then fetchCore() end
+    return find()
+end
+
+-- The names players know: 'LSPD' for the job police, 'Sergeant' for its grade 2. nil for what the framework does not know.
+function Bridge.jobLabels(name, grade)
+    local job
+    if framework == 'qbox' then
+        local _, found = pcall(function() return exports.qbx_core:GetJob(name) end)   -- since February 2024
+        job = type(found) == 'table' and found or nil
+    else
+        job = lookUp(function()
+            local jobs = framework == 'esx' and core.Jobs or framework == 'qbcore' and core.Shared.Jobs
+            return jobs and jobs[name]
+        end, 60)
+    end
+    if not job then return nil end
+
+    local rank = job.grades and (job.grades[grade] or job.grades[tostring(grade)])
+    return job.label, rank and (rank.label or rank.name)
+end
+
+-- What Qbox and QBCore keep with a character. Empty on ESX.
+local function metadata(src)
+    local player = getPlayer(src)
+    return player and player.PlayerData and player.PlayerData.metadata or {}
+end
+
+-- True while a player is dead or in last stand. Qbox and QBCore keep that with the character, ESX's ambulance script
+-- in the state bag isDead, ars_ambulancejob in dead. Where nobody says anything, the game does: a dead body has no health
+-- left. It also says 0 as long as it does not know the health yet, but then the highest possible health is 0 too.
+function Bridge.isDown(src)
+    local character = metadata(src)
+    if character.isdead or character.inlaststand then return true end
+
+    local state = Player(src).state
+    if state.isDead or state.dead then return true end
+    if state.isDead == false or state.dead == false then return false end
+    local ped = GetPlayerPed(src)
+    return DoesEntityExist(ped) and GetEntityMaxHealth(ped) > 0 and GetEntityHealth(ped) <= 0
+end
+
+-- True while a player is handcuffed. ESX's police script puts on the game's own handcuffs, and the game tells the server
+-- (from server build 6469). The script's own state bag comes second: it stays on when a cuffed player dies and wakes up free.
+function Bridge.isHandcuffed(src)
+    if metadata(src).ishandcuffed then return true end
+    if IsPedHandcuffed then return IsPedHandcuffed(GetPlayerPed(src)) end
+    return Player(src).state.isHandcuffed == true
+end
+
 local function itemData(name)
     if inventory == 'ox' then return exports.ox_inventory:Items(name) end
-
-    local function find()
+    return lookUp(function()
         if inventory == 'esx' then return core.Items[name] end
         return core.Shared.Items[tostring(name):lower()]
-    end
-    -- Not in our copy: staff may have added the item since. Look again, at most every 5 seconds.
-    if not find() and GetGameTimer() - fetchedAt > 5000 then fetchCore() end
-    return find()
+    end, 5)
 end
 
 function Bridge.itemExists(name)
@@ -109,6 +157,26 @@ end
 function Bridge.itemLabel(name)
     local data = itemData(name)
     return data and data.label or name
+end
+
+-- The address of an item's picture for the menu, or nil. ox_inventory's pictures are not looked up here: it knows them only
+-- on the player's side (client/main.lua). Config.Menu.images is the place an owner has set for another inventory.
+function Bridge.itemImage(name)
+    local data, place = itemData(name), Config.Menu and Config.Menu.images
+    local file = data and data.image   -- QBCore gives every item the name of its file
+    if place == false then return nil end
+    if file and file:find('^%w+://') then return file end
+
+    if type(place) == 'string' and place:find('%s', 1, true) then
+        local picture = file and file:gsub('%.%w+$', '') or data and data.name or name
+        return (place:gsub('%%s', picture))
+    elseif inventory == 'qb' and file then
+        for _, resource in ipairs({ 'qb-inventory', 'ps-inventory', 'lj-inventory' }) do
+            if started(resource) then return ('nui://%s/html/images/%s'):format(resource, file) end
+        end
+    elseif inventory == 'esx' and started('esx_inventory') then   -- comes with ESX, with a folder for pictures since 1.16
+        return ('nui://esx_inventory/web/images/%s.png'):format(name)
+    end
 end
 
 -- QBCore: the slots in which a player holds an item, as { [slot] = how many }.

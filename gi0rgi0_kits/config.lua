@@ -11,6 +11,10 @@ Config.Locale = 'en'
 --   'account'   : once per Rockstar licence, whatever character the player uses
 Config.ClaimPer = 'character'
 
+-- May players claim a kit while they are dead (or in last stand), and while they are handcuffed? Staff can always give one.
+Config.ClaimWhileDead = false
+Config.ClaimWhileHandcuffed = false
+
 -- Command players use to claim the starter kit. Set to false to turn the player claim off.
 Config.StarterCommand = 'starterkit'
 Config.StarterKit = 'starter'
