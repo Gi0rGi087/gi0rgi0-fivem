@@ -15,7 +15,7 @@ Stand on a car park, type `/carmeet`, and a whole car meet is there: entrance ar
 | ![Show places with light tubes](../media/carmeet/show-places.jpg) | ![The stage with the LED wall](../media/carmeet/stage.jpg) |
 | ![A place for car care](../media/carmeet/car-care.jpg) | ![The photo corner](../media/carmeet/photo-corner.jpg) |
 
-There is a film of it on [YouTube](https://www.youtube.com/@gi0rgi0gaming).
+See it move: [53 seconds in the game](https://www.youtube.com/watch?v=MuhQ9VAqmto).
 
 Version 1.0.0. Tested in the game on 23 December 2026 on a Qbox server: FXServer build 38435, GTA V Legacy, game build 3258. Not tested: GTA V Enhanced, and a server with many players.
 
@@ -66,6 +66,8 @@ Every object stands on the ground at its own height 0, and its front is the side
 1. Take the template from the folder `templates`, for example `gi0_flag.png`.
 2. Draw your logo on it. Keep the name and the shape. More pixels in the same shape are fine too.
 3. Put it into the folder `pictures` and restart the server.
+
+Show your own server or crew, not sponsors: Rockstar's rules for FiveM forbid advertising for other companies in the game.
 
 ![An example: the meet with the logo of an invented crew](../media/carmeet/own-logo.jpg)
 

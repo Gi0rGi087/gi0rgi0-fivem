@@ -28,6 +28,6 @@ Open an issue on GitHub and start the title with the script name, for example `[
 
 ## Licence
 
-MIT for every script in this repository, see `LICENSE`. The 3D objects and pictures of Car Meet have their own licence: free on every server, not for resale, see `gi0rgi0_carmeet/LICENSE`.
+MIT for every script in this repository, see `LICENSE`. The 3D objects and pictures of Car Meet have their own licence: free on every server, not for resale, see `gi0rgi0_carmeet/LICENSE`. The pictures and films here are taken in Grand Theft Auto V, which belongs to Rockstar Games: no licence of ours covers the game that they show.
 
 This product is not approved, sponsored, or endorsed by Rockstar Games.
