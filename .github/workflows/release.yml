@@ -1,0 +1,33 @@
+# One release = one press on "Run workflow" (Actions, Release). Everything else is prepared in the repository:
+# the version stands in gi0rgi0_<name>/fxmanifest.lua, title and text in releases/<name>-v<version>.md. The ZIP is the script's folder as it is here.
+name: Release
+
+on:
+  workflow_dispatch:
+    inputs:
+      script:
+        description: Short name of the script, for example carmeet
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Zip the script's folder and publish it
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SCRIPT: ${{ inputs.script }}
+        run: |
+          [[ "$SCRIPT" =~ ^[a-z0-9]+$ ]] || { echo "::error::Only the short name, for example carmeet"; exit 1; }
+          folder="gi0rgi0_$SCRIPT"
+          version=$(sed -n "s/^version '\([0-9.]*\)'.*/\1/p" "$folder/fxmanifest.lua")
+          tag="$SCRIPT-v$version"; text="releases/$tag.md"
+          [ -f "$text" ] || { echo "::error::$text is missing"; exit 1; }
+          case "$SCRIPT" in kits) zip="$folder-$version-free.zip" ;; *) zip="$folder-$version.zip" ;; esac   # Item Kits also has a paid edition
+          zip -qr -X "$zip" "$folder"
+          title=$(sed -n '1s/^# //p' "$text"); sed 1,2d "$text" > /tmp/text
+          gh release create "$tag" "$zip" --target "$GITHUB_SHA" --title "$title" --notes-file /tmp/text

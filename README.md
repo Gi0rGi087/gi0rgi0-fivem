@@ -6,6 +6,9 @@ Free FiveM scripts by Gi0rGi0, one folder per script. Each folder is a ready-to-
 |---|---|---|---|
 | [Livery Showcase](gi0rgi0_livery) | Cycles a vehicle's liveries on a timer, for showrooms and meet-ups | Standalone | 1.0.0 |
 | [Item Kits](gi0rgi0_kits) | Staff kit command and a one-time starter kit | Qbox, QBCore, ESX Legacy | 1.2.0 |
+| [Car Meet](gi0rgi0_carmeet) | A complete car meet with one command, and its 34 objects for your own map | Standalone | 1.0.0 |
+
+![Car Meet at night](media/carmeet/meet-night.jpg)
 
 ![Livery Showcase](media/livery/livery-cycle.gif)
 
@@ -21,10 +24,10 @@ Some scripts have a paid edition with more features, sold on the Gi0rGi0 store: 
 
 ## Support
 
-Open an issue on GitHub and start the title with the script name, for example `[Kits] ...`, or email gi0rgi087gaming@gmail.com.
+Open an issue on GitHub and start the title with the script name, for example `[Car meet] ...`, or email gi0rgi087gaming@gmail.com.
 
 ## Licence
 
-MIT for every script in this repository. See `LICENSE`.
+MIT for every script in this repository, see `LICENSE`. The 3D objects and pictures of Car Meet have their own licence: free on every server, not for resale, see `gi0rgi0_carmeet/LICENSE`.
 
 This product is not approved, sponsored, or endorsed by Rockstar Games.
