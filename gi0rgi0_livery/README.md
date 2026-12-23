@@ -4,6 +4,8 @@
 
 Cycles a vehicle's liveries on a timer so everyone nearby sees the same one. For showrooms, car meets and screenshots. Standalone: no framework needed.
 
+See it: [31 seconds in the game](https://youtu.be/zctzj_L7br0).
+
 Version 1.0.0. Tested in the game on 21 December 2026: FXServer build 38435, txAdmin 8.1.2, CFX Default recipe, GTA V Legacy. Works on ESX, QBCore, Qbox or no framework, because it uses none.
 
 ## Install

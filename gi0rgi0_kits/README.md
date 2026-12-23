@@ -4,6 +4,8 @@ Give players bundles of items in one go. Staff hand out any kit with a command, 
 
 Works on **Qbox**, **QBCore** and **ESX Legacy**, with **ox_inventory**, **qb-inventory** or **ESX's own inventory**. The script finds which one your server runs.
 
+See it: [the starter kit in the game](https://youtu.be/7vTVSOqdpBA).
+
 ![Staff giving a kit](https://raw.githubusercontent.com/Gi0rGi087/gi0rgi0-fivem/main/media/kits/kits-staff-give.jpg)
 
 ## Features
