@@ -26,10 +26,10 @@ local BOX = txAdmin() and GetConvar('txAdmin-hideDefaultScheduledRestartWarning'
 -- txAdmin's box is as high on a small screen as on a large one.
 local function block(texts) return type(texts) == 'table' and texts or {} end
 local function message(sentence)
-    local language = Config.Language or 'auto'
-    if language == 'auto' then language = txAdmin() and GetConvar('txAdmin-locale', 'en') or 'en' end
+    local language = tostring(Config.Language or 'auto')
+    if language:lower() == 'auto' then language = txAdmin() and GetConvar('txAdmin-locale', 'en') or 'en' end
     local all = type(Texts) == 'table' and Texts or {}
-    local ours, texts = all[language], {}
+    local ours, texts = all[language] or all[language:lower()], {}
     for key, english in pairs(block(all.en or select(2, next(all)))) do
         if ours or not key:find('^hint') then texts[key] = english end
     end

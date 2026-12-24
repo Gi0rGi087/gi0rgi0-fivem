@@ -2,8 +2,9 @@
 -- Every PNG in the folder "pictures" that has the name of one of ours takes its place. No picture, no change.
 
 local OURS = 'gi0_carmeet_prints'   -- the file with our pictures
-local YOURS = 'gi0_carmeet_own'     -- made while the game runs
-local PAGE = 'gi0_carmeet_page'
+-- Made while the game runs, with a new name at every start: FiveM keeps the old ones until the player leaves, and lets nobody put anything into them again.
+local YOURS = 'gi0_carmeet_own_' .. GetGameTimer()
+local PAGE = 'gi0_carmeet_page_' .. GetGameTimer()
 
 local NAMES = {
     'arch', 'barrier', 'dj', 'flag', 'flag_red', 'flag_white', 'reserved', 'rollup', 'rules', 'screen',

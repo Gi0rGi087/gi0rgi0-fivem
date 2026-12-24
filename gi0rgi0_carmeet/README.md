@@ -17,10 +17,10 @@ Stand on a car park, type `/carmeet`, and a whole car meet is there: entrance ar
 
 See it move: [53 seconds in the game](https://www.youtube.com/watch?v=MuhQ9VAqmto).
 
-Version 1.0.0. Tested in the game on 23 December 2026 on a Qbox server: FXServer build 38435, GTA V Legacy, game build 3258. Not tested: GTA V Enhanced, and a server with many players.
+Version 1.0.1. Tested in the game on 23 and 24 December 2026 on a Qbox and an ESX server: FXServer build 38435, GTA V Legacy, game build 3258. Not tested: GTA V Enhanced, and a server with many players.
 
 ## Install
-1. Download `gi0rgi0_carmeet-1.0.0.zip` from the [Releases](https://github.com/Gi0rGi087/gi0rgi0-fivem/releases) page and put the `gi0rgi0_carmeet` folder in your server's `resources` folder.
+1. Download `gi0rgi0_carmeet-1.0.1.zip` from the [Releases](https://github.com/Gi0rGi087/gi0rgi0-fivem/releases) page and put the `gi0rgi0_carmeet` folder in your server's `resources` folder.
 2. Add `ensure gi0rgi0_carmeet` to `server.cfg`.
 3. Restart the server. It needs OneSync. With txAdmin that is on, unless you have switched it off.
 

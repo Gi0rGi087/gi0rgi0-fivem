@@ -14,5 +14,6 @@ Config.Place = nil
 Config.Distance = 150
 
 -- The LED wall can show a web page instead of a picture, for example your website or the list of the show cars.
+-- No advertising for other companies: Rockstar's rules for FiveM forbid it.
 -- Leave it empty for the picture. The page runs in the game of every player within 80 metres of a wall, so use only pages that you trust.
 Config.ScreenPage = ''
