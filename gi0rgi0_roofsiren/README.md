@@ -100,7 +100,7 @@ When the flashing stops, or in a colour without a sound, the sound ends as well:
 - ESX: esx_accessories also uses the key J. Set another one in `Config.Key`, and do it before you open, because players who have joined before keep the first key they got. On Qbox and QBCore the key J is free. The key U is free on all three, but some scripts that lock cars use it.
 
 ## Support
-Open an [issue](https://github.com/Gi0rGi087/gi0rgi0-fivem/issues) and start the title with `[Roof Siren]`, or email gi0rgi087gaming@gmail.com.
+Ask on [Discord](https://discord.gg/ZjPdwwHEvv), open an [issue](https://github.com/Gi0rGi087/gi0rgi0-fivem/issues) and start the title with `[Roof Siren]`, or email gi0rgi087gaming@gmail.com.
 
 ## Licence
 The code is MIT. The sirens (the 3D objects in `stream`) are free on every server and in your own maps, but not for resale. Both stand in `LICENSE`.

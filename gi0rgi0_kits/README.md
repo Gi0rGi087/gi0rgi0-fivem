@@ -104,7 +104,7 @@ Not tested: GTA V Enhanced, and other inventories made for QBCore.
 
 ## Support
 
-Bug reports and questions: open an issue on GitHub (start the title with [Kits]), or email gi0rgi087gaming@gmail.com.
+Bug reports and questions: ask on [Discord](https://discord.gg/ZjPdwwHEvv), open an issue on GitHub (start the title with [Kits]), or email gi0rgi087gaming@gmail.com.
 
 ## Paid edition
 

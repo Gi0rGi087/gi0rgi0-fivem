@@ -40,7 +40,7 @@ List them in `Config.DisplayVehicles` in `config.lua`. The script creates them w
 Everything is in `config.lua`, with a comment on each line: command name, timing, limits, messages. `Config.Debug = true` prints what the script does in the F8 console and the server console, for troubleshooting.
 
 ## Support
-Open an issue here, or email gi0rgi087gaming@gmail.com.
+Ask on [Discord](https://discord.gg/ZjPdwwHEvv), open an [issue](https://github.com/Gi0rGi087/gi0rgi0-fivem/issues) and start the title with `[Livery]`, or email gi0rgi087gaming@gmail.com.
 
 ## Licence
 MIT: see `LICENSE`.

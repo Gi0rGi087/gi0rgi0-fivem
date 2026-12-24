@@ -73,7 +73,7 @@ It knows what txAdmin says, and txAdmin speaks up 30, 15, 10, 5, 4, 3, 2 and 1 m
 - Made with txAdmin 8. The warnings of txAdmin 6 and 7 are the same.
 
 ## Support
-Open an [issue](https://github.com/Gi0rGi087/gi0rgi0-fivem/issues) and start the title with `[Restart]`, or email gi0rgi087gaming@gmail.com.
+Ask on [Discord](https://discord.gg/ZjPdwwHEvv), open an [issue](https://github.com/Gi0rGi087/gi0rgi0-fivem/issues) and start the title with `[Restart]`, or email gi0rgi087gaming@gmail.com.
 
 ## Licence
 MIT, see `LICENSE`. The typeface Overpass is under the SIL Open Font License, see `html/Overpass-LICENSE.txt`.

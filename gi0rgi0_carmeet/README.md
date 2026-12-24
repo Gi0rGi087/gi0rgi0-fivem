@@ -150,7 +150,7 @@ The LED wall can also show a web page, for example your website or the list of t
 All shapes and graphics are our own, written as code with the help of AI and baked in Blender. Nothing is taken from another pack, and there are no real brands on anything.
 
 ## Support
-Open an [issue](https://github.com/Gi0rGi087/gi0rgi0-fivem/issues) and start the title with `[Car meet]`, or email gi0rgi087gaming@gmail.com.
+Ask on [Discord](https://discord.gg/ZjPdwwHEvv), open an [issue](https://github.com/Gi0rGi087/gi0rgi0-fivem/issues) and start the title with `[Car meet]`, or email gi0rgi087gaming@gmail.com.
 
 ## Licence
 Free for every server, also one with a store. Please don't sell the objects or upload them elsewhere as your own. The Lua files are MIT. See `LICENSE`.
