@@ -1,6 +1,6 @@
 # Gi0rGi0 FiveM scripts
 
-Free scripts for your FiveM server, with the source. Each one is a ready-to-use resource: put its folder into your server's `resources` folder, `ensure` it, and restart.
+Free scripts for your FiveM server, with the source. Each one is a ready-to-use resource: put its folder into your server's `resources` folder, add it to `server.cfg` and restart.
 
 **[Store](https://gi0rgi0.tebex.store)** | **[Discord](https://discord.gg/ZjPdwwHEvv)**: help, news, your ideas | **[YouTube](https://www.youtube.com/@gi0rgi0gaming)**: every script in the game | **[TikTok](https://www.tiktok.com/@gi0rgi0.gaming)** | **[Instagram](https://www.instagram.com/gi0rgi0gaming/)** | **[Cfx.re forum](https://forum.cfx.re/u/Gi0rGi087/activity/topics)**
 
