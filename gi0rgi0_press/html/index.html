@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Press conference</title>
+<link rel="stylesheet" href="page.css">
+</head>
+<body>
+<!-- What stands in the picture of the television camera -->
+<div id="air" hidden>
+    <div id="live"><i></i><b>LIVE</b><span id="clock"></span></div>
+    <div id="third" class="away">
+        <div id="logo"><img alt=""></div>
+        <div id="words"><p id="name"></p><p id="line"></p></div>
+    </div>
+</div>
+
+<!-- His own words for it -->
+<form id="panel" hidden autocomplete="off">
+    <h1 id="title"></h1>
+    <label><span id="label-name"></span><input id="own-name" type="text" spellcheck="false"></label>
+    <label><span id="label-line"></span><input id="own-line" type="text" spellcheck="false"></label>
+    <p id="empty"></p>
+    <footer><button id="show" type="submit"></button><kbd>Esc</kbd></footer>
+</form>
+<script src="draw.js"></script>
+<script src="page.js"></script>
+</body>
+</html>

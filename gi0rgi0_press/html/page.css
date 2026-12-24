@@ -1,0 +1,54 @@
+/* The picture of a television camera: a name, a line, and nothing that would be in the way. The colour comes from the look of the press conference. */
+@font-face { font-family: "Barlow Condensed"; font-weight: 500; src: url("BarlowCondensed-Medium.ttf"); }
+@font-face { font-family: "Barlow Condensed"; font-weight: 600; src: url("BarlowCondensed-SemiBold.ttf"); }
+@font-face { font-family: "Barlow Condensed"; font-weight: 700; src: url("BarlowCondensed-Bold.ttf"); }
+
+:root {
+    --colour: #262a33;                                  /* both are set by page.js */
+    --letters: #ffffff;
+    --dark: rgba(14, 16, 21, 0.94);
+    --text: #f3f4f6;
+    --soft: #b9c0ca;
+    --live: #d5202a;
+}
+
+* { box-sizing: border-box; margin: 0; }
+
+/* Everything below is in rem, so it takes the same share of every screen: 16px at 1080p, 32px at 4K, and never too small to read. */
+html { font-size: max(12px, 1.4815vh); }
+html, body { height: 100%; background: transparent; overflow: hidden; color: var(--text); font-family: "Barlow Condensed", Arial, sans-serif; user-select: none; }
+[hidden] { display: none !important; }
+
+/* On air ---------------------------------------------------------------------------------------------------------------------- */
+#live { position: absolute; top: 5vh; left: 4.5vw; display: flex; align-items: stretch; font-size: 1.5rem; font-weight: 700; line-height: 1; letter-spacing: 0.06em; }
+#live b { display: flex; align-items: center; padding: 0.4rem 0.75rem 0.45rem 0.45rem; background: var(--live); color: #fff; font-weight: 700; }
+#live i { width: 1.6rem; background: var(--live); position: relative; }
+#live i::after { content: ""; position: absolute; inset: 0; margin: auto; left: 0.35rem; width: 0.65rem; height: 0.65rem; border-radius: 50%; background: #fff; animation: beat 2s steps(1) infinite; }
+@keyframes beat { 50% { opacity: 0.25; } }
+#clock { display: flex; align-items: center; padding: 0.4rem 0.75rem 0.45rem; background: var(--dark); font-weight: 600; letter-spacing: 0.04em; font-variant-numeric: tabular-nums; }
+
+#third { position: absolute; left: 4.5vw; bottom: 9vh; display: flex; align-items: stretch; max-width: 62vw; min-height: 6.25rem; clip-path: inset(0 0 0 0); transition: clip-path 0.45s cubic-bezier(0.2, 0.7, 0.2, 1); }
+#third.away { clip-path: inset(0 100% 0 0); transition-duration: 0.25s; }
+#logo { flex: none; width: 6.25rem; padding: 0.8rem; background: var(--colour); display: flex; }
+#logo img { width: 100%; object-fit: contain; }
+#third.bare #logo { width: 0.6rem; padding: 0; }
+#third.bare #logo img { display: none; }
+#words { display: flex; flex-direction: column; justify-content: center; min-width: 20rem; background: var(--dark); }
+#name { padding: 0.55rem 2rem 0.35rem 1.4rem; font-size: 3.1rem; font-weight: 700; line-height: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#line { padding: 0.35rem 2rem 0.5rem 1.4rem; font-size: 1.65rem; font-weight: 600; line-height: 1.05; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; background: var(--colour); color: var(--letters); }
+#name:empty, #line:empty { display: none; }
+
+/* The panel ------------------------------------------------------------------------------------------------------------------- */
+#panel { position: absolute; left: 4.5vw; bottom: 24vh; width: 27rem; padding: 1.1rem 1.25rem 1.15rem; display: flex; flex-direction: column; gap: 0.8rem; background: var(--dark); border-top: 0.25rem solid var(--colour); font-size: 1.2rem; font-weight: 500; }
+#panel h1 { font-size: 1.6rem; font-weight: 600; line-height: 1.15; }
+#panel label { display: flex; flex-direction: column; gap: 0.3rem; color: var(--soft); }
+#panel input { font: 600 1.45rem "Barlow Condensed", Arial, sans-serif; color: var(--text); background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.18); padding: 0.45rem 0.7rem 0.5rem; }
+#panel input:focus { outline: 2px solid #fff; outline-offset: 0; background: rgba(255, 255, 255, 0.12); }
+#panel #empty { color: var(--soft); line-height: 1.3; }
+#panel footer { display: flex; align-items: center; justify-content: space-between; margin-top: 0.15rem; }
+#panel button { font: 600 1.35rem "Barlow Condensed", Arial, sans-serif; color: #14161b; background: #f3f4f6; border: 0; padding: 0.5rem 1.6rem 0.55rem; cursor: pointer; }
+#panel button:hover { background: #fff; }
+#panel button:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+#panel kbd { font: 500 1.1rem "Barlow Condensed", Arial, sans-serif; color: var(--soft); border: 1px solid rgba(255, 255, 255, 0.25); padding: 0.1rem 0.55rem 0.2rem; }
+
+@media (prefers-reduced-motion: reduce) { #third { transition: none; } #live i::after { animation: none; } }
