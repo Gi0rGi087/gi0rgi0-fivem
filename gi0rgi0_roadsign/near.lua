@@ -1,7 +1,7 @@
 -- What a player can do at a sign: "E  Change the text", "hold G  Pack up", only for those who may. With ox_target or qb-target both stand in its list
 -- instead. What he may do the server says, and it looks again when he does it.
 
-local REACH, ASK, AGAIN = 2.5, 6.0, 10000              -- metres: the hint, the question to the server; after so many milliseconds we ask once more
+local REACH, ASK, AGAIN, LOST = 2.5, 6.0, 10000, 1000  -- metres: the hint, the question to the server; after so many milliseconds we ask once more, and so soon if no answer has come
 local HOLD, PACK = 600, 1.5                            -- G has to be held so long (milliseconds), then he works so long (seconds)
 local E, G = 38, 47                                    -- INPUT_PICKUP and INPUT_DETONATE
 
@@ -15,9 +15,8 @@ function Board.words()
     for _, name in ipairs({ 'put', 'turn', 'back' }) do AddTextEntry('gi0_sign_' .. name, Board.text(name)) end
     for _, name in ipairs({ 'too_far', 'too_steep', 'in_water', 'in_vehicle', 'no_ground', 'taken', 'blocked' }) do AddTextEntry('gi0_sign_' .. name, '~r~' .. Board.text(name)) end
 
-    local command = (type(Config.Command) == 'string' and Config.Command or Config.Command == false and '' or 'roadsign'):gsub('^/', '')
-    if command ~= '' then TriggerEvent('chat:addSuggestion', '/' .. command, Board.text('help'), { { name = 'clear', help = Board.text('help_staff') } }) end
-    if type(Config.Key) == 'string' and Config.Key ~= '' and not Board.key then
+    if Config.Command ~= '' then TriggerEvent('chat:addSuggestion', '/' .. Config.Command, Board.text('help'), { { name = 'clear', help = Board.text('help_staff') } }) end
+    if Config.Key ~= '' and not Board.key then
         Board.key = 'gi0rgi0_roadsign'
         RegisterCommand(Board.key, function() TriggerServerEvent('gi0rgi0_roadsign:ask') end, false)
         RegisterKeyMapping(Board.key, Board.text('key'), 'keyboard', Config.Key)
@@ -86,9 +85,10 @@ function Board.withdraw(sign)
     end)
 end
 
--- The target script has started after us, or once more: its list is empty.
+-- The target script has started after us, or once more: its list is empty, and the hint on the screen is not needed any more.
 AddEventHandler('onClientResourceStart', function(name)
-    if name ~= 'ox_target' and name ~= 'qb-target' then return end
+    if name ~= 'ox_target' and name ~= 'qb-target' or not target() then return end
+    standing = nil
     for _, sign in pairs(Board.signs) do
         if sign.body and not sign.ghost then Board.offer(sign) end
     end
@@ -132,13 +132,13 @@ function Board.visit()
         if metres >= ASK then
             sign.asked, sign.may = nil, nil
         else
-            if #ids < 8 and (not sign.asked or now - sign.asked >= AGAIN) then ids[#ids + 1] = id end
+            if #ids < 8 and (not sign.asked or now - sign.asked >= (sign.heard and AGAIN or LOST)) then ids[#ids + 1] = id end
             if metres < best then nearest, best = sign, metres end
         end
     end
     if #ids > 0 and now - asked >= 500 then
         asked = now
-        for _, id in ipairs(ids) do Board.signs[id].asked = now end
+        for _, id in ipairs(ids) do Board.signs[id].asked, Board.signs[id].heard = now, false end
         TriggerServerEvent('gi0rgi0_roadsign:near', ids)
     end
     if nearest and nearest.may and not (standing and standing.sign == nearest) and not target() and not Place.unable(ped) then stand(nearest) end
@@ -146,7 +146,7 @@ end
 
 RegisterNetEvent('gi0rgi0_roadsign:may', function(list)
     for _, sign in pairs(Board.signs) do
-        if sign.asked == asked then sign.may = nil end
+        if sign.asked == asked then sign.may, sign.heard = nil, true end
     end
     for _, entry in ipairs(list) do
         if Board.signs[entry.id] then Board.signs[entry.id].may = entry.how end

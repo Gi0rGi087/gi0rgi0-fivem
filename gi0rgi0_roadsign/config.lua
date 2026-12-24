@@ -29,13 +29,16 @@ Config.Total = 60
 -- How many minutes the signs of a player stay after he has left. 0 = until the server restarts. Signs that staff keep always stay.
 Config.RemoveAfter = 30
 
--- Words that nobody may write. Capitals, spaces, dots and accents make no difference, nor do numbers and marks in the place of a letter: 'fuck' also
--- finds "F.U C K", "FUCK1NG", "F*CK" and "FUUUCK". A word is found inside longer ones too. If that hits harmless texts, write it with a space
--- before and after: ' ass ' forbids ASS, but not PASS and GRASS. The longer forms, 'fucking' and so on, are there for "FUC KING". All these are only
--- examples: add what your server does not want to read, in its language.
+-- Words that nobody may write. Capitals, spaces, dots and accents make no difference, nor do numbers and other signs in the place of a letter: 'fuck' also
+-- finds "F.U C K", "FUCK1NG", "F*CK", "F€CK" and "FUUUCK". A word is found inside longer ones too. If that hits harmless texts, write it with a space
+-- where a word has to begin or to end: ' hitler' also finds HITLERS, but not the Turkish ŞEHİTLER, and ' ass ' finds only ASS, not PASS and ASSIST. The
+-- longer forms, 'fucking' and so on, are there for "FUC KING". Add what your server does not want to read, in its language, and take out what troubles it:
+-- PAKI, KIKE, COON, CHINK, SPIC and FAG are slurs in English, but in other languages they can be a name or a harmless word.
 Config.BadWords = {
-    'fuck', 'fucking', 'fucker', 'motherfucker', 'shit', 'shitty', 'bitch', 'bitches', 'asshole', ' ass ', 'porn', 'hitler',
-    'merde', 'putain', 'hurensohn', 'arschloch', 'mierda', ' puta ', 'caralho', 'cazzo', 'kanker', 'kurwa', 'orospu',
+    'fuck', 'fucking', 'fucker', 'motherfucker', ' shit', ' shitty', 'bullshit', 'bitch', 'bitches', 'asshole', ' ass ', ' cunt ', ' cunts ', ' porn ', ' porno ', ' pornos ', ' pornogra', ' pornstar',
+    ' merde ', ' merdes ', 'putain', 'hurensohn', 'arschloch', 'mierda', ' puta ', ' putas ', 'caralho', ' cazzo ', ' kanker ', 'kurwa', 'orospu',
+    'nigger', ' nigga', ' neger ', ' nazi ', ' nazis ', 'neonazi', ' hitler', 'heil hitler', 'sieg heil', ' kkk ', 'ku klux klan', 'white power', 'white pride', ' 1488 ', 'faggot', ' fag ', ' fags ',
+    ' coon ', ' coons ', ' spic ', ' spics ', ' gook ', ' gooks ', ' chink ', ' chinks ', ' paki ', ' pakis ', ' kike ', ' kikes ', ' beaner ', ' beaners ', 'wetback', ' raghead', 'towelhead', 'retarded',
 }
 
 -- Tampering: every player may change the text of a sign after so many seconds of work on it, for example 20. You know the photos: "ZOMBIES AHEAD".

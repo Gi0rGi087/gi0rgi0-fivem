@@ -105,7 +105,7 @@ RegisterNUICallback('messages', function(_, answer)
     if not ready[kind] then
         local out, texts = {}, Texts[Board.language] or Texts.en
         local own = kind == 'ready' and type(Config.Messages) == 'table' and Config.Messages or {}
-        for _, list in ipairs({ own, texts[kind] or Texts.en[kind] }) do
+        for _, list in ipairs({ own, texts[kind] or Texts.en[kind] or {} }) do
             for _, message in ipairs(list) do
                 local page, something = Pages.page(Pages.short(message)[1])
                 if something and Picture.fits(page) then
@@ -155,8 +155,10 @@ local function write()
         draft.pages[n] = Pages.page(draft.pages[n])
         fields[n] = field(draft.pages[n], draft.colour)
     end
-    for key in pairs(Texts.en) do
-        if key ~= 'ready' and key ~= 'jokes' then texts[key] = Board.text(key) end
+    for _, words in ipairs({ Texts.en, Texts[Board.language] or {} }) do
+        for key in pairs(words) do
+            if key ~= 'ready' and key ~= 'jokes' then texts[key] = Board.text(key) end
+        end
     end
     display({ draft.pages[draft.page] })
     wish = nil

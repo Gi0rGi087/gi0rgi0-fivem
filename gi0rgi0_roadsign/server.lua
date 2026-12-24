@@ -8,21 +8,26 @@ local DONE = { put = 'put up', write = 'changed', tamper = 'tampered with', remo
 local signs, number = {}, 0                            -- [number] = sign, and the last number
 local last, work = {}, {}                              -- for each player: when he did what, and the sign he tampers with
 
--- The owner's settings, also when he has written them a little differently or left one out.
-local PER_PLAYER, TOTAL = tonumber(Config.PerPlayer) or 4, tonumber(Config.Total) or 60
-local AWAY = Config.RemoveAfter == nil and 30 or tonumber(Config.RemoveAfter) or 0                          -- minutes, 0 = they stay
-local TAMPER = Config.Tamper == true and 20 or math.ceil(tonumber(Config.Tamper) or 0)                      -- seconds of work, 0 = nobody may
-local COMMAND = (type(Config.Command) == 'string' and Config.Command or Config.Command == false and '' or 'roadsign'):gsub('^/', '')
+-- The owner's settings, as settings.lua has made them usable. Minutes, 0 = they stay; seconds of work, 0 = nobody may.
+local PER_PLAYER, TOTAL, AWAY, TAMPER, COMMAND = Config.PerPlayer, Config.Total, Config.RemoveAfter, math.ceil(Config.Tamper), Config.Command
 local JOBS = {}                                                                                             -- [name in small letters] = lowest grade
 for name, grade in pairs(type(Config.Jobs) == 'table' and Config.Jobs or { Config.Jobs }) do
-    if type(name) == 'number' then name, grade = grade, 0 end                                               -- { 'police', 'ambulance' }
-    if type(name) == 'string' and grade then JOBS[name:lower()] = tonumber(grade) or 0 end                  -- false = not this one
+    if type(name) == 'number' then name, grade = grade, grade and true end                                  -- { 'police', 'ambulance' }
+    local lowest = grade == true and 0 or tonumber(grade)                                                   -- true = every grade
+    if type(name) == 'string' and not name:find(',') and lowest then
+        JOBS[name:lower():match('^%s*(.-)%s*$')] = lowest
+    elseif grade then                                  -- false = not this one. In doubt nobody gets a right that was meant for the boss
+        print(('^3config.lua: there is a mistake in Config.Jobs (%s), so nobody may put up signs by it. Write it like { police = 2, ambulance = 0 }, the lowest grade as a number.^7')
+            :format(type(name) == 'table' and 'a bracket too many' or ('"%s"'):format(tostring(name))))
+    end
 end
 
+-- The language of the texts, or nothing if there are none for it. "pt-BR" is "pt".
 local function language()
     local code = tostring(Config.Language or 'auto'):lower()
-    if code == 'auto' then code = GetConvar('txAdmin-version', '') ~= '' and GetConvar('txAdmin-locale', 'en') or 'en' end
-    return Texts[code] and code or 'en'
+    if code == 'auto' then code = GetConvar('txAdmin-version', '') ~= '' and GetConvar('txAdmin-locale', 'en'):lower() or 'en' end
+    local short = code:match('^(%a%a)[-_]')
+    return Texts[code] and code or Texts[short] and short or nil
 end
 
 -- Players ------------------------------------------------------------------------------------------------------------------------
@@ -69,7 +74,7 @@ local function rights(player)
     local job, grade = Bridge.job(player)
     local lowest = job and JOBS[job:lower()]
     if lowest and (tonumber(grade) or 0) >= lowest then return 'job' end
-    return Config.Everyone == true and 'own' or nil
+    return Config.Everyone and 'own' or nil
 end
 
 -- What he may do at a sign: 'change' (and pack it up), 'tamper' (another text, after some work) or nothing. how = what rights() says about him.
@@ -205,7 +210,7 @@ listen('hello', function(player)
         list[n] = forPlayers(sign)
         if sign.owner == who then sign.left = nil end
     end
-    say(player, 'list', language(), list)
+    say(player, 'list', language() or 'en', list)
 end)
 
 -- He stands near these signs: what may he do there?
@@ -407,21 +412,53 @@ if not LoadResourceFile(GetCurrentResourceName(), 'stream/gi0_sign_trailer.ydr')
     print('^1The 3D objects are missing: there is nothing in the folder "stream". Take the ZIP from the Releases page, not the source code.^7')
 end
 
--- "%s" and "%d" stand where a name or a number comes. Translation programs like to make "% s" out of them.
+if Config.Language and tostring(Config.Language):lower() ~= 'auto' and not language() then
+    local codes = {}
+    for code in pairs(Texts) do codes[#codes + 1] = ("'%s'"):format(code) end
+    table.sort(codes)
+    print(('^3config.lua: Config.Language: there are no texts for "%s". Write one of these: %s. Until then they are English.^7'):format(tostring(Config.Language), table.concat(codes, ', ')))
+end
+
+-- "%s" and "%d" stand where a key or a number comes. Translation programs like to make "% s" out of them, or lose them.
 for code, words in pairs(Texts) do
-    for key, text in pairs(words) do
-        local gap = type(Texts.en[key]) == 'string' and Texts.en[key]:match('%%[sd]')
-        if gap and not pcall(string.format, text, gap == '%s' and '' or 1) then
-            print(("texts.lua: \"%s\" of '%s' has a mistake in its percent sign, it has to be %s. Until then the English text is used."):format(key, code, gap))
+    for key, gap in pairs({ hold = '%s', too_many = '%d', working = '%d', cleared = '%d', page = '%d', line = '%d' }) do
+        local text = words[key]
+        if text and not (type(text) == 'string' and text:find(gap, 1, true) and pcall(string.format, text, gap == '%s' and '' or 1)) then
+            print(('^3texts.lua: "%s" of \'%s\' has to have %s in it, written exactly like this. A key or a number comes there.^7'):format(key, code, gap))
         end
     end
 end
 
+-- What is wrong with a ready message, or nothing. The panel leaves out what does not fit, and takes no notice of a colour that there is not.
 local WRONG = { too_long = 'it is too long for the sign', bad_word = 'it has one of Config.BadWords in it', empty = 'it is empty' }
-for n, message in ipairs(type(Config.Messages) == 'table' and Config.Messages or {}) do
-    local _, why = textOf(Pages.short(message))
-    if why then print(('Config.Messages: number %d cannot be used, %s.'):format(n, WRONG[why])) end
+local function mistake(message)
+    local page = type(message) == 'table' and message or { message }
+    if type(page[1]) == 'table' then return 'there is a bracket too many' end
+    for name, value in pairs(page) do
+        if name == 'arrow' and not Pages.ARROWS[value] or name == 'colour' and not colourOf(value) then return ('there is no %s "%s"'):format(name, tostring(value)) end
+        if type(name) == 'string' and name ~= 'arrow' and name ~= 'colour' and name ~= 'lines' then return ('"%s" means nothing, there are only arrow and colour'):format(name) end
+    end
+    if #page > Pages.MOST then return 'it has more than three lines' end
+    local _, why = textOf(Pages.short(page))
+    return WRONG[why]
 end
+local function check(list, where)
+    for n, message in ipairs(type(list) == 'table' and list or {}) do
+        local what = mistake(message)
+        if what then print(('^3%s: number %d cannot be used as it is, %s.^7'):format(where, n, what)) end
+    end
+end
+
+local own, spoken, named = Config.Messages, language() or 'en', false
+for name in pairs(type(own) == 'table' and own or {}) do named = named or type(name) ~= 'number' end
+if own and type(own) ~= 'table' then
+    print("^3config.lua: Config.Messages has to be a list, for example { { 'ROAD', 'CLOSED' } }. Until then there are only our own messages.^7")
+elseif named then
+    print("^3config.lua: Config.Messages: each message has a pair of brackets of its own, and no name before it: { { 'ROAD', 'CLOSED', arrow = 'left' } }.^7")
+else
+    check(own, 'config.lua: Config.Messages')
+end
+for _, kind in ipairs({ 'ready', 'jokes' }) do check(Texts[spoken][kind], ("texts.lua: %s of '%s'"):format(kind, spoken)) end
 
 number = tonumber(GetResourceKvpString('number')) or 0
 local stored = GetResourceKvpString('signs')

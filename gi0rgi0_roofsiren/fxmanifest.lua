@@ -4,7 +4,7 @@ game 'gta5'
 name 'gi0rgi0_roofsiren'
 author 'Gi0rGi0'
 description 'Roof Siren: an arm out of the window puts a flashing siren on the roof of any car'
-version '1.0.0'
+version '1.0.1'
 
 -- The server looks who sits in which car, and that needs OneSync (on by default).
 dependency '/onesync'

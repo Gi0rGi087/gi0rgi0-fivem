@@ -9,37 +9,60 @@ local lights, any = {}, false                          -- [network number of the
 local last = {}                                        -- for each player: when he did what
 
 -- The owner's settings, also when he has written them a little differently.
-local unknown = {}
+local unknown = {}                                     -- what stands in the place of a colour, and is none
+local function shown(value) return type(value) == 'table' and 'a list' or ('"%s"'):format(tostring(value)) end
+local function complain(setting)
+    if #unknown > 0 then print(('^3config.lua: %s: there is no light in %s. The colours are %s.^7'):format(setting, table.concat(unknown, ', '), table.concat(Colours, ', '))) end
+    unknown = {}
+end
 local function colours(value)
     local out, seen = {}, {}
     local function add(colour)
         local name = type(colour) == 'string' and colour:lower()
-        if not COLOURS[name] then unknown[#unknown + 1] = ('"%s"'):format(tostring(colour))
+        if not COLOURS[name] then unknown[#unknown + 1] = shown(colour)
         elseif not seen[name] then out[#out + 1], seen[name] = name, true end
     end
     if type(value) ~= 'table' then value = { value } end
     for _, colour in ipairs(value) do add(colour) end                                                       -- { 'blue', 'red' }
     for _, colour in ipairs(Colours) do if value[colour] then add(colour) end end                             -- { blue = true }
+    for name, on in pairs(value) do if on and type(name) == 'string' and name ~= 'grade' and not COLOURS[name] then add(name) end end        -- { colour = 'red' }
     return out
+end
+
+-- Can everything be read that stands there about a job? Not a grade that is a word, nor a name before the colours: in doubt nobody gets what was meant for
+-- others, no recruit the siren of the boss and no mechanic the blue light of the police.
+local function clear(job, value)
+    if type(job) ~= 'string' or job:find(',') then return false end
+    for name, what in pairs(type(value) == 'table' and value or {}) do
+        if name == 'grade' then what = tonumber(what) elseif type(name) == 'string' then what = COLOURS[name:lower()] else what = type(what) == 'string' end
+        if not what then return false end
+    end
+    return true
 end
 
 local JOBS = {}                                        -- [name in small letters] = { colours = list, grade = lowest grade }
 for name, value in pairs(type(Config.Jobs) == 'table' and Config.Jobs or { Config.Jobs }) do
-    if type(name) == 'number' then name, value = value, true end                                            -- { 'police', 'ambulance' }
-    if type(name) == 'string' and value then
+    if type(name) == 'number' then name, value = value, value and true end                                  -- { 'police', 'ambulance' }
+    if value and not clear(name, value) then
+        print(("^3config.lua: there is a mistake in Config.Jobs (%s), so nobody gets a siren by it. Write it like police = { 'blue', 'red', grade = 2 }, the grade as a number.^7")
+            :format(type(name) == 'table' and 'a bracket too many' or shown(name)))
+    elseif value then
         local grade, before = tonumber(type(value) == 'table' and value.grade or value), #unknown           -- police = 2 means: from this grade on
         local his = (value == true or tonumber(value)) and {} or colours(value)
         if #his == 0 and #unknown == before then his = { 'blue' } end                                       -- not a word about colours
-        if #his > 0 then JOBS[name:lower()] = { colours = his, grade = grade or 0 } end                     -- only colours that do not exist: then no light at all
+        if #his > 0 then JOBS[name:lower():match('^%s*(.-)%s*$')] = { colours = his, grade = grade or 0 } end      -- only colours that do not exist: then no light at all
     end
 end
+complain('Config.Jobs')
 local EVERYONE = Config.Everyone == true and Colours or Config.Everyone and colours(Config.Everyone) or {}
-if #unknown > 0 then print(('^3config.lua: there is no light in %s. The colours are %s.^7'):format(table.concat(unknown, ', '), table.concat(Colours, ', '))) end
+complain('Config.Everyone')
 
+-- The language of the texts, or nothing if there are none for it. "pt-BR" is "pt".
 local function language()
     local code = tostring(Config.Language or 'auto'):lower()
-    if code == 'auto' then code = GetConvar('txAdmin-version', '') ~= '' and GetConvar('txAdmin-locale', 'en') or 'en' end
-    return Texts[code] and code or 'en'
+    if code == 'auto' then code = GetConvar('txAdmin-version', '') ~= '' and GetConvar('txAdmin-locale', 'en'):lower() or 'en' end
+    local short = code:match('^(%a%a)[-_]')
+    return Texts[code] and code or Texts[short] and short or nil
 end
 
 -- Players ------------------------------------------------------------------------------------------------------------------------
@@ -111,7 +134,12 @@ local function drop(net, what, player)
     tell(net, what, player)
 end
 
--- While there are lights: a look now and then whether their cars are still there and whole.
+-- Is his car still there, and whole? If it goes between two of these questions, the server answers with an error.
+local function whole(net, light)
+    return DoesEntityExist(light.car) and NetworkGetNetworkIdFromEntity(light.car) == net and GetVehicleEngineHealth(light.car) > WRECK
+end
+
+-- While there are lights: a look now and then whether their cars are all right.
 local function watch()
     if any then return end
     any = true
@@ -120,7 +148,8 @@ local function watch()
             Wait(LOOK)
             local gone = {}
             for net, light in pairs(lights) do
-                if not DoesEntityExist(light.car) or NetworkGetNetworkIdFromEntity(light.car) ~= net or GetVehicleEngineHealth(light.car) <= WRECK then gone[#gone + 1] = net end
+                local ok, fine = pcall(whole, net, light)
+                if not ok or not fine then gone[#gone + 1] = net end
             end
             for _, net in ipairs(gone) do drop(net, 'gone', 0) end
         end
@@ -218,7 +247,7 @@ listen('hello', function(player)
         entry.net = net
         list[#list + 1] = entry
     end
-    say(player, 'list', language(), list)
+    say(player, 'list', language() or 'en', list)
 end)
 
 AddEventHandler('playerDropped', function() last[tonumber(source) or 0] = nil end)
@@ -275,3 +304,24 @@ exports('Get', function(car)
     local light = net and lights[net]
     return light and { colour = light.colour, flashing = light.flashing, side = light.side, sound = light.sound or false } or nil
 end)
+
+-- The start: what the owner has written that nobody can use ------------------------------------------------------------------------
+
+if Config.Language and tostring(Config.Language):lower() ~= 'auto' and not language() then
+    local codes = {}
+    for code in pairs(Texts) do codes[#codes + 1] = ("'%s'"):format(code) end
+    table.sort(codes)
+    print(('^3config.lua: Config.Language: there are no texts for %s. Write one of these: %s. Until then they are English.^7'):format(shown(Config.Language), table.concat(codes, ', ')))
+end
+
+if not Texts.en then print('^3texts.lua: the English texts (Texts.en) are gone. They take the place of every line that another language does not have, so copy a block and do not change it.^7') end
+
+-- "%s" stands where the colours or a key come. Translation programs like to make "% s" out of it, or lose it.
+for code, words in pairs(Texts) do
+    for _, key in ipairs({ 'no_colour', 'tip_tap', 'tip_hold', 'tip_sound' }) do
+        local text = words[key]
+        if text and not (type(text) == 'string' and text:find('%s', 1, true) and pcall(string.format, text, '')) then
+            print(('^3texts.lua: "%s" of \'%s\' has to have %%s in it, written exactly like this. The colours or a key come there.^7'):format(key, code))
+        end
+    end
+end

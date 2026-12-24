@@ -10,15 +10,15 @@ Board.kinds = {
 local BODY, LIGHT, EDGE = 250.0, 150.0, 1.04           -- metres. What is there goes a little later than it comes, so that nothing flickers at the edge
 local NEAR, MARGIN = 25.0, 1.5                         -- up to here every LED is a round point, from here on a full square: easier to read from afar
 local SLOTS, AHEAD = 8, 10.0                           -- so many signs shine. Another one must be so much nearer to take the place of one that does
-local PAGE = math.floor(math.max(1, tonumber(Config.PageTime) or 3) * 1000)                                 -- milliseconds, as all of these:
+local PAGE = math.floor(Config.PageTime * 1000)        -- milliseconds, as all of these:
 local FLASH, LIT, RUN, START = 1000, 650, 350, 400     -- one flash, how long it is on, one step of a running arrow, all LEDs on after the start
-local NIGHT = math.max(.2, math.min(1, tonumber(Config.Night) or .5))
+local NIGHT = Config.Night
 local WIDE, HIGH = Picture.WIDE * Picture.POINT, Picture.HIGH * Picture.POINT                               -- pixels of a picture
 -- The folder of our pictures. A new name for every start: FiveM keeps the old folder until the player leaves, and lets nobody put anything into it again.
 local FOLDER = 'gi0_roadsign_' .. GetGameTimer()
 local MOST = 32                                        -- pictures that are kept because they come again, 663 KB each: a running arrow has four, on eight signs
 
-local slow = type(Config.SlowTraffic) == 'table' and Config.SlowTraffic or Config.SlowTraffic and {} or { radius = 0 }
+local slow = Config.SlowTraffic or { radius = 0 }
 local SLOW = { radius = (tonumber(slow.radius) or 45) + 0.0, speed = math.max(1, tonumber(slow.speed) or 30) / 3.6 }        -- metres, metres per second
 Board.slows = SLOW.radius > 0
 
@@ -388,8 +388,9 @@ local function take(data, fresh)
     signs[data.id], sign.told, sign.fresh = sign, data, fresh and GetGameTimer() or nil
     Board.restore(sign)
 end
+local heard = false                                    -- has the server answered?
 RegisterNetEvent('gi0rgi0_roadsign:list', function(language, list)
-    Board.language = language
+    Board.language, heard = language, true
     for id, sign in pairs(signs) do
         if not sign.ghost then
             clear(sign)
@@ -446,7 +447,13 @@ function Board.during(what, ...)
     if not ok then print('^1' .. tostring(problem) .. '^7') end
 end
 
-CreateThread(function() TriggerServerEvent('gi0rgi0_roadsign:hello') end)
+-- FiveM throws events away when very many come at once, and then nobody would answer: without the list he sees no sign and has no key.
+CreateThread(function()
+    repeat
+        TriggerServerEvent('gi0rgi0_roadsign:hello')
+        Wait(10000)
+    until heard
+end)
 
 -- The game crashes when a script goes while one of its objects still stands near the player. So all of them go first.
 AddEventHandler('onResourceStop', function(name)

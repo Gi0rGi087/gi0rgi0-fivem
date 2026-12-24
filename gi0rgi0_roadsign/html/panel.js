@@ -12,6 +12,7 @@ let turn = 0;                                               // number of the las
 let waiting = null;                                         // the server looks at the text: until it has said something, nothing changes any more
 let deaf = 0;                                               // until then no key counts either: the E that opened the panel may still be held
 let fields = [], from = [];                                 // the LEDs of the three pages, as one text of 0 and letters each, and which answer they came with
+let last = lines[0], anew = false;                          // the line in which he wrote last, and does his next letter take the place of what stands there?
 
 // The game -------------------------------------------------------------------------------------------------------------------
 
@@ -120,6 +121,12 @@ function turnTo(number) {
     changed();
 }
 
+// To a line, and what stands there is marked: whatever he types takes its place, as in every other form. (A click with the mouse sets the cursor as usual.)
+function goTo(node) {
+    node.focus();
+    if (lines.includes(node)) node.select();
+}
+
 // A ready message, or nothing at all: the page is empty then.
 function take(message) {
     page().lines = [0, 1, 2].map((n) => message.lines?.[n] || '');
@@ -137,7 +144,12 @@ async function loadMessages() {
         button.type = 'button';
         button.setAttribute('aria-label', [...message.lines.filter(Boolean), message.arrow && texts[message.arrow]].filter(Boolean).join(' '));
         button.append(canvas);
-        button.onclick = () => take(message);
+        button.onclick = (event) => {
+            take(message);
+            last = lines[0];                                // he mostly wants to change a word in it
+            anew = true;
+            if (event.detail) goTo(last);                   // with the mouse. With the keyboard he stays where he is, until he types
+        };
         return button;
     }));
     all('#messages canvas').forEach((canvas, n) => draw(canvas, list[n].field, list[n].colour));
@@ -207,8 +219,7 @@ function show(data) {
     const box = $('panel').getBoundingClientRect();
     state.share = box.right / innerWidth;                   // the camera leaves so much room for the panel
     fill();
-    lines[0].focus();
-    lines[0].select();
+    goTo(lines[0]);
     changed();
     loadMessages();
 }
@@ -230,9 +241,11 @@ lines.forEach((input, n) => {
     };
     input.addEventListener('input', (event) => { if (!event.isComposing) typed(); });
     input.addEventListener('compositionend', typed);        // an accent that is made of two keys
+    input.addEventListener('focus', () => { last = input; anew = false; });
 });
 
 for (const input of all('[name=page]')) input.onchange = () => turnTo(Number(input.value));
+for (const label of pages) label.onclick = (event) => { if (event.target.tagName !== 'INPUT') setTimeout(() => goTo(lines[0])); };      // with the mouse, once the page is turned
 for (const input of all('[name=arrow]')) input.onchange = () => { page().arrow = input.value; changed(); };
 for (const input of all('[name=colour], [name=kind]')) input.onchange = () => { state[input.name] = input.value; changed(); };
 for (const name of ['flash', 'slow', 'keep']) $(name).onchange = () => { state[name] = $(name).checked; changed(); };
@@ -246,16 +259,18 @@ addEventListener('beforeinput', (event) => { if (quiet()) event.preventDefault()
 addEventListener('keydown', (event) => {
     if (!open || event.isComposing) return;
     const at = event.target, line = lines.indexOf(at), { key } = event;
+    const plain = !event.ctrlKey && !event.altKey && !event.metaKey || event.getModifierState('AltGraph');
     if (key === 'Escape') {
         tell('close');
     } else if (quiet()) {
         // nothing happens
     } else if (key === 'PageDown' || key === 'PageUp') {
         turnTo(state.page + (key === 'PageDown' ? 1 : -1));
+        if (line >= 0) goTo(at);
     } else if (line >= 0 && (key === 'Enter' || key === 'ArrowDown')) {
-        (lines[line + 1] || (key === 'Enter' ? $('place') : at)).focus();
+        if (line < 2 || key === 'Enter') goTo(lines[line + 1] || $('place'));
     } else if (line > 0 && key === 'ArrowUp') {
-        lines[line - 1].focus();
+        goTo(lines[line - 1]);
     } else if (key === 'Enter' && at.type === 'checkbox') {
         at.click();
     } else if (at.closest?.('#messages') && key.startsWith('Arrow')) {
@@ -264,9 +279,11 @@ addEventListener('keydown', (event) => {
     } else if (key === 'Tab') {
         // From the last one to the first and back: the keyboard must not leave the panel.
         const stops = all('#panel button, #panel input').filter((node) => node.offsetParent && !node.disabled && node.tabIndex === 0 && (node.type !== 'radio' || node.checked));
-        const next = stops[stops.indexOf(at) + (event.shiftKey ? -1 : 1)] || stops[event.shiftKey ? stops.length - 1 : 0];
-        next.focus();
+        goTo(stops[stops.indexOf(at) + (event.shiftKey ? -1 : 1)] || stops[event.shiftKey ? stops.length - 1 : 0]);
     } else {
+        // A click on an arrow or a colour has taken the keyboard away from the text. The letter goes on where he wrote last: the browser puts it there.
+        const writes = key === 'Backspace' || key === 'Delete' || plain && key.length === 1 && key !== ' ';
+        if (line < 0 && writes) anew ? goTo(last) : last.focus();
         return;
     }
     event.preventDefault();

@@ -1,26 +1,34 @@
 # gi0rgi0_roofsiren — Roof Siren: an arm out of the window puts a flashing siren on the roof of any car
 
+![His hand has just let go, and the siren on the roof is burning](../media/roofsiren/arm.jpg)
+
 One key at the wheel. The window goes down, the driver reaches out, and a flashing siren sits on the roof, as detectives do it in films. Another key, and it wails. He takes it off in the same way.
 
 - **You see him do it.** The siren is in his hand, he puts it on the roof, and it starts to flash. No light that is suddenly there.
-- **With sound, if he wants it:** the sirens of the game's own police cars, from the car on which it sits, so everybody near hears where it comes from. Blue and red have it, amber does not. You choose the sound, also one from a pack of your own.
-- **On any car, with nothing to set up.** The script looks where the roof is, also on add-on cars and on cars with the wheel on the right. We tried all 650 cars of the game: it found a place on 631. Nearly all the others are open: buggies, golf carts, tractors, roadsters.
+- **With sound, if he wants it:** the sirens of the game's own police cars, from the car on which it sits, so everybody near hears where it comes from. Blue and red have it, the other colours do not. You choose which colours have one, and the sound, also one from a pack of your own.
+- **On any car, with nothing to set up.** The script measures the roof itself, so there is no list of cars to keep. We tried all 650 cars of the game: it found a place on 631. Nearly all the others are open: buggies, golf carts, tractors, roadsters.
 - **Five colours:** blue, red, amber, green and white. The police have blue and red, medics red and blue, mechanics and tow trucks amber.
 - **You see it by day,** at 80 metres in the sun, and at night it does not blind you.
 - **All players see the same flash:** single, double, triple, or a rhythm of your own.
 - **No framework needed, no database, no item.** On Qbox, QBCore and ESX the job decides who may use it.
-- **Easy on your server.** While no car has a siren, nothing runs. With eight of them flashing in sight, our test PC showed as many pictures a second as without them.
+- **Easy on your server.** While no car has a siren, nothing runs. With eight of them in sight that flash and sound at the same time, our test PC ran at 114 FPS, and at 119 with the same eight cars without them.
+
+| | | |
+|---|---|---|
+| ![A car with a blue siren right behind another one](../media/roofsiren/chase.jpg) | ![Twelve cars, from the taxi to the bus, each with a siren on its roof](../media/roofsiren/roofs.jpg) | ![The five colours](../media/roofsiren/colours.jpg) |
+
+See and hear it: [39 seconds in the game](https://www.youtube.com/watch?v=IigK9kmfl7Y). The cars and people in the pictures are from the game.
 
 It speaks the language of your txAdmin: English, French, German, Spanish, Portuguese, Italian, Dutch, Polish and Turkish.
 
-Version 1.0.0. Tested in the game on Qbox, QBCore and ESX (GTA V Legacy, FXServer 38435): who may use it and in which colour, the place on all 650 cars, the arm from both front seats in small, low, tall and ordinary cars, all colours by day and at night, 180 km/h and jumps, a convertible that opens its roof, a car that blows up, one that is deleted, the sound with both keys (Qbox and ESX), and the exports. Not yet tested in the game: a second player, a sound pack, GTA V Enhanced. More than 400 automatic tests check the rest: the rules of the server on Qbox, QBCore and ESX, several players who do anything at any moment, and players who join later.
+Version 1.0.1. Used by hand on Qbox on 24 December 2026. Tested in the game on Qbox, QBCore and ESX, most of it with version 1.0.0 (GTA V Legacy, FXServer 38435): who may use it and in which colour, the place on all 650 cars, the arm from both front seats in small, low, tall and ordinary cars, all colours by day and at night, 180 km/h and jumps, a convertible that opens its roof, a car that blows up, one that is deleted, the sound with both keys (Qbox and ESX), and the exports. Not yet tested in the game: add-on cars, a car with the wheel on the right (there he reaches out on the right), a second player, a sound pack, GTA V Enhanced. More than 400 automatic tests check the rest: the rules of the server on Qbox, QBCore and ESX, several players who do anything at any moment, and players who join later.
 
 ## Install
-1. Download `gi0rgi0_roofsiren-1.0.0.zip` from the [Releases](https://github.com/Gi0rGi087/gi0rgi0-fivem/releases) page and put the `gi0rgi0_roofsiren` folder in your server's `resources` folder. Keep the name of the folder.
+1. Download `gi0rgi0_roofsiren-1.0.1.zip` from the [Releases](https://github.com/Gi0rGi087/gi0rgi0-fivem/releases) page and put the `gi0rgi0_roofsiren` folder in your server's `resources` folder. Keep the name of the folder.
 2. Add `ensure gi0rgi0_roofsiren` to `server.cfg`.
 3. Restart the server. It needs OneSync. With txAdmin that is on, unless you have switched it off.
 
-Then get into a car and press J.
+Then get into a car as an admin, or with one of the jobs below, and press J.
 
 ## What to press
 
@@ -46,7 +54,7 @@ Without a change: players with the job police, sheriff, bcso, sasp, ambulance, m
 
 If the group is new, it needs its people too, one line for each in `server.cfg`: `add_principal identifier.fivem:1234567 group.undercover`.
 
-Whoever has one of the jobs, or the permission, can also use and take off the siren of somebody else when he sits in that car. Nobody can use it while he is dead, in last stand or handcuffed.
+Only the job counts, not whether he is on duty. Whoever has one of the jobs, or the permission, can also use and take off the siren of somebody else when he sits in that car. Nobody can use it while he is dead, in last stand or handcuffed.
 
 ## Settings
 All in `config.lua`, each with a line that explains it: keys, command, language, who may use it and in which colours, which colours have a sound, how it flashes, and whether you want to see the arm.

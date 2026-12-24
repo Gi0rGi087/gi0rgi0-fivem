@@ -34,7 +34,7 @@ Your own pictures on the lamp posts of a street, and five seasons that come by t
 <b><a href="gi0rgi0_roofsiren">Roof Siren</a></b><br>
 One key, and an arm puts a flashing siren on the roof of any car. With sound.<br>
 <sub>Qbox, QBCore, ESX or none</sub><br>
-<b><a href="https://github.com/Gi0rGi087/gi0rgi0-fivem/releases/download/roofsiren-v1.0.0/gi0rgi0_roofsiren-1.0.0.zip">Download 1.0.0</a></b> | <a href="https://youtu.be/IigK9kmfl7Y">Film</a>
+<b><a href="https://github.com/Gi0rGi087/gi0rgi0-fivem/releases/download/roofsiren-v1.0.1/gi0rgi0_roofsiren-1.0.1.zip">Download 1.0.1</a></b> | <a href="https://youtu.be/IigK9kmfl7Y">Film</a>
 </td>
 </tr>
 <tr>
@@ -43,7 +43,7 @@ One key, and an arm puts a flashing siren on the roof of any car. With sound.<br
 <b><a href="gi0rgi0_roadsign">LED Road Sign</a></b><br>
 An LED sign for the road with your own text, for police and road works.<br>
 <sub>Qbox, QBCore, ESX or none</sub><br>
-<b><a href="https://github.com/Gi0rGi087/gi0rgi0-fivem/releases/download/roadsign-v1.0.1/gi0rgi0_roadsign-1.0.1.zip">Download 1.0.1</a></b> | <a href="https://youtu.be/dTyVPz8qn2I">Film</a>
+<b><a href="https://github.com/Gi0rGi087/gi0rgi0-fivem/releases/download/roadsign-v1.0.2/gi0rgi0_roadsign-1.0.2.zip">Download 1.0.2</a></b> | <a href="https://youtu.be/dTyVPz8qn2I">Film</a>
 </td>
 <td width="50%" valign="top">
 <a href="gi0rgi0_carmeet"><img src="media/covers/carmeet.jpg" alt="Car Meet: a red car on a turntable in front of an LED wall"></a><br>

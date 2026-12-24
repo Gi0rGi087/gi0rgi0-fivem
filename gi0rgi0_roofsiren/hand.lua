@@ -24,7 +24,7 @@ local busy, down = {}, {}                              -- [body] = what it does 
 
 -- His body, if this game sees him in this car and his arm may come out.
 local function bodyOf(player, car, side)
-    if Config.Arm == false or not car or player == 0 then return end
+    if not Arm or not car or player == 0 then return end
     local index = GetPlayerFromServerId(player)
     local ped = index ~= -1 and GetPlayerPed(index) or 0
     return ped ~= 0 and GetVehiclePedIsIn(ped, false) == car and ped or nil
@@ -209,9 +209,8 @@ end, false)
 local TAP, SOUND = '+gi0_roofsiren', 'gi0_roofsiren_sound'
 RegisterCommand(SOUND, function() sound() end, false)
 
-local command = (type(Config.Command) == 'string' and Config.Command or Config.Command == nil and 'roofsiren' or ''):gsub('^/', '')
-if command ~= '' then
-    RegisterCommand(command, function(_, args)
+if Command ~= '' then
+    RegisterCommand(Command, function(_, args)
         local word = (args[1] or ''):lower()
         if word == 'off' then hold()
         elseif word ~= 'sound' then tap(args[1])
@@ -221,8 +220,8 @@ end
 
 -- The keys that the owner wants. The players can choose others, so we never write "J": the game shows the key that this player has set.
 local keys = {}
-if type(Config.Key) == 'string' and Config.Key ~= '' then keys.tap = Config.Key end
-if type(Config.SoundKey) == 'string' and Config.SoundKey ~= '' and next(Sounds) then keys.sound = Config.SoundKey end
+if Key ~= '' then keys.tap = Key end
+if SoundKey ~= '' and next(Sounds) then keys.sound = SoundKey end
 local function picture(name) return ('~INPUT_%08X~'):format(joaat(name) & 0xFFFFFFFF) end         -- the plain hash. With the highest bit set, half of them show nothing
 
 -- What the keys can do. He reads it the first time he puts it on the roof.
@@ -244,7 +243,7 @@ local named = false
 function Hand.words()
     if named then return end
     named = true
-    if command ~= '' then TriggerEvent('chat:addSuggestion', '/' .. command, Light.text('help'), { { name = 'colour', help = Light.text('help_colour') } }) end
+    if Command ~= '' then TriggerEvent('chat:addSuggestion', '/' .. Command, Light.text('help'), { { name = 'colour', help = Light.text('help_colour') } }) end
     if keys.tap then RegisterKeyMapping(TAP, Light.text('key'), 'keyboard', keys.tap) end
     if keys.sound then RegisterKeyMapping(SOUND, Light.text('key_sound'), 'keyboard', keys.sound) end
 end

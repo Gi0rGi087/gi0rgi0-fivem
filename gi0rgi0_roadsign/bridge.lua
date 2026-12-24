@@ -43,11 +43,13 @@ local function helpless(player)
     return state.isHandcuffed
 end
 
--- If a question fails, the framework is just being restarted, perhaps. We look for it again the next time.
+-- If a question fails, the framework has been started again, perhaps: what it has handed us belongs to its last start. We look for it anew and ask once more.
 local function ask(question, player)
-    local ok, one, two = pcall(question, player)
-    if ok then return one, two end
-    framework = nil
+    for _ = 1, 2 do
+        local ok, one, two = pcall(question, player)
+        if ok then return one, two end
+        framework = nil
+    end
 end
 
 function Bridge.job(player)

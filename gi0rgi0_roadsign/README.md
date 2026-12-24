@@ -11,25 +11,25 @@ A police officer, a medic or a road worker puts an LED sign on the street and wr
 - **All players see the same page at the same moment,** also those who join later.
 - **The game's own cars slow down** near a sign.
 - **No framework needed, no database.** On Qbox, QBCore and ESX the job decides who may use it. ox_target and qb-target are used if they are there.
-- **Easy on your server.** While no sign stands, nothing runs. With eight signs and running arrows in sight, our test PC showed 117 pictures a second instead of 121.
+- **Easy on your server.** While no sign stands, nothing runs. With eight signs and running arrows in sight, our test PC ran at 125 FPS, and at 123 without them, so there was no difference that we could measure.
 
 | | |
 |---|---|
 | ![Typing: the panel, and the sign that shows every letter](../media/roadsign/panel.jpg) | ![The officer carries the sign to its place](../media/roadsign/carry.jpg) |
 | ![An accident in the evening, and the traffic slows down](../media/roadsign/accident.jpg) | ![Road works with both signs](../media/roadsign/tripod.jpg) |
 
-See it move: [54 seconds in the game](https://www.youtube.com/watch?v=dTyVPz8qn2I).
+See it move: [54 seconds in the game](https://www.youtube.com/watch?v=dTyVPz8qn2I). The cars, people and cones in the pictures are from the game.
 
 It speaks the language of your txAdmin: English, French, German, Spanish, Portuguese, Italian, Dutch, Polish and Turkish.
 
-Version 1.0.1. Tested in the game on Qbox, QBCore and ESX, with ox_target, with qb-target and without either (GTA V Legacy, FXServer 38435): day and night, all letters, putting up, changing and packing up, twelve signs at once, the traffic (on a motorway 27 km/h near the sign, 85 farther away), handcuffed and in last stand, a restart of the script and of the whole server. Not yet tested in the game: several real players at once, and GTA V Enhanced. More than 800 automatic tests check the rest: the rules of the server on Qbox, QBCore and ESX, several players at once, and the panel in a browser at six screen sizes.
+Version 1.0.2. Used by hand on Qbox on 24 December 2026, with a real keyboard and mouse. Tested in the game on Qbox, QBCore and ESX, most of it with the versions before this one, with ox_target, with qb-target and without either (GTA V Legacy, FXServer 38435): day and night, all letters, putting up, changing and packing up, twelve signs at once, the traffic (on a motorway 27 km/h near the sign, 85 farther away), handcuffed and in last stand, a restart of the script and of the whole server. Not yet tested in the game: several real players at once, and GTA V Enhanced. More than 800 automatic tests check the rest: the rules of the server on Qbox, QBCore and ESX, several players at once, and the panel in a browser at six screen sizes.
 
 ## Install
-1. Download `gi0rgi0_roadsign-1.0.1.zip` from the [Releases](https://github.com/Gi0rGi087/gi0rgi0-fivem/releases) page and put the `gi0rgi0_roadsign` folder in your server's `resources` folder. Keep the name of the folder.
+1. Download `gi0rgi0_roadsign-1.0.2.zip` from the [Releases](https://github.com/Gi0rGi087/gi0rgi0-fivem/releases) page and put the `gi0rgi0_roadsign` folder in your server's `resources` folder. Keep the name of the folder.
 2. Add `ensure gi0rgi0_roadsign` to `server.cfg`.
 3. Restart the server. It needs OneSync. With txAdmin that is on, unless you have switched it off.
 
-Then type `/roadsign` in the game.
+Then type `/roadsign` in the game, as an admin or with one of the jobs below.
 
 ## Who may use it
 Without a change: players with the job police, sheriff, bcso, sasp, ambulance, mechanic or tow, and your admins.
@@ -43,14 +43,14 @@ Without a change: players with the job police, sheriff, bcso, sasp, ambulance, m
 
 If the group is new, it needs its people too, one line for each in `server.cfg`: `add_principal identifier.fivem:1234567 group.roadworks`.
 
-Whoever has one of the jobs, or the permission, can also change and pack up the signs of the others. With `Config.Everyone` all other players can do that only with their own. Nobody can use it while he is dead, in last stand, handcuffed or in a vehicle.
+Only the job counts, not whether he is on duty. Whoever has one of the jobs, or the permission, can also change and pack up the signs of the others. With `Config.Everyone` all other players can do that only with their own. Nobody can use it while he is dead, in last stand, handcuffed or in a vehicle.
 
 ## What to press
 
 | Where | Keys |
 |---|---|
 | anywhere | `/roadsign` opens the panel. You can also give it a key: `Config.Key` |
-| in the panel | the mouse, or only the keyboard: Enter goes to the next line and then to the button, Tab and the arrow keys reach everything else, Page up and Page down change the page, Esc closes |
+| in the panel | the mouse, or only the keyboard: Enter goes to the next line and then to the button, Tab and the arrow keys reach everything else, Page up and Page down change the page, Esc closes. What stands in a line is marked when you come to it, so what you type takes its place |
 | while you carry the sign | look where it should stand, turn it with the mouse wheel or the left and right arrow keys, Enter puts it up, Backspace goes back to the text, Esc stops. It is red where it cannot stand, for example when a car or a person is in the way |
 | at a sign | E changes the text, hold G to pack it up. With a target script both are in its list |
 
@@ -58,7 +58,7 @@ Whoever has one of the jobs, or the permission, can also change and pack up the 
 - `/roadsign clear` takes all signs away, `/roadsign clear 50` those within 50 metres. In the server console: `roadsign clear`.
 - **Keep after a restart:** a switch in the panel that only staff see. Such a sign can be changed and packed up by staff only. All others are gone after a restart, and 30 minutes after their owner has left the server.
 - **The server console names the writer of every text:** `Morgan (3) put up sign 5: ACCIDENT / AHEAD`.
-- **Words that nobody may write:** `Config.BadWords`. It also finds `F.U C K`, `FUCK1NG` and `F*CK`. No list finds everything, though, and the one that comes with it holds only examples: add yours.
+- **Words that nobody may write:** `Config.BadWords`. It also finds `F.U C K`, `FUCK1NG`, `F*CK` and `F€CK`. The list that comes with it has the worst words in English, words of hate, and a few in other languages. No list finds everything: add what your server does not want to read, and take out what troubles it.
 
 ## Settings
 All in `config.lua`, each with a line that explains it: who may use it, how many signs a player may have (4) and how many may stand on the server (60), when they go away, how much the traffic slows down, how long a page stays, how bright the letters are at night, language, key.
@@ -72,7 +72,7 @@ Config.Messages = {
 }
 ```
 
-**Other words or another language:** `texts.lua`. Copy a block, change the two letters to those of txAdmin and translate it. Leave `%s` and `%d` as they are, a name or a number comes there. You are welcome to send it to us.
+**Other words or another language:** `texts.lua`. Copy a block, change the two letters to those of txAdmin and translate it. Leave `%s` and `%d` as they are, a key or a number comes there. You are welcome to send it to us.
 
 **"ZOMBIES AHEAD":** with `Config.Tamper = 20` every player can change the text of a sign after 20 seconds of work on it. It is off until you switch it on. The forbidden words count here too, and the console says who it was.
 
@@ -108,6 +108,7 @@ Use `AddEventHandler` as shown and not `RegisterNetEvent`, or players could writ
 - The signs have capital letters only: Latin with the accents of European languages, Greek and Cyrillic, numbers and the usual marks. If a letter is missing, the panel says so.
 - A sign stands in every routing bucket, so players in other "dimensions" see it too.
 - It is solid: a car that drives into it stops there, and the sign stays where it is.
+- A line has at most 24 letters. Two signs stand at least 1.5 metres apart.
 - Rockstar's rules for FiveM forbid advertising for real companies in the game. That is true for road signs as well.
 
 ## Support

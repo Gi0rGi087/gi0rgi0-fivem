@@ -4,12 +4,12 @@ game 'gta5'
 name 'gi0rgi0_roadsign'
 author 'Gi0rGi0'
 description 'LED road sign: put one on the street, type your own text, and every player reads it'
-version '1.0.1'
+version '1.0.2'
 
 -- The server looks where a player stands, and that needs OneSync (on by default).
 dependency '/onesync'
 
-shared_scripts { 'config.lua', 'texts.lua', 'letters.lua', 'picture.lua', 'pages.lua' }
+shared_scripts { 'config.lua', 'texts.lua', 'settings.lua', 'letters.lua', 'picture.lua', 'pages.lua' }
 server_scripts { 'words.lua', 'bridge.lua', 'server.lua' }
 client_scripts { 'client.lua', 'near.lua', 'place.lua', 'panel.lua' }
 

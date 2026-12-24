@@ -12,11 +12,16 @@ local looking, flashing = false, false
 
 -- Words --------------------------------------------------------------------------------------------------------------------------
 
+-- If a translation has a mistake in its percent sign ("% s"), the English text takes its place. The server console names it at the start.
 function Light.text(key, ...)
-    local text = (Texts[Light.language] or {})[key] or Texts.en[key] or key
+    local english = (Texts.en or {})[key]
+    local text = (Texts[Light.language] or {})[key] or english or key
     if select('#', ...) == 0 then return text end
-    local ok, done = pcall(string.format, text, ...)
-    return ok and done or Texts.en[key]:format(...)
+    for _, try in ipairs({ text, english }) do
+        local ok, done = pcall(string.format, try, ...)
+        if ok then return done end
+    end
+    return text
 end
 
 -- A short line in the game's own style, above the map
@@ -232,8 +237,9 @@ RegisterNetEvent('gi0rgi0_roofsiren:light', function(net, data, what, player)
     look()
 end)
 
+local heard = false                                    -- has the server answered?
 RegisterNetEvent('gi0rgi0_roofsiren:list', function(language, list)
-    Light.language = language
+    Light.language, heard = language, true
     Hand.words()
     for _, entry in ipairs(list) do
         if not all[entry.net] then all[entry.net] = { model = entry.model, colour = entry.colour, flashing = entry.flashing, side = entry.side, sound = entry.sound } end
@@ -243,7 +249,13 @@ end)
 
 RegisterNetEvent('gi0rgi0_roofsiren:no', function(why, more) Light.say(why, more) end)
 
-CreateThread(function() TriggerServerEvent('gi0rgi0_roofsiren:hello') end)
+-- FiveM throws events away when very many come at once, and then nobody would answer: without the list he has no keys and sees no light.
+CreateThread(function()
+    repeat
+        TriggerServerEvent('gi0rgi0_roofsiren:hello')
+        Wait(10000)
+    until heard
+end)
 
 AddEventHandler('onResourceStop', function(name)
     if name ~= GetCurrentResourceName() then return end
