@@ -34,7 +34,7 @@ A lit sign with your own words on the roof of any car, and every letter appears 
 <b><a href="gi0rgi0_shutter">Roller Shutter</a></b><br>
 A steel shutter that players pull down by hand, with your own picture on it.<br>
 <sub>Qbox, QBCore, ESX or none</sub><br>
-<b><a href="https://github.com/Gi0rGi087/gi0rgi0-fivem/releases/download/shutter-v1.0.0/gi0rgi0_shutter-1.0.0.zip">Download 1.0.0</a></b> | <a href="https://youtu.be/l0YpojBKHgQ">Film</a>
+<b><a href="https://github.com/Gi0rGi087/gi0rgi0-fivem/releases/download/shutter-v1.0.1/gi0rgi0_shutter-1.0.1.zip">Download 1.0.1</a></b> | <a href="https://youtu.be/l0YpojBKHgQ">Film</a>
 </td>
 </tr>
 <tr>

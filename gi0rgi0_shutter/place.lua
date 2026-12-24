@@ -40,29 +40,45 @@ local function ray(ax, ay, az, bx, by, bz)
     if hit == 1 or hit == true then return at.x, at.y, at.z, normal.x, normal.y, normal.z end
 end
 
--- How much of the ground on this side of the opening belongs to a room of a building, 0 to 3? side: 1 = where he stands, -1 = beyond it. The game knows that as long
--- as he is near. (GetInteriorAtCoords is of no use: it counts the street as part of the shop, up to 8 metres before it.)
-local function indoors(opening, side)
+-- How much of the ground on one side of this place belongs to a room of a building, 0 to 3? x, y = the direction. The game knows that as long as he is near.
+-- (GetInteriorAtCoords is of no use: it counts the street as part of the shop, up to 8 metres before it.)
+local function indoors(place, x, y)
     local many = 0
     for _, far in ipairs(ROOMS) do
-        if GetInteriorFromCollision(opening.x + opening.nx * far * side, opening.y + opening.ny * far * side, opening.z + 1.0) ~= 0 then many = many + 1 end
+        if GetInteriorFromCollision(place.x + x * far, place.y + y * far, place.z + 1.0) ~= 0 then many = many + 1 end
     end
     return many
 end
 
--- The place that he looks at: fitted into the opening, or in front of him where there is no wall. The picture looks at him, unless he stands in the shop and
--- looks out: the picture belongs to the street, and what is behind it counts as inside. The panel says so, and can turn it round. out = it looks away from him.
+-- The picture belongs to the street, and what is behind it counts as inside. Would one that looks to x, y look into the shop?
+-- "More" and not "a room here and none there": in a thick wall, or with a step before the door, the shop does not begin where the wall does.
+local function looksIn(place, x, y) return indoors(place, x, y) > indoors(place, -x, -y) end
+
+local beyond                                           -- so far before him it was measured from the street the last time (Fit.beyond)
+local function street(x, y, z) return GetInteriorFromCollision(x, y, z + 1.0) == 0 end
+
+-- The place that he looks at: fitted into the opening, or in front of him where there is no wall. The picture looks at him, unless he stands in the shop and looks
+-- out: then it hangs where it would hang if he stood in the street. The panel says on which side he stands, and can turn it round.
+-- out = it is turned round, its back is at the wall that was measured.
 local function find(ped)
     local me, eye, turn = GetEntityCoords(ped), GetGameplayCamCoord(), GetGameplayCamRot(2).z
-    local opening = Fit.opening(ray, { x = me.x, y = me.y, z = me.z - 1.0 }, eye, turn)
-    if opening then
-        local to = Fit.mount(opening, inside)
-        -- "More" and not "a room here and none there": in a thick wall, or with a step before the door, the shop does not begin where the wall does
-        if indoors(opening, 1) > indoors(opening, -1) then to.turn, to.out = (to.turn + 180) % 360, true end
-        return to
+    local feet, x, y, back, to = { x = me.x, y = me.y, z = me.z - 1.0 }, math.sin(math.rad(turn)), -math.cos(math.rad(turn)), nil, nil      -- x, y = behind him
+    local opening = Fit.opening(ray, feet, eye, turn)
+    if GetInteriorFromCollision(me.x, me.y, me.z) ~= 0 or indoors(feet, x, y) > 0 then                       -- he stands in a room
+        back, beyond = Fit.beyond(ray, feet, turn, beyond, street)
+        if not back and not (opening and opening.measured) then back = Fit.beyond(ray, feet, turn, nil, street, true) or Fit.beyond(ray, feet, turn) end
     end
-    local r = math.rad(turn)
-    return { x = me.x - math.sin(r) * NOTHING, y = me.y + math.cos(r) * NOTHING, z = me.z - 1.0, turn = turn % 360, wide = WIDE, high = HIGH }
+    opening = back or opening
+    if opening then
+        to = Fit.mount(opening, inside)
+    else
+        opening = { x = me.x - x * NOTHING, y = me.y - y * NOTHING, z = me.z - 1.0, nx = x, ny = y }
+        to = { x = opening.x, y = opening.y, z = opening.z, turn = turn % 360, wide = WIDE, high = HIGH }
+    end
+    local turned = looksIn(opening, opening.nx, opening.ny)
+    if back then turned = not looksIn(opening, -opening.nx, -opening.ny) end                                -- its front looks to the street already
+    if turned then to.turn, to.out = (to.turn + 180) % 360, true end
+    return to
 end
 
 -- One line in the middle, above the keys: the size, or why it cannot hang there. The game has a place of its own for such a line, but the keys at the bottom
@@ -153,6 +169,7 @@ function Place.choose(ghost, old)
     local ped, bar = PlayerPedId(), hints()
     local start, measured, told, how = GetGameTimer(), 0, nil, nil
     local byHand, since = old ~= nil, {}               -- since: when an arrow key went down
+    local turned = byHand                              -- he has turned it himself, now or before
     while not how do
         Wait(0)
         quiet()
@@ -169,7 +186,7 @@ function Place.choose(ghost, old)
             return math.min(1.2, .15 + (time - since[control] - 300) / 1000) * GetFrameTime()
         end
 
-        if hit(SPACE) then byHand, measured = false, 0 end
+        if hit(SPACE) then byHand, turned, measured = false, false, 0 end
         if hit(G) then
             inside = not inside
             if byHand then                             -- as deep as it would hang then
@@ -182,7 +199,7 @@ function Place.choose(ghost, old)
         local turn = hit(WHEEL_UP) and 1 or hit(WHEEL_DOWN) and -1 or 0
         local across, along = far(RIGHT) - far(LEFT), far(UP) - far(DOWN)
         if turn ~= 0 or across ~= 0 or along ~= 0 then
-            byHand = true
+            byHand, turned = true, turned or turn ~= 0
             local to = { x = ghost.x, y = ghost.y, z = ghost.z, turn = (ghost.turn + turn * (down(SHIFT) and 1 or 5)) % 360, wide = ghost.wide, high = ghost.high }
             if down(CTRL) then
                 to.wide, to.high = between(to.wide + across * 2, Moves.WIDE), between(to.high + along, Moves.HIGH)
@@ -210,6 +227,11 @@ function Place.choose(ghost, old)
             how = 'stop'
         elseif hit(ENTER) and not why and ghost.parts and time - start > 700 then
             how = 'next'                               -- not in the first moment: the Enter that has sent the command may still be held, and Windows repeats it
+            local x, y = math.sin(math.rad(ghost.turn)), -math.cos(math.rad(ghost.turn))
+            if byHand and not turned and looksIn(ghost, x, y) then                                 -- he has moved it from the middle of a hall to its door: only here one can tell the sides
+                ghost.out = not ghost.out
+                follow(ghost, { x = ghost.x, y = ghost.y, z = ghost.z, turn = (ghost.turn + 180) % 360, wide = ghost.wide, high = ghost.high })
+            end
         end
     end
     if bar then SetScaleformMovieAsNoLongerNeeded(bar) end

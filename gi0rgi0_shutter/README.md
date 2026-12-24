@@ -16,10 +16,10 @@ One key in front of the shop. He reaches up, takes the rail with both hands and 
 
 It speaks the language of your txAdmin: English, French, German, Spanish, Portuguese, Italian, Dutch, Polish and Turkish.
 
-Version 1.0.0. Tested in the game on Qbox, QBCore and ESX (GTA V Legacy, FXServer 38435), with one player, with ox_target, with qb-target and without either. On all three: the key, its sounds, a player, an NPC, somebody who lies there and a car under it, a real shop with command and panel, from the street and from inside, and who may use it (jobs, grades, staff, from inside only, in handcuffs). On Qbox also: bare steel, colours, names and own pictures by day and at night, a car and a truck against a closed one, a truck through an open one, opening hours, two more shops, twelve at once, a restart of the script while he stands there, and a way of 1.2 kilometres and back. Not yet tested in the game: two players at once, GTA V Enhanced. More than 1,000 automatic tests check the rest: the rules of the server on Qbox, QBCore and ESX, three players who do anything at any moment, players who join while it moves, and the panel in a browser at several screen sizes.
+Version 1.0.1. Tested in the game on Qbox, QBCore and ESX, most of it with version 1.0.0 (GTA V Legacy, FXServer 38435), with one player, with ox_target, with qb-target and without either. On all three: the key, its sounds, a player, an NPC, somebody who lies there and a car under it, a real shop with command and panel, from the street and from inside, and who may use it (jobs, grades, staff, from inside only, in handcuffs). On Qbox also: bare steel, colours, names and own pictures by day and at night, a car and a truck against a closed one, a truck through an open one, opening hours, two more shops, twelve at once, a restart of the script while he stands there, and a way of 1.2 kilometres and back. New in 1.0.1 is how a door is measured. That was tested on ESX: six doors, each from three places in the street and from two inside. Not tested: a second player in the game, GTA V Enhanced. More than 1,000 automatic tests check the rest: the rules of the server on Qbox, QBCore and ESX, three players who do anything at any moment, players who join while it moves, and the panel in a browser at several screen sizes.
 
 ## Install
-1. Download `gi0rgi0_shutter-1.0.0.zip` from the [Releases](https://github.com/Gi0rGi087/gi0rgi0-fivem/releases) page and put the `gi0rgi0_shutter` folder in your server's `resources` folder. Keep the name of the folder.
+1. Download `gi0rgi0_shutter-1.0.1.zip` from the [Releases](https://github.com/Gi0rGi087/gi0rgi0-fivem/releases) page and put the `gi0rgi0_shutter` folder in your server's `resources` folder. Keep the name of the folder.
 2. Add `ensure gi0rgi0_shutter` to `server.cfg`.
 3. Restart the server. It needs OneSync. With txAdmin that is on, unless you have switched it off.
 
@@ -35,7 +35,7 @@ Then stand in front of an opening and type `/shutter`.
 ## Put one up
 Staff are your admins who may use all commands. For others, one line in `server.cfg`: `add_ace group.mod shutter.staff allow`. On QBCore the rank "admin" needs a line of its own: `add_ace qbcore.admin shutter.staff allow`.
 
-1. **The place.** `/shutter` shows a see-through shutter in the opening that you look at. The keys stand at the bottom of the screen.
+1. **The place.** `/shutter` shows a see-through shutter in the opening that you look at. If you stand in the shop, it hangs at the same place as from the street. The keys stand at the bottom of the screen.
 
 | Keys | What happens |
 |---|---|
@@ -49,7 +49,7 @@ Staff are your admins who may use all commands. For others, one line in `server.
 | Enter | the place is right |
 | Backspace or Esc | stop |
 
-If the see-through shutter does not sit in the opening, go to the street side and look at it from there, or set it with the keys and turn it round in the panel. That can happen inside a hall that is as wide as its door.
+If the see-through shutter does not sit in the opening, look at it from the other side, or set it with the keys.
 
 2. **The panel.** Colour, picture, name of the shop, who may use it, opening hours. The shutter in front of you shows everything at once. Then "Put it up".
 3. **Inside and outside.** The picture looks to the street, and the side behind it is inside: from there everybody can push the shutter up. The script finds out by itself on which side the shop is. At a gate in a yard there is no shop on either side: there the picture looks at you. The panel says on which side you stand, and "Turn it round" changes it.
