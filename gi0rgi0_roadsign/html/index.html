@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Road sign</title>
+<link rel="stylesheet" href="panel.css">
+</head>
+<body>
+<main id="panel" role="dialog" aria-labelledby="title" hidden>
+    <header>
+        <h1 id="title"></h1>
+        <div id="kinds" class="choice" role="radiogroup">
+            <label><input type="radio" name="kind" value="trailer"><span><svg viewBox="0 0 20 16"><path d="M3 1.5h14v7H3zM10 8.5v3.5M1 12h15.5"/><circle cx="12.5" cy="13" r="2"/></svg><b data-text="trailer"></b></span></label>
+            <label><input type="radio" name="kind" value="tripod"><span><svg viewBox="0 0 20 16"><path d="M4 1.5h12v6H4zM10 7.5v7M10 9.5l-4.5 5M10 9.5l4.5 5"/></svg><b data-text="tripod"></b></span></label>
+        </div>
+        <button id="close" type="button"><svg viewBox="0 0 16 16"><path d="m4 4 8 8m0-8-8 8"/></svg></button>
+    </header>
+
+    <!-- What stands on the sign, LED for LED. A page without anything on it does not count. -->
+    <div id="pages" role="radiogroup">
+        <label><input type="radio" name="page" value="1"><canvas></canvas><i>1</i></label>
+        <label><input type="radio" name="page" value="2"><canvas></canvas><i>2</i></label>
+        <label><input type="radio" name="page" value="3"><canvas></canvas><i>3</i></label>
+    </div>
+
+    <div id="lines">
+        <div class="line"><input type="text" maxlength="24" autocomplete="off" spellcheck="false"><span role="status"></span></div>
+        <div class="line"><input type="text" maxlength="24" autocomplete="off" spellcheck="false"><span role="status"></span></div>
+        <div class="line"><input type="text" maxlength="24" autocomplete="off" spellcheck="false"><span role="status"></span></div>
+    </div>
+
+    <div id="arrows" class="choice" role="radiogroup">
+        <label><input type="radio" name="arrow" value=""><span><svg viewBox="0 0 24 16"><circle cx="12" cy="8" r="5.5"/><path d="m8.1 11.9 7.8-7.8"/></svg></span></label>
+        <label><input type="radio" name="arrow" value="left"><span><svg viewBox="0 0 24 16" class="solid"><path d="M2 8 11 1v4h11v6H11v4z"/></svg></span></label>
+        <label><input type="radio" name="arrow" value="right"><span><svg viewBox="0 0 24 16" class="solid"><path d="M22 8 13 1v4H2v6h11v4z"/></svg></span></label>
+        <label><input type="radio" name="arrow" value="both"><span><svg viewBox="0 0 24 16" class="solid"><path d="M1 8 8 1.5v4h8v-4L23 8l-7 6.5v-4H8v4z"/></svg></span></label>
+        <label><input type="radio" name="arrow" value="up"><span><svg viewBox="0 0 24 16" class="solid"><path d="M12 0 5 7.5h4V16h6V7.5h4z"/></svg></span></label>
+        <label><input type="radio" name="arrow" value="run_left"><span><svg viewBox="0 0 24 16"><path class="wide" d="M7 3 2.5 8 7 13M14 3 9.5 8l4.5 5M21 3l-4.5 5 4.5 5"/></svg></span></label>
+        <label><input type="radio" name="arrow" value="run_right"><span><svg viewBox="0 0 24 16"><path class="wide" d="m3 3 4.5 5L3 13M10 3l4.5 5-4.5 5M17 3l4.5 5-4.5 5"/></svg></span></label>
+    </div>
+
+    <div id="light">
+        <div id="colours" class="choice" role="radiogroup">
+            <label><input type="radio" name="colour" value="amber"><span></span></label>
+            <label><input type="radio" name="colour" value="white"><span></span></label>
+            <label><input type="radio" name="colour" value="red"><span></span></label>
+            <label><input type="radio" name="colour" value="green"><span></span></label>
+        </div>
+        <label class="switch"><input type="checkbox" id="flash"><span></span><b data-text="flash"></b></label>
+    </div>
+
+    <section>
+        <h2 id="messages-title" data-text="messages"></h2>
+        <button id="clear" type="button" data-text="clear"></button>
+        <div id="messages" role="group" aria-labelledby="messages-title"></div>
+    </section>
+
+    <div id="options">
+        <label class="switch"><input type="checkbox" id="slow"><span></span><b data-text="slow"></b></label>
+        <label class="switch"><input type="checkbox" id="keep"><span></span><b data-text="keep"></b></label>
+    </div>
+
+    <footer>
+        <button id="place" type="button"></button>
+        <p id="note" role="status"></p>
+        <p id="keys"><kbd data-text="enter"></kbd><span data-text="next_line"></span><kbd data-text="esc"></kbd><span data-text="close"></span></p>
+    </footer>
+</main>
+<script src="panel.js"></script>
+</body>
+</html>
