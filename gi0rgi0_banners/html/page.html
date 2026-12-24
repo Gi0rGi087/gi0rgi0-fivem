@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Street banners</title>
+<link rel="stylesheet" href="page.css">
+</head>
+<body>
+<!-- What the admin chooses. The keys are read by the game (choose.lua): this page never has the mouse. -->
+<main id="list" hidden>
+    <header>
+        <h1 id="title"></h1>
+        <p id="street"></p>
+    </header>
+    <ul id="rows"></ul>
+    <div id="pictures"></div>
+    <p id="count"></p>
+    <p id="instead"></p>
+    <p id="note" role="status"></p>
+    <footer>
+        <p><kbd>&uarr;</kbd><kbd>&darr;</kbd><span id="key-choose"></span><kbd>&larr;</kbd><kbd>&rarr;</kbd><span id="key-change"></span></p>
+        <p><kbd class="main">Enter</kbd><span id="key-hang"></span><kbd>Backspace</kbd><span id="key-cancel"></span></p>
+    </footer>
+</main>
+<script src="page.js"></script>
+</body>
+</html>

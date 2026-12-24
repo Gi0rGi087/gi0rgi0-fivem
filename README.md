@@ -7,12 +7,21 @@ Free scripts for your FiveM server, with the source. Each one is a ready-to-use 
 <table>
 <tr>
 <td width="50%" valign="top">
+<a href="gi0rgi0_banners"><img src="media/covers/banners.jpg" alt="Street Banners: own banners on the lamp posts of a street"></a><br>
+<b><a href="gi0rgi0_banners">Street Banners</a></b><br>
+Your own pictures on the lamp posts of a street, and five seasons that come by themselves.<br>
+<sub>Qbox, QBCore, ESX or none</sub><br>
+<b><a href="https://github.com/Gi0rGi087/gi0rgi0-fivem/releases/download/banners-v1.0.0/gi0rgi0_banners-1.0.0.zip">Download 1.0.0</a></b> | <a href="https://youtu.be/GOpoF6AF8q8">Film</a>
+</td>
+<td width="50%" valign="top">
 <a href="gi0rgi0_roofsiren"><img src="media/covers/roofsiren.jpg" alt="Roof Siren: an arm puts a blue flashing light on the roof of a car"></a><br>
 <b><a href="gi0rgi0_roofsiren">Roof Siren</a></b><br>
 One key, and an arm puts a flashing siren on the roof of any car. With sound.<br>
 <sub>Qbox, QBCore, ESX or none</sub><br>
 <b><a href="https://github.com/Gi0rGi087/gi0rgi0-fivem/releases/download/roofsiren-v1.0.0/gi0rgi0_roofsiren-1.0.0.zip">Download 1.0.0</a></b> | <a href="https://youtu.be/IigK9kmfl7Y">Film</a>
 </td>
+</tr>
+<tr>
 <td width="50%" valign="top">
 <a href="gi0rgi0_roadsign"><img src="media/covers/roadsign.jpg" alt="LED Road Sign: ZOMBIES AHEAD in amber letters beside a street at night"></a><br>
 <b><a href="gi0rgi0_roadsign">LED Road Sign</a></b><br>
@@ -20,8 +29,6 @@ An LED sign for the road with your own text, for police and road works.<br>
 <sub>Qbox, QBCore, ESX or none</sub><br>
 <b><a href="https://github.com/Gi0rGi087/gi0rgi0-fivem/releases/download/roadsign-v1.0.1/gi0rgi0_roadsign-1.0.1.zip">Download 1.0.1</a></b> | <a href="https://youtu.be/dTyVPz8qn2I">Film</a>
 </td>
-</tr>
-<tr>
 <td width="50%" valign="top">
 <a href="gi0rgi0_carmeet"><img src="media/covers/carmeet.jpg" alt="Car Meet: a red car on a turntable in front of an LED wall"></a><br>
 <b><a href="gi0rgi0_carmeet">Car Meet</a></b><br>
@@ -29,6 +36,8 @@ A complete car meet with one command, and its 34 objects for your own map.<br>
 <sub>Standalone</sub><br>
 <b><a href="https://github.com/Gi0rGi087/gi0rgi0-fivem/releases/download/carmeet-v1.0.2/gi0rgi0_carmeet-1.0.2.zip">Download 1.0.2</a></b> | <a href="https://youtu.be/eKtbVgjPoV8">Film</a>
 </td>
+</tr>
+<tr>
 <td width="50%" valign="top">
 <a href="gi0rgi0_restart"><img src="media/covers/restart.jpg" alt="Restart Clock: a red sign counts down the last seven seconds"></a><br>
 <b><a href="gi0rgi0_restart">Restart Clock</a></b><br>
@@ -36,8 +45,6 @@ A live countdown before a server restart, which also says when it is cancelled.<
 <sub>Standalone, for txAdmin</sub><br>
 <b><a href="https://github.com/Gi0rGi087/gi0rgi0-fivem/releases/download/restart-v1.0.1/gi0rgi0_restart-1.0.1.zip">Download 1.0.1</a></b> | <a href="https://youtu.be/WKN-jyePv4k">Film</a>
 </td>
-</tr>
-<tr>
 <td width="50%" valign="top">
 <a href="gi0rgi0_kits"><img src="media/covers/kits.jpg" alt="Item Kits: a new player gets water and bandages"></a><br>
 <b><a href="gi0rgi0_kits">Item Kits</a></b><br>
@@ -45,6 +52,8 @@ A starter pack for new players, once, and any kit by a staff command.<br>
 <sub>Qbox, QBCore, ESX Legacy</sub><br>
 <b><a href="https://github.com/Gi0rGi087/gi0rgi0-fivem/releases/download/kits-v1.3.0/gi0rgi0_kits-1.3.0-free.zip">Download 1.3.0</a></b> | <a href="https://youtu.be/69azWFk2mEQ">Film</a>
 </td>
+</tr>
+<tr>
 <td width="50%" valign="top">
 <a href="gi0rgi0_livery"><img src="media/covers/livery.jpg" alt="Livery Showcase: one car, half yellow, half in racing colours"></a><br>
 <b><a href="gi0rgi0_livery">Livery Showcase</a></b><br>
@@ -52,6 +61,7 @@ Show cars that change their livery on a timer, for showrooms and meet-ups.<br>
 <sub>Standalone</sub><br>
 <b><a href="https://github.com/Gi0rGi087/gi0rgi0-fivem/releases/download/livery-v1.0.0/gi0rgi0_livery-1.0.0.zip">Download 1.0.0</a></b> | <a href="https://youtu.be/zctzj_L7br0">Film</a>
 </td>
+<td width="50%"></td>
 </tr>
 </table>
 
@@ -62,13 +72,19 @@ All versions are on the [Releases](https://github.com/Gi0rGi087/gi0rgi0-fivem/re
 <table>
 <tr>
 <td width="50%" valign="top">
+<a href="https://gi0rgi0.tebex.store/package/7906830"><img src="media/covers/banners-pro.jpg" alt="Street Banners Pro: a banner across the same road in four seasons"></a><br>
+<b><a href="https://gi0rgi0.tebex.store/package/7906830">Street Banners Pro</a></b><br>
+Up to 200 streets, banners across the road, a timetable for days and hours, and a panel in the game.<br>
+<sub>Qbox, QBCore, ESX or none</sub><br>
+<b><a href="https://gi0rgi0.tebex.store/package/7906830">USD 9.99 in the store</a></b> | <a href="https://youtu.be/GOpoF6AF8q8">Film</a>
+</td>
+<td width="50%" valign="top">
 <a href="https://gi0rgi0.tebex.store/package/7898993"><img src="media/covers/kits-pro.jpg" alt="Item Kits Pro: water, a burger and a bandage arrive in the inventory"></a><br>
 <b><a href="https://gi0rgi0.tebex.store/package/7898993">Item Kits Pro</a></b><br>
 A claim menu with pictures: daily and weekly kits, for jobs and VIPs, with items and money.<br>
 <sub>Qbox, QBCore, ESX Legacy</sub><br>
 <b><a href="https://gi0rgi0.tebex.store/package/7898993">USD 7.99 in the store</a></b> | <a href="https://youtu.be/TtOdxAQoZvU">Film</a>
 </td>
-<td width="50%"></td>
 </tr>
 </table>
 
@@ -78,6 +94,6 @@ Ask on [Discord](https://discord.gg/ZjPdwwHEvv), open an issue on GitHub and sta
 
 ## Licence
 
-MIT for every script in this repository, see `LICENSE`. The 3D objects of Roof Siren, LED Road Sign and Car Meet have their own licence: free on every server, not for resale, see the `LICENSE` in their folders. The pictures and films here are taken in Grand Theft Auto V, which belongs to Rockstar Games: no licence of ours covers the game that they show.
+MIT for every script in this repository, see `LICENSE`. The 3D objects of Street Banners, Roof Siren, LED Road Sign and Car Meet have their own licence: free on every server, not for resale, see the `LICENSE` in their folders. The pictures and films here are taken in Grand Theft Auto V, which belongs to Rockstar Games: no licence of ours covers the game that they show.
 
 This product is not approved, sponsored, or endorsed by Rockstar Games.

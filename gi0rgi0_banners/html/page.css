@@ -1,0 +1,61 @@
+/* The same box as that of our LED road sign: dark, one colour that shines. */
+:root {
+    --box: rgba(14, 16, 20, 0.94);
+    --edge: rgba(255, 255, 255, 0.10);
+    --row: rgba(255, 165, 31, 0.13);
+    --text: #eef0f3;
+    --soft: #c3c9d0;
+    --muted: #9aa3ad;
+    --amber: #ffa51f;
+    --wrong: #ff8d7a;
+}
+
+* { box-sizing: border-box; margin: 0; }
+
+/* Everything below is in rem, so the list takes the same share of every screen: 16px at 1080p, 32px at 4K, and never too small to read. */
+html { font-size: max(14px, 1.4815vh); }
+html, body { height: 100%; background: transparent; overflow: hidden; color: var(--text); font-family: "Segoe UI", Roboto, Arial, sans-serif; }
+[hidden], p:empty, div:empty { display: none !important; }
+
+#list {
+    position: absolute;
+    top: 50%;
+    left: 3vw;
+    transform: translateY(-50%);
+    width: 25rem;
+    padding: 0.875rem 0 0.75rem;
+    background: var(--box);
+    border: 1px solid var(--edge);
+    border-radius: 0.75rem;
+    box-shadow: 0 0.75rem 2.5rem rgba(0, 0, 0, 0.45);
+}
+#list > :not(#rows) { margin-left: 1.125rem; margin-right: 1.125rem; }
+
+h1 { font-size: 1.25rem; font-weight: 600; line-height: 1.3; }
+#street { font-size: 0.9375rem; line-height: 1.375rem; color: var(--muted); }
+
+#rows { list-style: none; margin: 0.625rem 0; padding: 0; border-block: 1px solid var(--edge); }
+#rows li { display: flex; align-items: center; gap: 0.375rem; height: 2.375rem; padding: 0 1.125rem 0 0.9375rem; border-left: 0.1875rem solid transparent; font-size: 0.9375rem; color: var(--soft); }
+#rows li + li { border-top: 1px solid rgba(255, 255, 255, 0.05); }
+#rows b { flex: none; width: 6.5rem; font-weight: 400; white-space: nowrap; }
+#rows span { flex: 1; min-width: 0; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--text); }
+#rows i { flex: none; width: 0.625rem; font-size: 1.25rem; line-height: 1; font-style: normal; color: transparent; }
+#rows .chosen { background: var(--row); border-left-color: var(--amber); }
+#rows .chosen b { color: var(--text); }
+#rows .chosen i { color: var(--amber); }
+#rows .chosen span { font-weight: 600; }
+
+/* The pictures that take turns from lamp to lamp */
+#pictures { display: flex; gap: 0.375rem; margin-bottom: 0.625rem; }
+#pictures img { width: 1.875rem; height: 5rem; object-fit: contain; background: #23272e; border-radius: 0.125rem; }
+#pictures.wide img { width: 100%; height: auto; aspect-ratio: 8; }
+
+#count { font-size: 0.9375rem; line-height: 1.375rem; color: var(--soft); }
+#instead { margin-top: 0.125rem; font-size: 0.875rem; line-height: 1.25rem; color: var(--muted); }
+#note { margin-top: 0.375rem; font-size: 0.9375rem; line-height: 1.375rem; color: var(--wrong); }
+
+footer { margin-top: 0.625rem; }
+footer p { display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 0.375rem; min-height: 1.75rem; font-size: 0.875rem; color: var(--muted); }
+kbd { min-width: 1.375rem; padding: 0 0.375rem; font: inherit; font-size: 0.8125rem; line-height: 1.25rem; text-align: center; color: var(--soft); border: 1px solid rgba(255, 255, 255, 0.22); border-radius: 0.1875rem; }
+kbd.main { color: #1a1204; background: var(--amber); border-color: var(--amber); }
+span + kbd { margin-left: 0.75rem; }
