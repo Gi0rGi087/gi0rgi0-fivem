@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Roof sign</title>
+<link rel="stylesheet" href="panel.css">
+</head>
+<body>
+<main id="panel" role="dialog" aria-labelledby="title" hidden>
+    <header>
+        <h1 id="title" data-text="title"></h1>
+        <button id="close" type="button"><svg viewBox="0 0 16 16"><path d="m4 4 8 8m0-8-8 8"/></svg></button>
+    </header>
+
+    <div id="shapes" role="radiogroup">
+        <label><input type="radio" name="shape" value="classic"><span><svg viewBox="0 0 40 18"><path d="M4 14 6.5 5.5Q7.2 3.5 9.5 3.5h21q2.3 0 3 2L36 14z"/></svg><b data-text="classic"></b></span></label>
+        <label><input type="radio" name="shape" value="wedge"><span><svg viewBox="0 0 40 18"><path d="M5 15.5 10.5 2h19L35 15.5z"/></svg><b data-text="wedge"></b></span></label>
+        <label><input type="radio" name="shape" value="wide"><span><svg viewBox="0 0 40 18"><path d="M1.5 4h37v8.5h-37zM11 12.5v3m18-3v3"/></svg><b data-text="wide"></b></span></label>
+    </div>
+
+    <!-- In the letters of the sign, in its colours -->
+    <div id="lines">
+        <div class="line"><input type="text" maxlength="24" autocomplete="off" spellcheck="false"><span role="status"></span></div>
+        <div class="line"><input type="text" maxlength="24" autocomplete="off" spellcheck="false"><span role="status"></span></div>
+    </div>
+
+    <div id="colours">
+        <h2 id="colour-title" data-text="colour"></h2>
+        <div class="swatches" id="colour" role="radiogroup" aria-labelledby="colour-title"></div>
+        <h2 id="letters-title" data-text="letters"></h2>
+        <div class="swatches" id="letters" role="radiogroup" aria-labelledby="letters-title"></div>
+    </div>
+
+    <section>
+        <h2 id="signs-title" data-text="signs"></h2>
+        <div id="signs" role="group" aria-labelledby="signs-title"></div>
+    </section>
+
+    <footer>
+        <label class="switch"><input type="checkbox" id="light"><span></span><b data-text="light"></b></label>
+        <div id="buttons">
+            <button id="put" type="button"></button>
+            <button id="off" type="button" data-text="off"></button>
+        </div>
+        <p id="note" role="status"></p>
+        <p id="keys"><kbd data-text="enter"></kbd><span data-text="next_line"></span><kbd data-text="esc"></kbd><span data-text="close"></span></p>
+    </footer>
+</main>
+<script src="panel.js"></script>
+</body>
+</html>
