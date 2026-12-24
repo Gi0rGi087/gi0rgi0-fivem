@@ -4,7 +4,7 @@
 
 txAdmin tells your players about a restart in a box that is gone after a few seconds. This is the clock that stays: small and quiet from five minutes on, large in the last minute. And when an admin cancels the restart, it says so.
 
-See and hear it: [50 seconds in the game](https://www.youtube.com/watch?v=jS5RkWJPMo4).
+See and hear it: [37 seconds in the game](https://www.youtube.com/watch?v=WKN-jyePv4k).
 
 | | |
 |---|---|

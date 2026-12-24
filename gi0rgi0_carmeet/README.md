@@ -15,7 +15,7 @@ Stand on a car park, type `/carmeet`, and a whole car meet is there: entrance ar
 | ![Show places with light tubes](../media/carmeet/show-places.jpg) | ![The stage with the LED wall](../media/carmeet/stage.jpg) |
 | ![A place for car care](../media/carmeet/car-care.jpg) | ![The photo corner](../media/carmeet/photo-corner.jpg) |
 
-See it move: [53 seconds in the game](https://www.youtube.com/watch?v=MuhQ9VAqmto).
+See it move: [40 seconds in the game](https://www.youtube.com/watch?v=eKtbVgjPoV8).
 
 Version 1.0.2. Tested in the game on 23 and 24 December 2026 on a Qbox and an ESX server: FXServer build 38435, GTA V Legacy, game build 3258. Not tested: GTA V Enhanced, and a server with many players.
 

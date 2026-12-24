@@ -8,9 +8,9 @@ Free FiveM scripts by Gi0rGi0, one folder per script. Each folder is a ready-to-
 |---|---|---|---|---|
 | [Roof Siren](gi0rgi0_roofsiren) | One key, and an arm puts a flashing siren on the roof of any car | Qbox, QBCore, ESX or none | 1.0.0 | [see it](https://youtu.be/IigK9kmfl7Y) |
 | [LED Road Sign](gi0rgi0_roadsign) | An LED sign for the road with your own text, for police and road works | Qbox, QBCore, ESX or none | 1.0.1 | [see it](https://youtu.be/dTyVPz8qn2I) |
-| [Restart Clock](gi0rgi0_restart) | A live countdown before a server restart, which also says when it is cancelled | Standalone, for txAdmin | 1.0.1 | [see it](https://youtu.be/jS5RkWJPMo4) |
-| [Car Meet](gi0rgi0_carmeet) | A complete car meet with one command, and its 34 objects for your own map | Standalone | 1.0.2 | [see it](https://youtu.be/MuhQ9VAqmto) |
-| [Item Kits](gi0rgi0_kits) | A starter pack for new players, once, and any kit by a staff command | Qbox, QBCore, ESX Legacy | 1.3.0 | [see it](https://youtu.be/7vTVSOqdpBA) |
+| [Restart Clock](gi0rgi0_restart) | A live countdown before a server restart, which also says when it is cancelled | Standalone, for txAdmin | 1.0.1 | [see it](https://youtu.be/WKN-jyePv4k) |
+| [Car Meet](gi0rgi0_carmeet) | A complete car meet with one command, and its 34 objects for your own map | Standalone | 1.0.2 | [see it](https://youtu.be/eKtbVgjPoV8) |
+| [Item Kits](gi0rgi0_kits) | A starter pack for new players, once, and any kit by a staff command | Qbox, QBCore, ESX Legacy | 1.3.0 | [see it](https://youtu.be/69azWFk2mEQ) |
 | [Livery Showcase](gi0rgi0_livery) | Cycles a vehicle's liveries on a timer, for showrooms and meet-ups | Standalone | 1.0.0 | [see it](https://youtu.be/zctzj_L7br0) |
 
 ![Roof Siren: an arm puts it on the roof](media/roofsiren/arm.jpg)
