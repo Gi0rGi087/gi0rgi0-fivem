@@ -1,37 +1,76 @@
 # Gi0rGi0 FiveM scripts
 
-Free FiveM scripts by Gi0rGi0, one folder per script. Each folder is a ready-to-use resource: copy it into your server's `resources` folder.
+Free scripts for your FiveM server, with the source. Each one is a ready-to-use resource: put its folder into your server's `resources` folder, `ensure` it, and restart.
 
 **[Store](https://gi0rgi0.tebex.store)** | **[Discord](https://discord.gg/ZjPdwwHEvv)**: help, news, your ideas | **[YouTube](https://www.youtube.com/@gi0rgi0gaming)**: every script in the game | **[TikTok](https://www.tiktok.com/@gi0rgi0.gaming)** | **[Instagram](https://www.instagram.com/gi0rgi0gaming/)** | **[Cfx.re forum](https://forum.cfx.re/u/Gi0rGi087/activity/topics)**
 
-| Script | What it does | Frameworks | Version | Film |
-|---|---|---|---|---|
-| [Roof Siren](gi0rgi0_roofsiren) | One key, and an arm puts a flashing siren on the roof of any car | Qbox, QBCore, ESX or none | 1.0.0 | [see it](https://youtu.be/IigK9kmfl7Y) |
-| [LED Road Sign](gi0rgi0_roadsign) | An LED sign for the road with your own text, for police and road works | Qbox, QBCore, ESX or none | 1.0.1 | [see it](https://youtu.be/dTyVPz8qn2I) |
-| [Restart Clock](gi0rgi0_restart) | A live countdown before a server restart, which also says when it is cancelled | Standalone, for txAdmin | 1.0.1 | [see it](https://youtu.be/WKN-jyePv4k) |
-| [Car Meet](gi0rgi0_carmeet) | A complete car meet with one command, and its 34 objects for your own map | Standalone | 1.0.2 | [see it](https://youtu.be/eKtbVgjPoV8) |
-| [Item Kits](gi0rgi0_kits) | A starter pack for new players, once, and any kit by a staff command | Qbox, QBCore, ESX Legacy | 1.3.0 | [see it](https://youtu.be/69azWFk2mEQ) |
-| [Livery Showcase](gi0rgi0_livery) | Cycles a vehicle's liveries on a timer, for showrooms and meet-ups | Standalone | 1.0.0 | [see it](https://youtu.be/zctzj_L7br0) |
+<table>
+<tr>
+<td width="50%" valign="top">
+<a href="gi0rgi0_roofsiren"><img src="media/covers/roofsiren.jpg" alt="Roof Siren: an arm puts a blue flashing light on the roof of a car"></a><br>
+<b><a href="gi0rgi0_roofsiren">Roof Siren</a></b><br>
+One key, and an arm puts a flashing siren on the roof of any car. With sound.<br>
+<sub>Qbox, QBCore, ESX or none</sub><br>
+<b><a href="https://github.com/Gi0rGi087/gi0rgi0-fivem/releases/download/roofsiren-v1.0.0/gi0rgi0_roofsiren-1.0.0.zip">Download 1.0.0</a></b> | <a href="https://youtu.be/IigK9kmfl7Y">Film</a>
+</td>
+<td width="50%" valign="top">
+<a href="gi0rgi0_roadsign"><img src="media/covers/roadsign.jpg" alt="LED Road Sign: ZOMBIES AHEAD in amber letters beside a street at night"></a><br>
+<b><a href="gi0rgi0_roadsign">LED Road Sign</a></b><br>
+An LED sign for the road with your own text, for police and road works.<br>
+<sub>Qbox, QBCore, ESX or none</sub><br>
+<b><a href="https://github.com/Gi0rGi087/gi0rgi0-fivem/releases/download/roadsign-v1.0.1/gi0rgi0_roadsign-1.0.1.zip">Download 1.0.1</a></b> | <a href="https://youtu.be/dTyVPz8qn2I">Film</a>
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+<a href="gi0rgi0_carmeet"><img src="media/covers/carmeet.jpg" alt="Car Meet: a red car on a turntable in front of an LED wall"></a><br>
+<b><a href="gi0rgi0_carmeet">Car Meet</a></b><br>
+A complete car meet with one command, and its 34 objects for your own map.<br>
+<sub>Standalone</sub><br>
+<b><a href="https://github.com/Gi0rGi087/gi0rgi0-fivem/releases/download/carmeet-v1.0.2/gi0rgi0_carmeet-1.0.2.zip">Download 1.0.2</a></b> | <a href="https://youtu.be/eKtbVgjPoV8">Film</a>
+</td>
+<td width="50%" valign="top">
+<a href="gi0rgi0_restart"><img src="media/covers/restart.jpg" alt="Restart Clock: a red sign counts down the last seven seconds"></a><br>
+<b><a href="gi0rgi0_restart">Restart Clock</a></b><br>
+A live countdown before a server restart, which also says when it is cancelled.<br>
+<sub>Standalone, for txAdmin</sub><br>
+<b><a href="https://github.com/Gi0rGi087/gi0rgi0-fivem/releases/download/restart-v1.0.1/gi0rgi0_restart-1.0.1.zip">Download 1.0.1</a></b> | <a href="https://youtu.be/WKN-jyePv4k">Film</a>
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+<a href="gi0rgi0_kits"><img src="media/covers/kits.jpg" alt="Item Kits: a new player gets water and bandages"></a><br>
+<b><a href="gi0rgi0_kits">Item Kits</a></b><br>
+A starter pack for new players, once, and any kit by a staff command.<br>
+<sub>Qbox, QBCore, ESX Legacy</sub><br>
+<b><a href="https://github.com/Gi0rGi087/gi0rgi0-fivem/releases/download/kits-v1.3.0/gi0rgi0_kits-1.3.0-free.zip">Download 1.3.0</a></b> | <a href="https://youtu.be/69azWFk2mEQ">Film</a>
+</td>
+<td width="50%" valign="top">
+<a href="gi0rgi0_livery"><img src="media/covers/livery.jpg" alt="Livery Showcase: one car, half yellow, half in racing colours"></a><br>
+<b><a href="gi0rgi0_livery">Livery Showcase</a></b><br>
+Show cars that change their livery on a timer, for showrooms and meet-ups.<br>
+<sub>Standalone</sub><br>
+<b><a href="https://github.com/Gi0rGi087/gi0rgi0-fivem/releases/download/livery-v1.0.0/gi0rgi0_livery-1.0.0.zip">Download 1.0.0</a></b> | <a href="https://youtu.be/zctzj_L7br0">Film</a>
+</td>
+</tr>
+</table>
 
-![Roof Siren: an arm puts it on the roof](media/roofsiren/arm.jpg)
-
-![LED Road Sign: your own text at night](media/roadsign/night.jpg)
-
-![Car Meet at night](media/carmeet/meet-night.jpg)
-
-![Restart Clock in the last minute](media/restart/last-minute.jpg)
-
-![Livery Showcase](media/livery/livery-cycle.gif)
-
-![Item Kits: a player claims the starter kit](media/kits/kits-starter-claim.jpg)
-
-## Download
-
-Each script has its own ZIP on the [Releases](https://github.com/Gi0rGi087/gi0rgi0-fivem/releases) page. You can also download the whole repository (Code, then Download ZIP) and take only the folders you need.
+All versions are on the [Releases](https://github.com/Gi0rGi087/gi0rgi0-fivem/releases) page. You can also download the whole repository (Code, then Download ZIP) and take only the folders you need.
 
 ## Paid editions
 
-Some scripts have a paid edition with more features, sold on the Gi0rGi0 store: https://gi0rgi0.tebex.store
+<table>
+<tr>
+<td width="50%" valign="top">
+<a href="https://gi0rgi0.tebex.store/package/7898993"><img src="media/covers/kits-pro.jpg" alt="Item Kits Pro: water, a burger and a bandage arrive in the inventory"></a><br>
+<b><a href="https://gi0rgi0.tebex.store/package/7898993">Item Kits Pro</a></b><br>
+A claim menu with pictures: daily and weekly kits, for jobs and VIPs, with items and money.<br>
+<sub>Qbox, QBCore, ESX Legacy</sub><br>
+<b><a href="https://gi0rgi0.tebex.store/package/7898993">USD 7.99 in the store</a></b> | <a href="https://youtu.be/TtOdxAQoZvU">Film</a>
+</td>
+<td width="50%"></td>
+</tr>
+</table>
 
 ## Support
 
@@ -39,6 +78,6 @@ Ask on [Discord](https://discord.gg/ZjPdwwHEvv), open an issue on GitHub and sta
 
 ## Licence
 
-MIT for every script in this repository, see `LICENSE`. The 3D objects of Car Meet, LED Road Sign and Roof Siren have their own licence: free on every server, not for resale, see the `LICENSE` in their folders. The pictures and films here are taken in Grand Theft Auto V, which belongs to Rockstar Games: no licence of ours covers the game that they show.
+MIT for every script in this repository, see `LICENSE`. The 3D objects of Roof Siren, LED Road Sign and Car Meet have their own licence: free on every server, not for resale, see the `LICENSE` in their folders. The pictures and films here are taken in Grand Theft Auto V, which belongs to Rockstar Games: no licence of ours covers the game that they show.
 
 This product is not approved, sponsored, or endorsed by Rockstar Games.
