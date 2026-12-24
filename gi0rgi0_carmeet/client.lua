@@ -16,11 +16,12 @@ local address = Config.ScreenPage or ''
 local replaced, page = {}, nil
 
 -- FiveM exchanges two pictures only if both are in memory at that moment, and the exchange is lost when ours leaves the memory.
--- So ours is loaded first, and it stays.
+-- So ours is loaded first, and it stays. The game is asked for it even if it is there already: then it came with an object, and it would go with it.
 local function replace(name, folder)
+    RequestStreamedTextureDict(OURS, false)
     while not HasStreamedTextureDictLoaded(OURS) do
-        RequestStreamedTextureDict(OURS, false)
         Wait(250)
+        RequestStreamedTextureDict(OURS, false)
     end
     AddReplaceTexture(OURS, name, folder, name)
     replaced[name] = true

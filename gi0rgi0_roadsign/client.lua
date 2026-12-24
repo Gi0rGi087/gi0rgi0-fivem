@@ -84,15 +84,15 @@ local function loaded(name)
 end
 
 -- FiveM exchanges a picture only while the original is in memory, and the exchange is lost when that one leaves. So the original is loaded first,
--- and it stays until the script stops.
+-- and it stays until the script stops. The game is asked for it even if it is there already: then it came with an object, and it would go with it.
 local function exchanged(slot, name)
     if slot.pictures[name] then return true end
+    RequestStreamedTextureDict(name, false)
     if HasStreamedTextureDictLoaded(name) then
         AddReplaceTexture(name, 'gi0_led', FOLDER, slot.name)
         slot.pictures[name] = true
         return true
     end
-    RequestStreamedTextureDict(name, false)
     if late(name) then give(name, 'The game does not get the picture of the object') end
     return false
 end

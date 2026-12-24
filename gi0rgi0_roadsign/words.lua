@@ -67,8 +67,8 @@ local function stands(text, from, word)
             if not here or not here.any and not same(here, letter) then return false end
             if i > from and text[i - 1].last then longest, bit, split = math.max(longest, bit), 0, true end
             bit, real, i = bit + 1, real or not here.digit, i + 1
-            local after = text[i]                                            -- the same letter once more?
-        until not after or here.any or word[n + 1] and same(after, word[n + 1]) or not same(after, letter)
+            local after = text[i]                                            -- the same letter once more? But the K of KEVIN is not one of FUCK KEVIN's first word
+        until not after or here.any or word[n + 1] and same(after, word[n + 1]) or not same(after, letter) or n == #word and text[i - 1].last
     end
     local first, last = text[from].first, text[i - 1].last
     if not real or text[i - 1].any then return false end                     -- 455 is a number, and SHOP***OPEN is no PORN

@@ -4,7 +4,7 @@ game 'gta5'
 name 'gi0rgi0_carmeet'
 author 'Gi0rGi0'
 description 'Objects for car meets and car shows, and a command that puts up a complete meet'
-version '1.0.1'
+version '1.0.2'
 
 -- Where the meet stands reaches the players through the shared state, and that needs OneSync (on by default).
 dependency '/onesync'

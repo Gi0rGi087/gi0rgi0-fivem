@@ -4,7 +4,7 @@ game 'gta5'
 name 'gi0rgi0_roadsign'
 author 'Gi0rGi0'
 description 'LED road sign: put one on the street, type your own text, and every player reads it'
-version '1.0.0'
+version '1.0.1'
 
 -- The server looks where a player stands, and that needs OneSync (on by default).
 dependency '/onesync'

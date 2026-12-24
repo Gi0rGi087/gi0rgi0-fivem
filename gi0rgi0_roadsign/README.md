@@ -22,10 +22,10 @@ See it move: [54 seconds in the game](https://www.youtube.com/watch?v=dTyVPz8qn2
 
 It speaks the language of your txAdmin: English, French, German, Spanish, Portuguese, Italian, Dutch, Polish and Turkish.
 
-Version 1.0.0. Tested in the game on Qbox, QBCore and ESX, with ox_target, with qb-target and without either (GTA V Legacy, FXServer 38435): day and night, all letters, putting up, changing and packing up, twelve signs at once, the traffic (on a motorway 27 km/h near the sign, 85 farther away), handcuffed and in last stand, a restart of the script and of the whole server. Not yet tested in the game: several real players at once, and GTA V Enhanced. More than 800 automatic tests check the rest: the rules of the server on Qbox, QBCore and ESX, several players at once, and the panel in a browser at six screen sizes.
+Version 1.0.1. Tested in the game on Qbox, QBCore and ESX, with ox_target, with qb-target and without either (GTA V Legacy, FXServer 38435): day and night, all letters, putting up, changing and packing up, twelve signs at once, the traffic (on a motorway 27 km/h near the sign, 85 farther away), handcuffed and in last stand, a restart of the script and of the whole server. Not yet tested in the game: several real players at once, and GTA V Enhanced. More than 800 automatic tests check the rest: the rules of the server on Qbox, QBCore and ESX, several players at once, and the panel in a browser at six screen sizes.
 
 ## Install
-1. Download `gi0rgi0_roadsign-1.0.0.zip` from the [Releases](https://github.com/Gi0rGi087/gi0rgi0-fivem/releases) page and put the `gi0rgi0_roadsign` folder in your server's `resources` folder. Keep the name of the folder.
+1. Download `gi0rgi0_roadsign-1.0.1.zip` from the [Releases](https://github.com/Gi0rGi087/gi0rgi0-fivem/releases) page and put the `gi0rgi0_roadsign` folder in your server's `resources` folder. Keep the name of the folder.
 2. Add `ensure gi0rgi0_roadsign` to `server.cfg`.
 3. Restart the server. It needs OneSync. With txAdmin that is on, unless you have switched it off.
 
