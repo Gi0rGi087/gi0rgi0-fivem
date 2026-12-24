@@ -7,7 +7,7 @@ Stand on a car park, type `/carmeet`, and a whole car meet is there: entrance ar
 - **Up in a second, gone in a second.** The command looks at the place first. An object that would stand in a lamp post or a tree is left out, and you are told which.
 - **Real light.** The arch, stage, light towers, tents, tubes, photo wall, LED wall and DJ desk light up what is around them from 9 in the evening to 7 in the morning.
 - **Your own logo without 3D software.** Put a PNG into a folder and it is on the tents, flags, signs or the LED wall.
-- **Easy on your server.** While no meet stands, no script is running. While one stands, one small check per second. 22 MB in total, at most 7,644 triangles per object, three distance versions each.
+- **Easy on your server.** While no meet stands, no script is running (only a web page on the LED wall asks every two seconds whether a wall is near). While one stands, one small check per second. 22 MB in total, at most 7,644 triangles per object, three distance versions each.
 - **Solid.** Players and cars are stopped where they should be, and a car can drive onto the stage and over the cable ramp.
 
 | | |
@@ -17,10 +17,10 @@ Stand on a car park, type `/carmeet`, and a whole car meet is there: entrance ar
 
 See it move: [40 seconds in the game](https://www.youtube.com/watch?v=eKtbVgjPoV8).
 
-Version 1.0.2. Tested in the game on 23 and 24 December 2026 on a Qbox and an ESX server: FXServer build 38435, GTA V Legacy, game build 3258. Not tested: GTA V Enhanced, and a server with many players.
+Version 1.0.3. Used by hand on Qbox on 24 December 2026. Tested in the game on 23 and 24 December 2026 on a Qbox and an ESX server with the versions before this one, and on 24 December 2026 on Qbox with this one: FXServer build 38435, GTA V Legacy, game build 3258. Not tested: GTA V Enhanced, and a server with many players.
 
 ## Install
-1. Download `gi0rgi0_carmeet-1.0.2.zip` from the [Releases](https://github.com/Gi0rGi087/gi0rgi0-fivem/releases) page and put the `gi0rgi0_carmeet` folder in your server's `resources` folder.
+1. Download `gi0rgi0_carmeet-1.0.3.zip` from the [Releases](https://github.com/Gi0rGi087/gi0rgi0-fivem/releases) page and put the `gi0rgi0_carmeet` folder in your server's `resources` folder.
 2. Add `ensure gi0rgi0_carmeet` to `server.cfg`.
 3. Restart the server. It needs OneSync. With txAdmin that is on, unless you have switched it off.
 
@@ -65,7 +65,7 @@ Every object stands on the ground at its own height 0, and its front is the side
 ## Your own logo
 1. Take the template from the folder `templates`, for example `gi0_flag.png`.
 2. Draw your logo on it. Keep the name and the shape. More pixels in the same shape are fine too.
-3. Put it into the folder `pictures` and restart the server.
+3. Put it into the folder `pictures` and restart the server. The game asks for exactly this name, in small letters. If yours is a little different, the server console says how to call it (FXServer 12078 and newer).
 
 Show your own server or crew, not sponsors: Rockstar's rules for FiveM forbid advertising for other companies in the game.
 

@@ -2,9 +2,24 @@
 -- so every player sees the same one, also those who join later. The objects themselves are made in meet.lua.
 
 local KEY = 'gi0_carmeet'
-local COMMAND = Config.Command or ''
 local asked = {}   -- players who used the command and whose game is checking the place right now
 local mistake      -- what is wrong in layout.lua
+
+-- The owner's settings, also when he has written them a little differently. What nobody can use is named in the server console.
+local function wrong(name, what)
+    local value = Config[name]
+    print(('^3config.lua: Config.%s cannot be %s, %s^7'):format(name, type(value) == 'table' and 'a list' or ('"%s"'):format(tostring(value)), what))
+end
+local function word(value)                             -- the command: one word, '' = none
+    if value == true then return 'carmeet' end
+    local text = type(value) == 'string' and value:gsub('^%s*/?', ''):gsub('%s+$', '') or not value and ''
+    if text and not text:find('%s') then return text end
+    wrong('Command', 'a command is one word. Until then it is /carmeet.')
+    return 'carmeet'
+end
+local COMMAND = word(Config.Command)
+if Config.Distance ~= nil and (tonumber(Config.Distance) or 0) <= 0 then wrong('Distance', 'it has to be a number of metres. Until then it is 150.') end
+if Config.ScreenPage and type(Config.ScreenPage) ~= 'string' then wrong('ScreenPage', "it has to be an address in quotation marks. Until then the LED wall shows its picture.") end
 
 local function tell(player, text)
     if player == 0 then return print(text) end
@@ -18,6 +33,9 @@ for i, line in ipairs(Layout) do
     if type(line) ~= 'table' or type(line[1]) ~= 'string' or not tonumber(line[2]) or not tonumber(line[3]) then
         mistake = ('layout.lua: object %d is not complete. It needs a name, metres to the right and metres ahead.'):format(i)
         break
+    elseif line[4] and not tonumber(line[4]) then
+        mistake = ('layout.lua: object %d: the turn has to be a number of degrees, without quotation marks.'):format(i)
+        break
     end
 end
 if mistake then print(mistake) end
@@ -25,7 +43,7 @@ if mistake then print(mistake) end
 -- Numbers of lines in layout.lua, each once and in order. Everything else in the list is dropped.
 local function lines(list)
     local out, seen = {}, {}
-    for _, i in pairs(type(list) == 'table' and list or {}) do
+    for _, i in pairs(type(list) == 'table' and list or { list }) do
         if math.type(i) == 'integer' and Layout[i] and not seen[i] then seen[i] = true; out[#out + 1] = i end
     end
     table.sort(out)
@@ -98,7 +116,7 @@ if COMMAND ~= '' then
             return print(('Use: %s x y z heading'):format(COMMAND))
         end
         asked[player] = force and 'force' or 'look'
-        TriggerClientEvent('gi0rgi0_carmeet:look', player, force)
+        TriggerClientEvent('gi0rgi0_carmeet:look', player, force, COMMAND)
     end, true)
 end
 
@@ -121,16 +139,48 @@ end)
 
 AddEventHandler('playerDropped', function() asked[source] = nil end)
 
+-- A place as people write it: vector4, vector3, { x = ..., y = ..., z = ..., heading = ... } or only the numbers. Without a heading it looks north.
+local function read(at)
+    local found = {}
+    for n, names in ipairs({ { 'x' }, { 'y' }, { 'z' }, { 'w', 'h', 'heading' } }) do
+        names[#names + 1] = n
+        for _, name in ipairs(names) do
+            local ok, value = pcall(function() return at[name] end)
+            found[n] = found[n] or ok and tonumber(value) or nil
+        end
+    end
+    return place(found[1], found[2], found[3], found[4] or 0.0)
+end
+
 -- For other scripts: exports.gi0rgi0_carmeet:open(vector4(x, y, z, heading)) and exports.gi0rgi0_carmeet:close()
 exports('open', function(at, without)
-    local x, y, z, heading = place(at.x, at.y, at.z, at.w)
+    local x, y, z, heading = read(at)
     return open(x, y, z, heading, without)
 end)
 exports('close', close)
 
 -- The shared state outlives a restart of this resource, so it starts clean.
+close()
 if Config.Place then
-    open(Config.Place.x, Config.Place.y, Config.Place.z, Config.Place.w, Config.Without)
-else
-    close()
+    local x, y, z, heading = read(Config.Place)
+    if x then open(x, y, z, heading, Config.Without)
+    else wrong('Place', 'it has to be a place, for example vector4(673.0, -1474.0, 8.73, 15.0). The console prints the right line when you put a meet up.') end
+end
+
+-- The owner's own pictures: the game asks for the exact name, in small letters. A name that is only nearly right shows our picture, and nobody would tell him.
+-- Servers from before December 2024 (12078) cannot look into a folder.
+local OURS = {}
+for _, short in ipairs(Pictures) do OURS['gi0_' .. short] = true end
+local folder = io.readdir and io.readdir(GetResourcePath(GetCurrentResourceName()) .. '/pictures')
+for file in folder and folder:lines() or function() end do
+    local lower = file:lower()
+    if lower:find('%.png$') or lower:find('%.jpe?g$') or lower:find('%.webp$') or lower:find('%.bmp$') or lower:find('%.gif$') then
+        local name = lower:gsub('%.%w+$', ''):gsub('[%.%s%(].*$', ''):gsub('%-', '_')          -- without "(1)", " - Copy" and a second ending
+        if not name:find('^gi0_') then name = 'gi0_' .. name end
+        if not OURS[name] then
+            print(('^3pictures/%s: no object has a picture of this name. The right names stand in the folder "templates".^7'):format(file))
+        elseif file ~= name .. '.png' then
+            print(('^3pictures/%s: the game does not find it. Call it "%s.png"%s.^7'):format(file, name, lower:find('%.png$') and '' or ' and save it as PNG'))
+        end
+    end
 end

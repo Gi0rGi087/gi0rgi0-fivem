@@ -1,3 +1,9 @@
+-- The pictures that an owner can replace: pictures/gi0_<name>.png, see client.lua.
+Pictures = {
+    'arch', 'barrier', 'dj', 'flag', 'flag_red', 'flag_white', 'reserved', 'rollup', 'rules', 'screen',
+    'sign_left', 'sign_right', 'spec', 'table', 'tent', 'tent_red', 'tent_white', 'wall',
+}
+
 -- All objects of the pack. Only used to take them away before the resource stops, see meet.lua.
 Objects = {
     'gi0_barrier_banner', 'gi0_belt_2m', 'gi0_belt_post', 'gi0_cable_ramp', 'gi0_carpet', 'gi0_detail_cart', 'gi0_dj_booth', 'gi0_entrance_arch',

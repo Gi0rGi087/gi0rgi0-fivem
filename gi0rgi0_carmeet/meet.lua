@@ -3,7 +3,8 @@
 
 local KEY = 'gi0_carmeet'
 local THINGS = 1 + 2 + 16 + 256           -- what can be in the way: map, vehicles, objects, plants
-local DISTANCE = tonumber(Config.Distance) or 150
+local DISTANCE = tonumber(Config.Distance) or 0
+if DISTANCE <= 0 then DISTANCE = 150 end  -- the server has named the mistake
 local FLAT = 0.3                          -- what is lower than this lies on the ground and leans with it
 local meet, objects, warned = nil, {}, {}
 local quiet                               -- the place at which the game may not park its own cars
@@ -37,8 +38,8 @@ local function lean(model, x, y, z, turn)
 end
 
 local function clear()
-    for _, object in ipairs(objects) do
-        if DoesEntityExist(object) then DeleteEntity(object) end
+    for _, one in ipairs(objects) do
+        if DoesEntityExist(one.object) then DeleteEntity(one.object) end
     end
     objects = {}
 end
@@ -83,10 +84,19 @@ local function put(list, since)
         local object = CreateObjectNoOffset(thing.model, thing.x, thing.y, thing.z, false, false, false)
         SetEntityRotation(object, thing.pitch, thing.roll, thing.turn, 2, true)
         FreezeEntityPosition(object, true)
-        objects[#objects + 1] = object
+        objects[#objects + 1] = { object = object, thing = thing }
     end
     for _, thing in ipairs(ready) do SetModelAsNoLongerNeeded(thing.model) end
     return rest
+end
+
+-- What another script has deleted, or the game had no room for: once more.
+local function lost()
+    local list = {}
+    for i = #objects, 1, -1 do
+        if not DoesEntityExist(objects[i].object) then list[#list + 1] = table.remove(objects, i).thing end
+    end
+    return list
 end
 
 -- The game parks cars of its own on many car parks. Where a meet stands they go, and no new ones come.
@@ -142,6 +152,7 @@ local function follow(mine)
             noParking(nil)
             todo, tries = nil, 0
         end
+        if todo and #todo == 0 then todo = lost() end
         if todo and #todo > 0 then todo = put(todo, since) end
         Wait(todo and #todo > 0 and 100 or 1000)
     end
@@ -275,7 +286,10 @@ local function check(here)
     return nil, nil, without
 end
 
-RegisterNetEvent('gi0rgi0_carmeet:look', function(force)
+local looking                             -- since when, so that a second /carmeet does not start another look into the middle of the first one
+RegisterNetEvent('gi0rgi0_carmeet:look', function(force, command)
+    if looking and GetGameTimer() - looking < 10000 then return end
+    looking = GetGameTimer()
     local ped = PlayerPedId()
     local at = GetEntityCoords(ped)
     local here = { x = at.x, y = at.y, z = ground(at.x, at.y, at.z) or at.z - 1.0, heading = GetEntityHeading(ped) }
@@ -292,6 +306,7 @@ RegisterNetEvent('gi0rgi0_carmeet:look', function(force)
             if problem then noParking(nil) end
         end
     end
-    if elsewhere then problem = ('%s Find another place, or use /%s force.'):format(problem, Config.Command) end
+    if elsewhere then problem = ('%s Find another place, or use /%s force.'):format(problem, command) end
+    looking = nil
     TriggerServerEvent('gi0rgi0_carmeet:place', here, problem, without)
 end)

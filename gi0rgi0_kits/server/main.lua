@@ -76,6 +76,7 @@ end
 
 -- One-time claim: refused if this owner already has the kit.
 function Kits.claimOnce(src, kitId)
+    if Config.Kits[kitId].staffOnly then return false, 'staff_only' end          -- a mistake in config.lua: in doubt nobody gets it by himself
     local owner = Bridge.owner(src, Config.ClaimPer)
     if not owner then return false, 'not_loaded' end
 
@@ -114,6 +115,45 @@ function Kits.isWhole(number)
     return type(number) == 'number' and number >= 1 and number % 1 == 0
 end
 
+-- The items of a kit as { name = ..., count = ... }. Also understood: 'water', { 'water' }, { water = 3 }, { { 'water', 3 } }, { name = 'water', count = 3 }.
+local function itemsOf(kit)
+    local written = type(kit.items) == 'table' and kit.items or { kit.items or nil }
+    if written.name or written.item then written = { written } end
+    local list, named = {}, {}
+    for _, item in ipairs(written) do list[#list + 1] = type(item) == 'table' and item or { name = item } end
+    for name, count in pairs(written) do
+        if type(name) == 'string' then named[#named + 1] = { name = name, count = count } end
+    end
+    table.sort(named, function(a, b) return a.name < b.name end)
+    for _, item in ipairs(named) do list[#list + 1] = item end
+    for _, item in ipairs(list) do
+        item.name = item.name or item.item or item[1]
+        item.count = item.count or item.amount or item[2]
+        item.count = tonumber(item.count) or item.count
+    end
+    return list
+end
+
+-- What a kit can have, and in which edition. Any other word does nothing. If it looks like a limit ("job" for "jobs"), the kit would be for everybody.
+local MEANS = { label = 'free', description = 'free', items = 'free', once = 'free', money = 'paid', cooldown = 'paid', jobs = 'paid', ace = 'paid', aceLabel = 'paid' }
+local LIMITS = { 'job', 'gang', 'grade', 'group', 'rank', 'role', 'perm', 'licen', 'identifier', 'citizen', 'allow', 'only', 'staff', 'admin', 'vip', '^ace' }
+local function checkWords(kit, warn)
+    local closed = false
+    for word in pairs(kit) do
+        if MEANS[word] ~= 'free' and MEANS[word] ~= Kits.edition then
+            local limit = false
+            for _, part in ipairs(LIMITS) do limit = limit or word ~= 'aceLabel' and tostring(word):lower():find(part) ~= nil end
+            closed = closed or limit
+            if MEANS[word] then
+                warn('"%s" is for the paid edition only, %s', word, limit and 'so here only staff can give this kit' or 'here it does nothing')
+            else
+                warn('"%s" means nothing here, look at the list above the kits in config.lua%s', word, limit and '. It looks like a limit, so until then only staff can give this kit' or '')
+            end
+        end
+    end
+    return closed
+end
+
 -- Names every mistake in Config.Kits in the console, and marks a kit that cannot be given as broken.
 local function checkKits()
     for id, kit in pairs(Config.Kits) do
@@ -121,17 +161,39 @@ local function checkKits()
             print(('[gi0rgi0_kits] ^3kit "%s": %s^7'):format(id, text:format(...)))
         end
 
-        for _, item in ipairs(kit.items or {}) do
-            if item.count == nil then item.count = 1 end
-            if not Kits.isWhole(item.count) then
+        if type(kit) ~= 'table' then
+            warn('it needs brackets of its own, { label = ..., items = ... }. Until then there is no such kit')
+            Config.Kits[id] = nil
+        else
+            kit.staffOnly = checkWords(kit, warn)
+            kit.items = itemsOf(kit)
+            for _, item in ipairs(kit.items) do
+                if type(item.name) ~= 'string' then
+                    kit.broken = true
+                    warn("an item has no name. Write it as { name = 'water', count = 3 }")
+                else
+                    for word in pairs(item.count == nil and item or {}) do
+                        if word ~= 'name' and word ~= 'item' and word ~= 1 then
+                            warn('"%s" means nothing for "%s", how many is written as count = 3. Until then it is 1', word, item.name)
+                        end
+                    end
+                    if item.count == nil then item.count = 1 end
+                    if not Kits.isWhole(item.count) then
+                        kit.broken = true
+                        warn('the count of "%s" must be a whole number, 1 or more', item.name)
+                    end
+                    if not Bridge.itemExists(item.name) then
+                        warn('item "%s" does not exist in your inventory; this kit will fail', item.name)
+                    end
+                end
+            end
+            local money = Kits.edition == 'paid' and kit.money
+            if #kit.items == 0 and (not money or type(money) == 'table' and not next(money)) then
                 kit.broken = true
-                warn('the count of "%s" must be a whole number, 1 or more', item.name)
+                warn("there is nothing in it. Write its items as { { name = 'water', count = 3 } }")
             end
-            if not Bridge.itemExists(item.name) then
-                warn('item "%s" does not exist in your inventory; this kit will fail', item.name)
-            end
+            if Kits.checkRules then Kits.checkRules(kit, warn, id) end
         end
-        if Kits.checkRules then Kits.checkRules(kit, warn) end
     end
 
     if Config.StarterCommand and not Config.Kits[Config.StarterKit] then
@@ -166,7 +228,7 @@ MySQL.ready(function()
     checkKits()
 end)
 
-RegisterCommand(Config.StaffCommand, function(src, args)
+if Config.StaffCommand then RegisterCommand(Config.StaffCommand, function(src, args)
     -- /givekit [server id] [kit], or /givekit [kit] to give it to yourself.
     local target, kitId = tonumber(args[1]), args[2]
     if not target and args[1] and not args[2] and src ~= 0 then
@@ -192,7 +254,7 @@ RegisterCommand(Config.StaffCommand, function(src, args)
     else
         Kits.say(src, 'error', reason, Kits.label(src, kitId))
     end
-end, true)
+end, true) end
 
 if Config.StarterCommand then
     RegisterCommand(Config.StarterCommand, function(src)

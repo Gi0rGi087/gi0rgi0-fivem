@@ -50,7 +50,7 @@ An LED sign for the road with your own text, for police and road works.<br>
 <b><a href="gi0rgi0_carmeet">Car Meet</a></b><br>
 A complete car meet with one command, and its 34 objects for your own map.<br>
 <sub>Standalone</sub><br>
-<b><a href="https://github.com/Gi0rGi087/gi0rgi0-fivem/releases/download/carmeet-v1.0.2/gi0rgi0_carmeet-1.0.2.zip">Download 1.0.2</a></b> | <a href="https://youtu.be/eKtbVgjPoV8">Film</a>
+<b><a href="https://github.com/Gi0rGi087/gi0rgi0-fivem/releases/download/carmeet-v1.0.3/gi0rgi0_carmeet-1.0.3.zip">Download 1.0.3</a></b> | <a href="https://youtu.be/eKtbVgjPoV8">Film</a>
 </td>
 </tr>
 <tr>
@@ -59,14 +59,14 @@ A complete car meet with one command, and its 34 objects for your own map.<br>
 <b><a href="gi0rgi0_restart">Restart Clock</a></b><br>
 A live countdown before a server restart, which also says when it is cancelled.<br>
 <sub>Standalone, for txAdmin</sub><br>
-<b><a href="https://github.com/Gi0rGi087/gi0rgi0-fivem/releases/download/restart-v1.0.1/gi0rgi0_restart-1.0.1.zip">Download 1.0.1</a></b> | <a href="https://youtu.be/WKN-jyePv4k">Film</a>
+<b><a href="https://github.com/Gi0rGi087/gi0rgi0-fivem/releases/download/restart-v1.0.2/gi0rgi0_restart-1.0.2.zip">Download 1.0.2</a></b> | <a href="https://youtu.be/WKN-jyePv4k">Film</a>
 </td>
 <td width="50%" valign="top">
 <a href="gi0rgi0_kits"><img src="media/covers/kits.jpg" alt="Item Kits: a new player gets water and bandages"></a><br>
 <b><a href="gi0rgi0_kits">Item Kits</a></b><br>
 A starter pack for new players, once, and any kit by a staff command.<br>
 <sub>Qbox, QBCore, ESX Legacy</sub><br>
-<b><a href="https://github.com/Gi0rGi087/gi0rgi0-fivem/releases/download/kits-v1.3.0/gi0rgi0_kits-1.3.0-free.zip">Download 1.3.0</a></b> | <a href="https://youtu.be/69azWFk2mEQ">Film</a>
+<b><a href="https://github.com/Gi0rGi087/gi0rgi0-fivem/releases/download/kits-v1.3.1/gi0rgi0_kits-1.3.1-free.zip">Download 1.3.1</a></b> | <a href="https://youtu.be/69azWFk2mEQ">Film</a>
 </td>
 </tr>
 <tr>
@@ -75,7 +75,7 @@ A starter pack for new players, once, and any kit by a staff command.<br>
 <b><a href="gi0rgi0_livery">Livery Showcase</a></b><br>
 Show cars that change their livery on a timer, for showrooms and meet-ups.<br>
 <sub>Standalone</sub><br>
-<b><a href="https://github.com/Gi0rGi087/gi0rgi0-fivem/releases/download/livery-v1.0.0/gi0rgi0_livery-1.0.0.zip">Download 1.0.0</a></b> | <a href="https://youtu.be/zctzj_L7br0">Film</a>
+<b><a href="https://github.com/Gi0rGi087/gi0rgi0-fivem/releases/download/livery-v1.0.1/gi0rgi0_livery-1.0.1.zip">Download 1.0.1</a></b> | <a href="https://youtu.be/zctzj_L7br0">Film</a>
 </td>
 <td width="50%"></td>
 </tr>

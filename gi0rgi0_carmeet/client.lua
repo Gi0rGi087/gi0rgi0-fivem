@@ -6,13 +6,10 @@ local OURS = 'gi0_carmeet_prints'   -- the file with our pictures
 local YOURS = 'gi0_carmeet_own_' .. GetGameTimer()
 local PAGE = 'gi0_carmeet_page_' .. GetGameTimer()
 
-local NAMES = {
-    'arch', 'barrier', 'dj', 'flag', 'flag_red', 'flag_white', 'reserved', 'rollup', 'rules', 'screen',
-    'sign_left', 'sign_right', 'spec', 'table', 'tent', 'tent_red', 'tent_white', 'wall',
-}
-
 local resource = GetCurrentResourceName()
-local address = Config.ScreenPage or ''
+-- The address of the web page. People also write it without https://, and then the browser would look for a file.
+local address = type(Config.ScreenPage) == 'string' and Config.ScreenPage:match('^%s*(.-)%s*$') or ''
+if address ~= '' and not address:find('^%w+://') then address = 'https://' .. address end
 local replaced, page = {}, nil
 
 -- FiveM exchanges two pictures only if both are in memory at that moment, and the exchange is lost when ours leaves the memory.
@@ -29,7 +26,7 @@ end
 
 CreateThread(function()
     local folder = CreateRuntimeTxd(YOURS)
-    for _, short in ipairs(NAMES) do
+    for _, short in ipairs(Pictures) do
         local name, file = 'gi0_' .. short, ('pictures/gi0_%s.png'):format(short)
         if LoadResourceFile(resource, file) and not (short == 'screen' and address ~= '') then
             CreateRuntimeTextureFromImage(folder, name, file)

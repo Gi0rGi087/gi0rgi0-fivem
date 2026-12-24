@@ -16,7 +16,7 @@ See it: [the starter kit in the game](https://youtu.be/69azWFk2mEQ).
 - No double claims: the claim is saved in the database before the items are given, so two quick commands cannot claim twice.
 - No claims while dead, in last stand or handcuffed: checked on the server, with one setting for each. Staff can always give a kit.
 - Clear messages: wrong kit name, unknown player, full inventory, already claimed.
-- Mistakes named at start: the server console says which kit has an unknown item or a wrong count.
+- Mistakes named at start: the server console says which kit has an unknown item or a wrong count, and which line of `config.lua` cannot be used.
 - Server-side only: no client script, nothing runs while nobody uses a command.
 
 ## Requirements
@@ -75,7 +75,7 @@ If nothing says that a player is dead or handcuffed, they can claim. For another
 
 ## Update from an older version
 
-Replace the folder, then put your own `config.lua` and `locales/en.lua` back. New settings have a default, and new texts come by themselves. If you changed `server/bridge.lua`, copy your changes into the new one: with the old file there is no check for dead or handcuffed players. The database stays as it is.
+Replace the folder, then put your own `config.lua` and `locales/en.lua` back. New settings have a default, and new texts come by themselves. If you changed `server/bridge.lua`, copy your changes into the new one: with the old file there is no check for dead or handcuffed players, and no kits after a restart of ESX or QBCore until you restart this script too. The database stays as it is.
 
 ## Good to know
 
@@ -87,6 +87,8 @@ Replace the folder, then put your own `config.lua` and `locales/en.lua` back. Ne
 - To let a player claim again, delete their row in `gi0rgi0_kit_claims`.
 
 ## Tested
+
+Version 1.3.1 repairs mistakes, `CHANGELOG.md` names them. It was tested in the game on 24 December 2026 on Qbox, QBCore and ESX Legacy.
 
 Version 1.3.0, on 23 December 2026, with a player in the game, on FXServer build 38435 and GTA V Legacy:
 

@@ -51,14 +51,18 @@ function Bridge.itemsReady()
     return next(core.Items) ~= nil
 end
 
+-- After a restart of ESX or QBCore the functions of our copy answer no more, only with an error. Then we take a new one and ask once more.
 local function getPlayer(src)
-    if framework == 'qbox' then
-        return exports.qbx_core:GetPlayer(src)
-    elseif framework == 'qbcore' then
-        return core.Functions.GetPlayer(src)
-    elseif framework == 'esx' then
+    if framework == 'qbox' then return exports.qbx_core:GetPlayer(src) end
+    if not framework then return nil end
+    local function ask()
+        if framework == 'qbcore' then return core.Functions.GetPlayer(src) end
         return core.GetPlayerFromId(src)
     end
+    local ok, player = pcall(ask)
+    if ok then return player end
+    fetchCore()
+    return ask()
 end
 
 -- The owner a claim is recorded against: the character, or the Rockstar licence.

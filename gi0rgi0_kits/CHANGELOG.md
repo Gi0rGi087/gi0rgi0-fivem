@@ -1,5 +1,29 @@
 # Changelog
 
+## 1.3.1
+
+Your `config.lua`, your language files and your data keep working. Look at the server console once after the update: it now names mistakes that nobody told you about before.
+
+Both editions:
+- **Fixed: a kit whose items were written in another way than in our example told the player "You received", gave nothing, and his one claim was used up.** `items = 'water'`, `{ 'water', 'bandage' }`, `{ water = 3 }` and `{ { 'water', 3 } }` are understood now. A kit with nothing in it cannot be claimed, and the console names it.
+- **Fixed: a limit under a name that the script does not know, for example `job` instead of `jobs`, did nothing, so the kit was for everybody.** The console now names every unknown word in a kit. If it looks like a limit, only staff can give this kit until you have corrected it.
+- Fixed: after a restart of ESX or QBCore every kit was refused until this script was started again too.
+- Fixed: `Config.StaffCommand = false` stopped the script with an error. Now it means: no such command. A name may also be written with the slash.
+- The console names every line in `config.lua` that cannot be used, and says what counts until then: a language that is not there, two commands with one name, a word where true or false is expected. `'false'` in quotation marks counted as true, now it is false.
+- Fixed: one wrong percent sign in a language file ("% s" instead of "%s", as translation programs like to write it) could leave the menu empty or swallow a message. The English text takes its place now, and the console names the line, also when the "%s" is missing.
+
+Paid edition:
+- **Fixed: a kit with `cooldown = 0` could be claimed without end.** Now only staff can give it until there is a real number of seconds.
+- Fixed: a job in capital letters (`Police`) or a grade in quotation marks let nobody claim the kit.
+- Fixed: when `Config.ResetCommand` had the name of an open command, every player could use it.
+- Fixed: with ox_target or qb-target the NPC had no entry in its list if the target script started after this one or was started again.
+- Fixed: an NPC that another script had deleted stayed away until the player came back to the server.
+- Fixed: an NPC with a model of your own never appeared for a player whose download took longer than five seconds.
+- Fixed: without a menu command and without a key there was still a hidden command that opened the menu. Now the NPC is the only way.
+- Fixed: Esc closed the menu and could open the game's own pause menu as well. And whoever typed `/kits` and held Enter a little too long claimed the first kit.
+- Fixed: W, S and L did nothing in the menu while caps lock was on, and after a click on the language that you have already the arrow keys stayed in the list of languages.
+- Fixed: a player's own language could get lost when very many players joined at once.
+
 ## 1.3.0 (23 December 2026)
 
 Your `config.lua`, your language files and your data keep working without a change.

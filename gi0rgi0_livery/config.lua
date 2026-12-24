@@ -4,6 +4,7 @@ Config = {}
 --   /liverycycle            start (or stop, if already running) on the vehicle you sit in
 --   /liverycycle 8          start, changing livery every 8 seconds
 --   /liverycycle stop       stop
+-- false: no command, only the display vehicles below.
 Config.Command = 'liverycycle'
 
 -- false: only players allowed by the server's permission system (ACE) may use the command.
@@ -31,7 +32,7 @@ Config.MaxCommandVehicles = 20
 --   model    spawn name of the vehicle
 --   coords   vector4(x, y, z, heading)
 --   interval seconds between liveries (optional)
---   type     automobile (default), bike, boat, heli, plane, trailer
+--   type     automobile (default), bike, boat, heli, plane, submarine, trailer
 --   plate    number plate text, up to 8 characters (optional)
 --   locked   lock the doors (default true)
 --   frozen   hold the vehicle in place (default true)

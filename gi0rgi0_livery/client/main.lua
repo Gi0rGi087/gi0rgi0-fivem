@@ -16,15 +16,19 @@ local function liveryInfo(vehicle)
     return nil, 0
 end
 
-local function apply(vehicle, step)
+-- What the vehicle wore before. A player who comes later has never seen it, so the server tells him.
+local function remember(vehicle, before)
+    original[vehicle] = before or original[vehicle] or {
+        livery = GetVehicleLivery(vehicle),
+        mod = GetVehicleMod(vehicle, LIVERY_MOD),
+    }
+    return original[vehicle]
+end
+
+local function apply(vehicle, step, before)
     local kind, count = liveryInfo(vehicle)
     if not kind then return end
-    if not original[vehicle] then
-        original[vehicle] = {
-            livery = GetVehicleLivery(vehicle),
-            mod = GetVehicleMod(vehicle, LIVERY_MOD),
-        }
-    end
+    remember(vehicle, before)
     -- Every player near the vehicle sets the same livery from the same step, so they always agree.
     if kind == 'livery' then
         SetVehicleLivery(vehicle, step % count)
@@ -70,7 +74,7 @@ AddStateBagChangeHandler(STATE_KEY, nil, function(bagName, _, value)
         if value == nil then
             restore(vehicle)
         elseif type(value) == 'table' and type(value.step) == 'number' then
-            apply(vehicle, value.step)
+            apply(vehicle, value.step, value.before)
         end
     end)
 end)
@@ -91,6 +95,8 @@ RegisterNetEvent('gi0rgi0_livery:started', function(netId, interval)
         TriggerServerEvent('gi0rgi0_livery:noLiveries', netId)
         return
     end
+    local before = remember(vehicle)
+    TriggerServerEvent('gi0rgi0_livery:before', netId, before.livery, before.mod)
     TriggerEvent('chat:addMessage', { args = { 'Livery', Config.Text.started:format(interval) } })
 end)
 

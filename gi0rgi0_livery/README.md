@@ -6,10 +6,10 @@ Cycles a vehicle's liveries on a timer so everyone nearby sees the same one. For
 
 See it: [31 seconds in the game](https://youtu.be/zctzj_L7br0).
 
-Version 1.0.0. Tested in the game on 21 December 2026: FXServer build 38435, txAdmin 8.1.2, CFX Default recipe, GTA V Legacy. Works on ESX, QBCore, Qbox or no framework, because it uses none.
+Version 1.0.1. Tested in the game on 24 December 2026 on Qbox: FXServer build 38435, GTA V Legacy. Used by hand on Qbox on 24 December 2026, with version 1.0.0. Works on ESX, QBCore, Qbox or no framework, because it uses none.
 
 ## Install
-1. Download `gi0rgi0_livery-1.0.0.zip` from the [Releases](https://github.com/Gi0rGi087/gi0rgi0-fivem/releases) page (or Code, then Download ZIP, and take the `gi0rgi0_livery` folder), and put the `gi0rgi0_livery` folder in your server's `resources` folder.
+1. Download `gi0rgi0_livery-1.0.1.zip` from the [Releases](https://github.com/Gi0rGi087/gi0rgi0-fivem/releases) page (or Code, then Download ZIP, and take the `gi0rgi0_livery` folder), and put the `gi0rgi0_livery` folder in your server's `resources` folder.
 2. Add `ensure gi0rgi0_livery` to `server.cfg`.
 3. Restart the server.
 
@@ -31,13 +31,13 @@ Staff only by default (FiveM's permission system). txAdmin admins normally alrea
 
     add_ace group.admin command.liverycycle allow
 
-Set `Config.AllowEveryone = true` in `config.lua` to open it to all players.
+Set `Config.AllowEveryone = true` in `config.lua` to open it to all players. At most 20 vehicles change at the same time, for all players together (`Config.MaxCommandVehicles`).
 
 ## Permanent display vehicles
-List them in `Config.DisplayVehicles` in `config.lua`. The script creates them when it starts, locks and holds them in place, cycles them, and removes them when it stops. Needs OneSync. The file has a tested outdoor example; spots inside interiors (such as the car dealership) only work if your server loads that interior.
+List them in `Config.DisplayVehicles` in `config.lua`. The script creates them when it starts, locks and holds them in place, cycles them, and removes them when it stops. If another script deletes one, it comes back. Needs OneSync. The file has a tested outdoor example; spots inside interiors (such as the car dealership) only work if your server loads that interior.
 
 ## Settings
-Everything is in `config.lua`, with a comment on each line: command name, timing, limits, messages. `Config.Debug = true` prints what the script does in the F8 console and the server console, for troubleshooting.
+Everything is in `config.lua`, with a comment on each line: command name, timing, limits, messages. If a line cannot be used, the server console says which one and what counts until then. `Config.Debug = true` prints what the script does in the F8 console and the server console, for troubleshooting.
 
 ## Support
 Ask on [Discord](https://discord.gg/ZjPdwwHEvv), open an [issue](https://github.com/Gi0rGi087/gi0rgi0-fivem/issues) and start the title with `[Livery]`, or email gi0rgi087gaming@gmail.com.

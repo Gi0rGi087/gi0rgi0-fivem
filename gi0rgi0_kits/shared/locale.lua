@@ -14,18 +14,19 @@ local added = {
 function T(lang, key, ...)
     local list = Locales[lang] or Locales[Config.Locale] or Locales.en or {}
     local text = list[key] or (Locales[Config.Locale] or {})[key] or (Locales.en or {})[key] or added[key] or key
-    if select('#', ...) > 0 then
-        return text:format(...)
+    if select('#', ...) == 0 then return text end
+    -- A mistake in the percent sign of a translation ("% s" for "%s") must not stop anything: the English text takes its place.
+    for _, try in ipairs({ text, (Locales.en or {})[key] or added[key] }) do
+        local ok, done = pcall(string.format, try, ...)
+        if ok then return done end
     end
     return text
 end
 
 -- A kit's label or description: plain text, or a table with one text per language.
 function KitText(lang, value, fallback)
-    if type(value) == 'table' then
-        return value[lang] or value[Config.Locale] or value.en or fallback
-    end
-    return value or fallback
+    if type(value) == 'table' then value = value[lang] or value[Config.Locale] or value.en end
+    return value and tostring(value) or fallback
 end
 
 function LanguageExists(lang)
