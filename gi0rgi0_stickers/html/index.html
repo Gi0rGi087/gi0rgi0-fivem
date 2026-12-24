@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Car stickers</title>
+<link rel="stylesheet" href="strip.css">
+</head>
+<body>
+<!-- Only for looking: the mouse stays with the camera, and every key is a key of the game (place.lua). -->
+<main id="strip" hidden>
+    <p id="why" role="status"></p>
+    <section>
+        <div id="set">
+            <span><i class="up"></i><i class="down"></i></span>
+            <b id="title"></b>
+        </div>
+        <ol id="reel"></ol>
+        <div id="facts">
+            <b id="size"></b>
+            <span id="count"></span>
+        </div>
+    </section>
+    <ul id="keys">
+        <li id="put"><svg viewBox="0 0 18 24"><rect x="2" y="1.5" width="14" height="21" rx="7"/><path class="on" d="M9 2.5v8H3V8a6 6 0 0 1 6-5.5z"/></svg><span data-text="put"></span></li>
+        <li><svg viewBox="0 0 18 24"><rect x="2" y="1.5" width="14" height="21" rx="7"/><rect class="on" x="7.25" y="5" width="3.5" height="7" rx="1.75"/></svg><span data-text="size_key"></span></li>
+        <li><kbd data-key="left"></kbd><kbd data-key="right"></kbd><span data-text="turn"></span></li>
+        <li><kbd><i class="left"></i></kbd><kbd><i class="right"></i></kbd><span data-text="picture"></span></li>
+        <li><kbd><i class="up"></i></kbd><kbd><i class="down"></i></kbd><span data-text="set"></span></li>
+        <li id="other"><kbd class="space"><svg viewBox="0 0 30 10"><path d="M3 2v5h24V2"/></svg></kbd><span data-text="other"></span><b></b></li>
+        <li id="mirror"><kbd data-key="mirror"></kbd><span data-text="mirror"></span></li>
+        <li id="take"><kbd data-key="take"></kbd><span data-text="take"></span></li>
+        <li><svg viewBox="0 0 18 24"><rect x="2" y="1.5" width="14" height="21" rx="7"/><path class="on" d="M9 2.5v8h6V8a6 6 0 0 0-6-5.5z"/></svg><span data-text="done"></span></li>
+    </ul>
+</main>
+<script src="strip.js"></script>
+</body>
+</html>
