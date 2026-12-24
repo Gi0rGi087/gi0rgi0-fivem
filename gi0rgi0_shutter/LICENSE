@@ -1,0 +1,39 @@
+Gi0rGi0 roller shutter: the shutter and its movements (the files in "stream"),
+its sounds (in "gi0_shutter_audio" and "data") and the two graffiti (in
+"pictures")
+Copyright (c) 2026 Gi0rGi0
+
+You may
+- use them on any FiveM server, also on one with a store or paid access,
+- change them for your server,
+- use them in your own maps and share those maps, with a link to
+  https://github.com/Gi0rGi087/gi0rgi0-fivem
+
+You may not
+- sell them, alone or as part of a pack or map,
+- upload them somewhere else as your own.
+
+They come as they are, without any warranty.
+
+
+All Lua files in this folder and the files index.html, panel.css, panel.js and
+paint.js in "html" are under the MIT licence. The font Bungee in "html" has a
+licence of its own, see FONT-LICENSE.txt.
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
