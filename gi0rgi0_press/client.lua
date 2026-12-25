@@ -7,6 +7,7 @@ Press = { stands = {}, language = 'en' }
 local SEE, EDGE = 150.0, 1.15                          -- metres. What is there goes a little later than it comes, so that nothing flickers at the edge
 local TOGETHER = 3000                                  -- milliseconds: so long everything waits for the last file, then it comes piece by piece
 local PATIENCE, LATER = 60000, 30000                   -- after so many the console says that a file is missing; from then on we look for it only so often
+local BREAK = 5000                                     -- whoever has not asked for a file for so long begins to wait anew: he was away, or has stopped before it came
 local UP = 1500                                        -- so long after somebody has got up his chair is solid again
 local NEAR, SOON, LATEST = 40.0, 3000, 10000           -- metres and milliseconds: whoever has been so near for so long sees it in any case (see plan)
 
@@ -37,7 +38,7 @@ function Press.id() return GetPlayerServerId(PlayerId()) end
 
 -- Models -------------------------------------------------------------------------------------------------------------------------
 
-local asked, missing, complained = {}, {}, {}          -- [name] = when we asked for the file; since when it is given up; the console has said so
+local asked, missing, complained = {}, {}, {}          -- [name] = { since =, last = } of the time in which we ask for the file; since when it is given up; the console has said so
 local held = {}                                        -- models that we hold until everything is built
 
 local function give(name)
@@ -58,15 +59,17 @@ local function loaded(name)
     local now, hash = GetGameTimer(), joaat(name)
     if missing[name] then
         if now - missing[name] < LATER then return nil end
-        missing[name], asked[name] = nil, now - PATIENCE + 2000
+        missing[name], asked[name] = nil, { since = now - PATIENCE + 2000, last = now }
     end
     if IsModelInCdimage(hash) then
         if HasModelLoaded(hash) then asked[name] = nil return true end
         RequestModel(hash)
         held[hash] = true
     end
-    asked[name] = asked[name] or now
-    if now - asked[name] > PATIENCE then give(name) return nil end
+    local wait = asked[name]
+    if not wait or now - wait.last > BREAK then wait = { since = now } end
+    asked[name], wait.last = wait, now
+    if now - wait.since > PATIENCE then give(name) return nil end
     return false
 end
 Press.loaded = loaded
@@ -248,6 +251,7 @@ RegisterNetEvent('gi0rgi0_press:stand', function(id, data, what, player)
 end)
 
 RegisterNetEvent('gi0rgi0_press:mine', function(id) Press.own = id end)
+RegisterNetEvent('gi0rgi0_press:staff', function(staff) Press.staff = staff end)
 
 -- Somebody has taken a place (player = his number) or left it (false).
 RegisterNetEvent('gi0rgi0_press:used', function(id, n, player, person)

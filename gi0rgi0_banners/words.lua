@@ -97,8 +97,21 @@ local function stands(text, from, word)
     return not split or first and (last or longest <= 2)
 end
 
+-- The words of the owner, also in one text with commas, in a list within the list, or as names (fuck = true). In all these cases nothing at all was forbidden.
+local entries = {}
+local function add(value)
+    if type(value) == 'table' then
+        for name, one in pairs(value) do add(type(name) == 'string' and one == true and name or one) end
+    elseif type(value) == 'string' and value:find(',') then
+        for one in value:gmatch('[^,]+') do entries[#entries + 1] = one:match('^%s*(.-)%s*$') end
+    elseif value then
+        entries[#entries + 1] = value
+    end
+end
+add(Config.BadWords)
+
 local list = {}                                        -- [first letter] = { words }
-for _, entry in ipairs(type(Config.BadWords) == 'table' and Config.BadWords or { Config.BadWords }) do
+for _, entry in ipairs(entries) do
     local text = (type(entry) == 'string' or type(entry) == 'number') and tostring(entry) or ''
     local word = { alone = text:find('^%s.*%s$') ~= nil, digits = not text:find('[^%d%s]') }
     for n, letter in ipairs(letters(text)) do word[n] = letter[1] end

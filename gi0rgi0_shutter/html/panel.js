@@ -262,6 +262,7 @@ function show(data) {
     drawTiles();
     (document.querySelector('[name=colour]:checked') || document.querySelector('[name=colour]')).focus();
     changed(true);
+    if (data.note) note(texts[data.note] || '');            // why the panel shows something else now
 }
 
 function hide() {

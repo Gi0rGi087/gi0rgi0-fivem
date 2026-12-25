@@ -96,10 +96,10 @@ local function hit(control)
     return false
 end
 
--- Asks the server to hang them. Returns why not, or nothing.
+-- Asks the server to hang them. Returns why not, or nothing. many: how many it is about
 local function ask()
     local mine = open
-    mine.answer, mine.asks = nil, true                 -- asks: until the answer is there nothing changes
+    mine.answer, mine.asks, mine.many = nil, true, #Show.streets.choice.banners                             -- asks: until the answer is there nothing changes
     TriggerServerEvent('gi0rgi0_banners:hang', mine.send())
     local ends = GetGameTimer() + 5000
     while not mine.answer and GetGameTimer() < ends do
@@ -110,7 +110,11 @@ local function ask()
     return mine.answer and mine.answer.why or not mine.answer and 'failed' or nil
 end
 
+-- While the server hangs he may press Enter more than once, and every one of them gets an answer. Once they hang, the no to a later one means nothing.
+local hangs = false                                    -- the server has said yes since this list was opened
 RegisterNetEvent('gi0rgi0_banners:answer', function(_, why)
+    hangs = hangs or not why
+    if hangs then why = nil end
     if open then open.answer = { why = why } elseif why then Show.say(why) end
 end)
 
@@ -129,6 +133,7 @@ local function run(mine, prepare)
     while open == mine do
         Wait(0)
         quiet()
+        if mine.answer and not mine.answer.why then return nil, mine.many end                               -- the server was slow, and they hang after all
         local me, changed = GetEntityCoords(PlayerPedId()), true
         if Choose.helpless() then return 'not_now' end
         if (me.x - start.x) ^ 2 + (me.y - start.y) ^ 2 > FAR ^ 2 then return 'too_far' end
@@ -143,7 +148,7 @@ local function run(mine, prepare)
         elseif IsDisabledControlJustPressed(0, ENTER) then
             local wrong = ask()
             if open ~= mine then return end
-            if not wrong then return nil, #Show.streets.choice.banners end
+            if not wrong then return nil, mine.many end
             show(wrong)
             changed = false
         else
@@ -158,7 +163,7 @@ end
 function Choose.start(mine, prepare)
     if open then return Choose.close() end
     mine.row = 1
-    open = mine
+    open, hangs = mine, false
     local ok, why, count = pcall(run, mine, prepare)
     if not ok then print('^1' .. tostring(why) .. '^7') why = 'failed' end
     if open ~= mine then return end

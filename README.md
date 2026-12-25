@@ -11,7 +11,7 @@ Free scripts for your FiveM server, with the source. Each one is a ready-to-use 
 <b><a href="gi0rgi0_pricesign">Price Sign</a></b><br>
 A sign at every petrol station that shows what the pumps charge, with the petrol script you have.<br>
 <sub>Qbox, QBCore, ESX or none</sub><br>
-<b><a href="https://github.com/Gi0rGi087/gi0rgi0-fivem/releases/download/pricesign-v1.0.0/gi0rgi0_pricesign-1.0.0.zip">Download 1.0.0</a></b> | <a href="https://youtu.be/EIypRtqEOcI">Film</a>
+<b><a href="https://github.com/Gi0rGi087/gi0rgi0-fivem/releases/download/pricesign-v1.0.1/gi0rgi0_pricesign-1.0.1.zip">Download 1.0.1</a></b> | <a href="https://youtu.be/EIypRtqEOcI">Film</a>
 </td>
 <td width="50%" valign="top">
 <a href="gi0rgi0_stickers"><img src="media/covers/stickers.jpg" alt="Car Stickers: a yellow van with a shark mouth and a chequered band"></a><br>
@@ -34,7 +34,7 @@ A lit sign with your own words on the roof of any car, and every letter appears 
 <b><a href="gi0rgi0_shutter">Roller Shutter</a></b><br>
 A steel shutter that players pull down by hand, with your own picture on it.<br>
 <sub>Qbox, QBCore, ESX or none</sub><br>
-<b><a href="https://github.com/Gi0rGi087/gi0rgi0-fivem/releases/download/shutter-v1.0.1/gi0rgi0_shutter-1.0.1.zip">Download 1.0.1</a></b> | <a href="https://youtu.be/l0YpojBKHgQ">Film</a>
+<b><a href="https://github.com/Gi0rGi087/gi0rgi0-fivem/releases/download/shutter-v1.0.2/gi0rgi0_shutter-1.0.2.zip">Download 1.0.2</a></b> | <a href="https://youtu.be/l0YpojBKHgQ">Film</a>
 </td>
 </tr>
 <tr>
@@ -43,14 +43,14 @@ A steel shutter that players pull down by hand, with your own picture on it.<br>
 <b><a href="gi0rgi0_press">Press Conference</a></b><br>
 One command, and a press conference stands there: your logo, chairs, cameras, and a lectern where your voice carries further.<br>
 <sub>Qbox, QBCore, ESX or none</sub><br>
-<b><a href="https://github.com/Gi0rGi087/gi0rgi0-fivem/releases/download/press-v1.0.0/gi0rgi0_press-1.0.0.zip">Download 1.0.0</a></b> | <a href="https://youtu.be/toafcufsm7I">Film</a>
+<b><a href="https://github.com/Gi0rGi087/gi0rgi0-fivem/releases/download/press-v1.0.1/gi0rgi0_press-1.0.1.zip">Download 1.0.1</a></b> | <a href="https://youtu.be/toafcufsm7I">Film</a>
 </td>
 <td width="50%" valign="top">
 <a href="gi0rgi0_banners"><img src="media/covers/banners.jpg" alt="Street Banners: own banners on the lamp posts of a street"></a><br>
 <b><a href="gi0rgi0_banners">Street Banners</a></b><br>
 Your own pictures on the lamp posts of a street, and five seasons that come by themselves.<br>
 <sub>Qbox, QBCore, ESX or none</sub><br>
-<b><a href="https://github.com/Gi0rGi087/gi0rgi0-fivem/releases/download/banners-v1.0.0/gi0rgi0_banners-1.0.0.zip">Download 1.0.0</a></b> | <a href="https://youtu.be/GOpoF6AF8q8">Film</a>
+<b><a href="https://github.com/Gi0rGi087/gi0rgi0-fivem/releases/download/banners-v1.0.1/gi0rgi0_banners-1.0.1.zip">Download 1.0.1</a></b> | <a href="https://youtu.be/GOpoF6AF8q8">Film</a>
 </td>
 </tr>
 <tr>

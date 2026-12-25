@@ -17,6 +17,8 @@ local streets = Show.streets
 
 -- Words --------------------------------------------------------------------------------------------------------------------------
 
+Texts.en = Texts.en or {}                              -- if the owner has lost them, the server console says so
+
 -- If a translation has a mistake in its percent sign ("% s"), the English text takes its place. The server console names it at the start.
 function Show.text(key, ...)
     local text = (Texts[Show.language] or {})[key] or Texts.en[key] or key
@@ -386,8 +388,9 @@ end
 
 -- What the server says ----------------------------------------------------------------------------------------------------------
 
+local heard = false                                    -- has the server answered?
 RegisterNetEvent('gi0rgi0_banners:list', function(language, list, command)
-    Show.language, Show.command = language, command
+    Show.language, Show.command, heard = language, command, true
     for id in pairs(streets) do if id ~= 'choice' then Show.leave(id) end end
     for _, data in ipairs(list or {}) do Show.take(data.id, data) end
     if command ~= '' then TriggerEvent('chat:addSuggestion', '/' .. command, Show.text('help'), { { name = '...', help = Show.text('help_word') } }) end
@@ -408,7 +411,13 @@ RegisterNetEvent('gi0rgi0_banners:say', function(key, value)
     Show.say(key, value)
 end)
 
-CreateThread(function() TriggerServerEvent('gi0rgi0_banners:hello') end)
+-- FiveM throws events away when very many come at once, and then nobody would answer: without the list he sees no banner.
+CreateThread(function()
+    repeat
+        TriggerServerEvent('gi0rgi0_banners:hello')
+        Wait(10000)
+    until heard
+end)
 
 -- The game crashes when a script goes while one of its objects still stands near the player. So all of them go first.
 AddEventHandler('onResourceStop', function(name)

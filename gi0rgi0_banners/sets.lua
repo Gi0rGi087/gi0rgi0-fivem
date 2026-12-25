@@ -57,9 +57,13 @@ function Sets.good(file, quiet)
     return looked[file]
 end
 
+local function strange(value)
+    print(("^3Config.Pictures: %s is no name of a file. Write only the names, in quotation marks: { 'logo.png', 'crew.png' }.^7"):format(type(value) == 'table' and 'a list in the list' or ('"%s"'):format(tostring(value))))
+end
+
 -- 'logo.png', 'pictures/logo.png' or only 'logo': the file that is meant, or nothing
 local function find(name)
-    if type(name) ~= 'string' then return nil end
+    if type(name) ~= 'string' then return strange(name) end
     if name:find('^%s*%a+://') then
         print(('^3%s: an address on the web does not work. Put the picture into the folder "pictures" and write its name.^7'):format(name))
         return nil
@@ -90,8 +94,9 @@ end
 -- Looks at everything. seasons = what Calendar.read has made of the setting. A season without a picture goes out of it.
 function Sets.read(seasons)
     local own, setting = {}, Config.Pictures
-    if type(setting) == 'string' then setting = { setting } end
-    for n, name in ipairs(type(setting) == 'table' and setting or {}) do
+    if type(setting) ~= 'table' then setting = { setting or nil } end
+    for key in pairs(setting) do if type(key) ~= 'number' then strange(key) end end
+    for n, name in ipairs(setting) do
         if n > MOST then
             print(('^3Config.Pictures: only the first eight of your %d pictures hang.^7'):format(#setting))
             break

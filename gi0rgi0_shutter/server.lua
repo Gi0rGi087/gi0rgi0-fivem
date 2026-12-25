@@ -18,13 +18,16 @@ if TOTAL < 0 then
     if Config.Total ~= nil then wrong('Total', '100') end
     TOTAL = 100
 end
-local COMMAND = type(Config.Command) == 'string' and Config.Command:gsub('^/', ''):gsub('%s', '') or ''
+local GIVEN = type(Config.Command) == 'string' and Config.Command:gsub('^%s*/?%s*', ''):gsub('%s+$', '') or ''
+local COMMAND = GIVEN:gsub('%s', '')                   -- FiveM knows no command of two words
 if COMMAND == '' then
     if Config.Command ~= nil then wrong('Command', "'shutter'") end          -- without it nobody could put one up
     COMMAND = 'shutter'
 elseif COMMAND:lower() == 'shutterstaff' then        -- FiveM gives everybody the permission "command.<name>" for an open command, and isStaff() below asks for this one
     print(('Config.Command cannot be "%s": everybody would be staff then. It counts as \'shutter\'.'):format(COMMAND))
     COMMAND = 'shutter'
+elseif COMMAND ~= GIVEN then
+    print(("config.lua, Config.Command = '%s': a command is one word. It is /%s now."):format(Config.Command, COMMAND))
 end
 if Config.Target ~= nil and Config.Target ~= 'auto' and Config.Target ~= 'only' and type(Config.Target) ~= 'boolean' then wrong('Target', "'auto'") end
 
@@ -341,6 +344,9 @@ listen('blocked', function(player, id, net)
     note(sh, 'blocked', who)
 end)
 
+-- What only staff learn of a shutter: the panel shows it.
+local function settings(sh) return { id = sh.id, name = sh.name, who = sh.who, hours = sh.hours, exit = sh.exit } end
+
 -- The command: the settings of the shutter that he stands at, or a new one.
 local function open(player)
     local function no(why) say(player, 'answer', 'open', why) end
@@ -353,8 +359,7 @@ local function open(player)
         if metres and metres < best then nearest, best = sh, metres end
     end
     if not nearest and #all() >= TOTAL then return no('full') end
-    local his = nearest and { id = nearest.id, name = nearest.name, who = nearest.who, hours = nearest.hours, exit = nearest.exit } or {}
-    say(player, 'open', his, Bridge.jobs(), pictures)
+    say(player, 'open', nearest and settings(nearest) or {}, Bridge.jobs(), pictures)
 end
 
 -- What he wants to put up or to change, or nil: the reason has been told then. old = the one that he changes.
@@ -403,6 +408,9 @@ listen('change', function(player, id, data)
     local same = old.hours and sh.hours and old.hours.open == sh.hours.open and old.hours.close == sh.hours.close and old.hours.clock == sh.hours.clock
     sh.id, sh.shut, shutters[old.id] = old.id, old.shut, sh                    -- if it was on its way, it is there now
     if same then sh.inside, sh.pending = old.inside, old.pending end
+    for _, staff in ipairs(GetPlayers()) do            -- one of them may have its panel open, and then it shows what is chosen now
+        if isStaff(staff) then say(tonumber(staff), 'settings', settings(sh)) end
+    end
     say(-1, 'shutter', sh.id, forPlayers(sh))
     save()
     note(sh, 'change', player)

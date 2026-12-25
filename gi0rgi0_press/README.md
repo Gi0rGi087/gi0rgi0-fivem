@@ -23,10 +23,10 @@ The people in the pictures are not part of it. Your players bring them.
 
 It speaks the language of your txAdmin: English, French, German, Spanish, Portuguese, Italian, Dutch, Polish and Turkish.
 
-Version 1.0.0. Tested in the game on Qbox, QBCore and ESX (GTA V Legacy, FXServer 38435): who may use it and the look of each job, the large one with the command, the lectern with the name and the job of whoever speaks, handcuffed at the lectern, the television camera, looking for a second place and leaving it again, and `/press off`. On Qbox, with ox_target and pma-voice, also the small one, in front of the city hall and in the lobby of a police station, the chairs, the panel, four looks by day, in the evening and at night, a restart of the script while somebody stands at the lectern, and more than a kilometre away and back. Putting it up, the lectern and the camera with its panel were also used by hand, with real keys and clicks. How far the voice reaches was read from pma-voice itself, nobody has listened yet. Not yet tested in the game: the voice with a second player who listens, and GTA V Enhanced. More than 900 automatic tests check the rest: the rules of the server on Qbox, QBCore and ESX, several players who do anything at any moment, who hears whom, and the page in a browser at six screen sizes.
+Version 1.0.1. Tested in the game on Qbox, QBCore and ESX with version 1.0.0 (GTA V Legacy, FXServer 38435): who may use it and the look of each job, the large one with the command, the lectern with the name and the job of whoever speaks, handcuffed at the lectern, the television camera, looking for a second place and leaving it again, and `/press off`. On Qbox, with ox_target and pma-voice, also the small one, in front of the city hall and in the lobby of a police station, the chairs, the panel, four looks by day, in the evening and at night, a restart of the script while somebody stands at the lectern, and more than a kilometre away and back. Putting it up, the lectern and the camera with its panel were also used by hand, with real keys and clicks. How far the voice reaches was read from pma-voice itself, nobody has listened yet. Not yet tested in the game: the voice with a second player who listens, and GTA V Enhanced. More than 900 automatic tests check the rest and the four repairs of 1.0.1: the rules of the server on Qbox, QBCore and ESX, several players who do anything at any moment, who hears whom, and the page in a browser at six screen sizes.
 
 ## Install
-1. Download `gi0rgi0_press-1.0.0.zip` from the [Releases](https://github.com/Gi0rGi087/gi0rgi0-fivem/releases) page and put the `gi0rgi0_press` folder in your server's `resources` folder. Keep the name of the folder.
+1. Download `gi0rgi0_press-1.0.1.zip` from the [Releases](https://github.com/Gi0rGi087/gi0rgi0-fivem/releases) page and put the `gi0rgi0_press` folder in your server's `resources` folder. Keep the name of the folder.
 2. Add `ensure gi0rgi0_press` to `server.cfg`, after your framework and pma-voice.
 3. Restart the server. It needs OneSync. With txAdmin that is on, unless you have switched it off.
 
@@ -128,7 +128,7 @@ In the game of a player: `exports.gi0rgi0_press:AtLectern()` says whether he sta
 - After a restart of the server or of the script all of them are gone. For one that always stands there, use **Put** in a script of your own.
 - It stands in every routing bucket, so players in other "dimensions" see it too.
 - Wall, lectern and stage are solid, and so are the chairs as long as nobody sits on them.
-- Only the player at the camera sees the name at the bottom of the picture.
+- Only the player at the camera sees the name at the bottom of the picture. As long as he looks through it, he does not see the lines above the map, also those of other scripts: they would stand where the name is.
 - Rockstar's rules for FiveM forbid advertising for real companies in the game. That is true for a press wall as well.
 
 ## Support

@@ -17,7 +17,20 @@ local MONTHS = { 'January', 'February', 'March', 'April', 'May', 'June', 'July',
 local SIDES, SHAPES = { both = true, road = true, walk = true }, { a = true, b = true }
 
 -- The owner's settings, also when he has written them a little differently or left one out.
-local COMMAND = (type(Config.Command) == 'string' and Config.Command or Config.Command == false and '' or 'banners'):gsub('^/', '')
+local function shown(value) return type(value) == 'table' and 'a list' or ('"%s"'):format(tostring(value)) end
+
+-- Lua reads "5,5" as two values and keeps the 5, without a word. Only the text of the file shows what was meant.
+for name, number in ('\n' .. (LoadResourceFile(GetCurrentResourceName(), 'config.lua') or '')):gmatch('\n%s*Config%.(%w+)%s*=%s*(%-?%d+,%d+)') do
+    print(('^3Config.%s cannot be "%s", it has to be written with a point: %s.^7'):format(name, number, (number:gsub(',', '.'))))
+end
+
+-- One word, '' = none. FiveM gives everybody the permission "command.<name>" for a command that is open to all, and by "command.bannersstaff" we know an admin.
+local COMMAND = type(Config.Command) == 'string' and Config.Command:gsub('^%s*/?', ''):gsub('%s+$', '') or Config.Command == false and ''
+    or (Config.Command == nil or Config.Command == true) and 'banners'
+if not COMMAND or COMMAND:find('%s') or COMMAND:lower() == 'bannersstaff' then
+    print(('^3Config.Command cannot be %s, it has to be one word, but not "bannersstaff", or everybody would be staff. Now it is /banners.^7'):format(shown(Config.Command)))
+    COMMAND = 'banners'
+end
 local SHIFT = math.floor((tonumber(Config.ClockShift) or 0) * 3600)
 if Config.ClockShift ~= nil and not tonumber(Config.ClockShift) then print('^3Config.ClockShift has to be a number of hours, for example 2 or -5. Now it is 0.^7') end
 local far = tonumber(Config.Distance == nil and 350 or Config.Distance)
@@ -28,13 +41,13 @@ if not LENGTH or LENGTH <= 0 or LENGTH > 600 then
     print(('^3Config.Length has to be a number of metres, 600 at most. Now it is %d.^7'):format(LENGTH))
 end
 local JOBS = {}                                                                                             -- [name in small letters] = lowest grade
-for name, grade in pairs(type(Config.Jobs) == 'table' and Config.Jobs or { Config.Jobs }) do
+for name, grade in pairs(type(Config.Jobs) == 'table' and Config.Jobs or { Config.Jobs or nil }) do
     if type(name) == 'number' then name, grade = grade, 0 end                                               -- { 'police', 'mayor' }
     local lowest = grade == true and 0 or tonumber(grade)                                                    -- true = every grade
-    if type(name) == 'string' and lowest then
-        JOBS[name:lower()] = lowest
+    if type(name) == 'string' and lowest and not name:find(',') then
+        JOBS[name:lower():match('^%s*(.-)%s*$')] = lowest
     elseif grade then                                  -- false = not this one
-        print(('^3Config.Jobs: the grade of "%s" has to be a number, for example { police = 4 }. Now nobody may hang banners because of this job.^7'):format(tostring(name)))
+        print(('^3Config.Jobs: %s cannot be read. Write each job by itself, with its lowest grade as a number: { police = 4, mayor = 0 }. Now nobody may hang banners because of it.^7'):format(shown(name)))
     end
 end
 
@@ -49,7 +62,7 @@ if not language() and tostring(Config.Language):lower() ~= 'auto' then
     local codes = {}
     for code in pairs(Texts) do codes[#codes + 1] = code end
     table.sort(codes)
-    print(('^3Config.Language: there are no texts for "%s". Write one of these: %s. Now they are English.^7'):format(tostring(Config.Language), table.concat(codes, ', ')))
+    print(('^3Config.Language: there are no texts for %s. Write one of these: %s. Now they are English.^7'):format(shown(Config.Language), table.concat(codes, ', ')))
 end
 
 -- Players ------------------------------------------------------------------------------------------------------------------------
@@ -460,6 +473,12 @@ end)
 if not LoadResourceFile(GetCurrentResourceName(), 'stream/gi0_banners.ytyp') then
     print('^1The 3D objects are missing: there is nothing in the folder "stream". Take the ZIP from the Releases page, not the source code.^7')
 end
+
+-- An owner has not copied the English block of texts.lua but changed its two letters.
+if not Texts.en or not Texts.en.title then
+    print('^3texts.lua: the English texts (Texts.en) are gone. They take the place of every line that another language does not have, so copy a block and do not change it.^7')
+end
+Texts.en = Texts.en or {}
 
 -- "%s" and "%d" stand where a name or a number comes. Translation programs like to make "% s" out of them.
 local function gaps(text)

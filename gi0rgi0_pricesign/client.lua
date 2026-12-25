@@ -460,8 +460,9 @@ local function forget(id)
     signs[id] = nil
 end
 
+local heard                                            -- the server has told him all signs
 RegisterNetEvent('gi0rgi0_pricesign:list', function(language, list, places)
-    Board.language, labels = language, {}
+    heard, Board.language, labels = true, language, {}
     for id, sign in pairs(signs) do if not sign.ghost then forget(id) end end
     for _, slot in pairs(slots) do slot.named = nil end
     for id, station in pairs(stations) do
@@ -540,7 +541,13 @@ function Board.during(what, ...)
     if not ok then print('^1' .. tostring(problem) .. '^7') end
 end
 
-CreateThread(function() TriggerServerEvent('gi0rgi0_pricesign:hello') end)
+-- FiveM's server throws events away when very many come at once, and then nobody would answer: without the list he sees no sign.
+CreateThread(function()
+    repeat
+        TriggerServerEvent('gi0rgi0_pricesign:hello')
+        Wait(10000)
+    until heard
+end)
 
 -- What a vehicle takes, and what it costs here. For petrol scripts that ask the sign (pump.lua) ---------------------------------------
 
@@ -556,7 +563,19 @@ local function takes(vehicle)
     return Prices.takes[GetVehicleClass(vehicle)] or 'regular'
 end
 
-local told                                             -- what the server knows about his vehicle
+-- Some petrol scripts work out the money on the server, so it has to know this too. We say it until the server has heard it, or he would pay for another kind.
+local told, saying                                     -- what the server has understood, and what we have said last
+RegisterNetEvent('gi0rgi0_pricesign:takes', function(fuel) told = fuel end)
+local function tell(fuel)
+    saying = fuel
+    CreateThread(function()
+        repeat
+            TriggerServerEvent('gi0rgi0_pricesign:takes', fuel)
+            Wait(1000)
+        until told == fuel or saying ~= fuel
+    end)
+end
+
 -- The price at the station where he is, for this vehicle or the last one he has driven. kind: the price of this kind of petrol, or of anything but electricity (false).
 -- What comes back is false where there is no station, or if it does not have this kind. The server looks for the station in the same way (pumps in server.lua).
 exports('Price', function(vehicle, kind)
@@ -572,10 +591,7 @@ exports('Price', function(vehicle, kind)
     if kind then return best.prices[Prices.fuel(kind) or ''] or false end
     local fuel = takes(vehicle or GetVehiclePedIsIn(ped, true))
     if kind == false then return fuel ~= 'electric' and best.prices[fuel or ''] or best.prices.regular or false end
-    if fuel ~= told then
-        told = fuel
-        TriggerServerEvent('gi0rgi0_pricesign:takes', fuel)
-    end
+    if fuel ~= saying then tell(fuel) end
     return best.prices[fuel or ''] or best.prices.regular or best.lines[1].price or false
 end)
 

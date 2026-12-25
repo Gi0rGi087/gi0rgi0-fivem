@@ -210,6 +210,14 @@ listen('hello', function(player)
     say(player, 'list', language(), list, mine and mine.id or false, rights(player) == 'staff')
 end)
 
+-- On ESX an admin has his rights only with his character, and that comes long after "hello", or with /setgroup while he plays. ESX tells of the second before
+-- the rights have changed, so we look when it is through with it.
+for _, event in ipairs({ 'esx:playerLoaded', 'esx:setGroup' }) do
+    AddEventHandler(event, function(player)
+        SetTimeout(0, function() say(player, 'staff', rights(player) == 'staff') end)
+    end)
+end
+
 listen('put', function(player, data)
     if again(player, 'put', 1000) then return say(player, 'no', 'failed') end
     local how, job = rights(player)

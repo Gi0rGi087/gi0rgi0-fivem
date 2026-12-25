@@ -339,7 +339,10 @@ listen('remove', function(player, id)
 end)
 
 -- What his vehicle takes. Only for petrol scripts whose server works out what he pays: exports.gi0rgi0_pricesign:Price(player)
-listen('takes', function(player, fuel) takes[player] = Prices.fuel(fuel) end)
+listen('takes', function(player, fuel)
+    takes[player] = Prices.fuel(fuel)
+    say(player, 'takes', takes[player])
+end)
 
 AddEventHandler('playerDropped', function()
     local player = tonumber(source)

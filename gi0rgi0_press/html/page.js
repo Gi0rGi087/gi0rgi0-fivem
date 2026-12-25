@@ -34,8 +34,8 @@ function air({ on, words, look, clock }) {
         document.documentElement.style.setProperty('--colour', look.colour);
         document.documentElement.style.setProperty('--letters', look.letters);
         const image = $('logo').firstElementChild, address = look.logo ? '../pictures/' + encodeURI(look.logo) : '';
-        $('third').classList.toggle('bare', !address);
-        image.onerror = () => $('third').classList.add('bare');
+        $('third').classList.toggle('bare', !address || image.dataset.missing === address);
+        image.onerror = () => { image.dataset.missing = address; $('third').classList.add('bare'); };    // the browser says it only once for the same file
         if (address && image.getAttribute('src') !== address) image.src = address;
     }
     say(words || null);

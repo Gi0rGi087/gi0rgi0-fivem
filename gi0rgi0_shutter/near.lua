@@ -4,7 +4,8 @@
 
 Near = {}
 
-local REACH, SIDE, ASK, AGAIN = 1.5, .4, 6.0, 10000    -- metres before and behind it, and beside it: the hint. Metres: the question to the server; after so many milliseconds we ask once more
+local REACH, SIDE, ASK = 1.5, .4, 6.0                  -- metres before and behind it, and beside it: the hint. Metres: the question to the server
+local AGAIN, LOST = 10000, 1000                        -- after so many milliseconds we ask once more, and so soon if no answer has come
 local EYE = 2.5                                        -- metres before and behind it for the target eye. He walks up to it by himself
 local E = 38                                           -- INPUT_PICKUP
 local STAND, HANDS = .53, .42                          -- metres: so far he stands before the curtain (assets/shutter/body.py), and so far from its side at least
@@ -247,14 +248,14 @@ function Near.visit()
         if not sh.parts or sh.ghost or math.abs(behind) > ASK or math.abs(right) > sh.wide / 2 + ASK then
             sh.asked, sh.may = nil, nil
         else
-            if #ids < 8 and (not sh.asked or time - sh.asked >= AGAIN) then ids[#ids + 1] = id end
+            if #ids < 8 and (not sh.asked or time - sh.asked >= (sh.known and AGAIN or LOST)) then ids[#ids + 1] = id end
             local metres = at(sh, me)
             if metres and metres < best then nearest, best = sh, metres end
         end
     end
     if #ids > 0 and time - asked >= 500 then
         asked = time
-        for _, id in ipairs(ids) do all[id].asked = time end
+        for _, id in ipairs(ids) do all[id].asked, all[id].known = time, false end
         TriggerServerEvent('gi0rgi0_shutter:near', ids)
     end
     if nearest and nearest.may and not (standing and standing.sh == nearest) and Near.key() and not Near.unable(ped) then
@@ -265,7 +266,7 @@ end
 
 RegisterNetEvent('gi0rgi0_shutter:may', function(list)
     for _, sh in pairs(all) do
-        if sh.asked == asked then sh.may = nil end
+        if sh.asked == asked then sh.may, sh.known = nil, true end
     end
     for _, entry in ipairs(list) do
         if all[entry.id] then all[entry.id].may = entry.how end

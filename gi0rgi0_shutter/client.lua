@@ -285,8 +285,9 @@ local function take(data)
     if data.moving then Curtain.begin(sh, data.shut, data.moving.from, data.moving.by, data.moving.ms) end
 end
 
+local heard = false                                    -- has the server answered?
 RegisterNetEvent('gi0rgi0_shutter:list', function(language, list, command)
-    Roll.language = language
+    Roll.language, heard = language, true
     for id, sh in pairs(all) do
         if not sh.ghost then
             clear(sh)
@@ -356,7 +357,13 @@ function Roll.during(what, ...)
     if not ok then print('^1' .. tostring(problem) .. '^7') end
 end
 
-CreateThread(function() TriggerServerEvent('gi0rgi0_shutter:hello') end)
+-- FiveM throws events away when very many come at once, and then nobody would answer: without the list he sees no shutter, and walks through those that are shut.
+CreateThread(function()
+    repeat
+        TriggerServerEvent('gi0rgi0_shutter:hello')
+        Wait(10000)
+    until heard
+end)
 
 -- The game crashes when a script goes while one of its objects still stands near the player. So all of them go first.
 AddEventHandler('onResourceStop', function(name)

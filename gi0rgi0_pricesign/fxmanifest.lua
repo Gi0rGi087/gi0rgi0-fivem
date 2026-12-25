@@ -4,7 +4,7 @@ game 'gta5'
 name 'gi0rgi0_pricesign'
 author 'Gi0rGi0'
 description 'Price Sign: the sign at the petrol station that shows the real price in LED digits'
-version '1.0.0'
+version '1.0.1'
 
 -- The server looks where a player stands, and that needs OneSync (on by default).
 dependency '/onesync'

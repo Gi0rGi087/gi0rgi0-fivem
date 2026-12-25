@@ -6,6 +6,7 @@ local FIELDS = { 'colour', 'picture', 'text', 'who', 'exit', 'hours', 'name' }
 
 local draft = { who = 'all', exit = true }             -- what is chosen for the next new one. It stays for the one after it, only the name does not
 local subject, original, info                          -- the shutter that shows it; the one that is changed, or nothing: it is a new one; jobs and pictures for the page
+local fresh                                            -- somebody else has just changed that one: who may use it now, its hours, its name
 local wish, asking                                     -- 'save', 'place', 'close' or 'gone', as soon as he wants to; the server looks at it
 local camera, share                                    -- the camera before the shutter, and how much of the screen the panel takes
 
@@ -126,6 +127,32 @@ local function solid(sh, alpha)
     if sh.paint then SetEntityAlpha(sh.paint, alpha, false) end
 end
 
+local function noGhost()
+    if not Roll.all.ghost then return end
+    Roll.clear(Roll.all.ghost)
+    Roll.all.ghost = nil
+end
+
+-- What is chosen for one that hangs. The look of it every player's game knows, the rest the server says (what).
+local function chosen(sh, what)
+    return { colour = sh.told.colour, picture = sh.told.picture, text = sh.told.text, who = what.who, exit = what.exit, hours = what.hours, name = what.name }
+end
+
+RegisterNetEvent('gi0rgi0_shutter:settings', function(what)
+    if original and original.id == what.id then fresh = what end
+end)
+
+-- Somebody else has changed it while its panel is open. What he has saved counts, so the panel shows that and says why.
+local function renew(sh, message)
+    noGhost()
+    original, subject, draft, fresh = sh, sh, chosen(sh, fresh), nil
+    subject.preview = true
+    display()
+    message.draft, message.wide, message.high, message.inside, message.note = draft, sh.wide, sh.high, stands(), 'changed'
+    SendNUIMessage(message)
+    if camera then glide() end
+end
+
 -- Opens the panel and waits until he wants to go on. Returns what he wants.
 local function choose()
     local texts = {}
@@ -146,11 +173,13 @@ local function choose()
             SendNUIMessage(message)
             sent, times = time, times + 1
         end
+        local there = original and Roll.all[original.id]
+        if there ~= original and there and fresh and not asking then renew(there, message) end                -- when he saves himself, the new one comes first and then the answer
         if time >= look then
             look = time + 250
             local me, why = GetEntityCoords(ped), Near.unable(ped)
-            if original and Roll.all[original.id] ~= original and not asking then             -- when he saves, the new one comes first and then the answer
-                why = 'gone'
+            if original and Roll.all[original.id] ~= original and not asking then
+                why = there and 'changed' or 'gone'
             elseif (me.x - subject.x) ^ 2 + (me.y - subject.y) ^ 2 > 400.0 then
                 why = 'too_far'
             elseif not camera and time - sent >= 1000 then
@@ -176,12 +205,6 @@ local function ghost(like)
     subject = Place.ghost(like)
     Roll.all.ghost = subject
     Roll.wake()
-end
-
-local function noGhost()
-    if not Roll.all.ghost then return end
-    Roll.clear(Roll.all.ghost)
-    Roll.all.ghost = nil
 end
 
 -- A new one: place, settings, and once more the place if he likes. Returns true when it hangs.
@@ -234,16 +257,16 @@ RegisterNetEvent('gi0rgi0_shutter:open', function(what, jobs, pictures)
     if IsPauseMenuActive() then return end
     Roll.during(function()
         local sh, why = what.id and Roll.all[what.id], Near.unable(PlayerPedId())
-        if not why and what.id and not sh then why = 'gone' end
+        if not why and what.id and not sh then         -- his game has not heard of it: the list got lost, or is still on its way
+            why = 'failed'
+            TriggerServerEvent('gi0rgi0_shutter:hello')
+        end
         if not why and not Roll.installed() then why = 'broken' end
         if why then return Roll.say(why) end
 
-        info, original = { jobs = jobs, pictures = pictures }, sh
+        info, original, fresh = { jobs = jobs, pictures = pictures }, sh, nil
         local kept = draft
-        if sh then
-            subject = sh
-            draft = { colour = sh.told.colour, picture = sh.told.picture, text = sh.told.text, who = what.who, exit = what.exit, hours = what.hours, name = what.name }
-        end
+        if sh then subject, draft = sh, chosen(sh, what) end
         local ok, hangs = pcall(sh and change or put)
         if sh then draft = kept end
         finish(true)

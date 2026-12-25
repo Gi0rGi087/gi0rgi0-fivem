@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.0.2
+
+- **No shutters after joining:** while somebody joins a server with many scripts, FiveM can lose the question with which his game asks for the shutters. Then he saw none until he joined again, and walked through those that were shut. Now his game asks again every ten seconds until the server has answered. The same at a shutter: if the question what he may do there gets lost, his game asks again after one second. Before, it took ten.
+- **Two of your staff at the same shutter:** when one of them changed it while the other had its panel open, that panel closed and said "This shutter is gone." Now it stays open, shows what is chosen now, and says why.
+- **`Config.Command` with two words:** a command is one word, so `'roller shutter'` became `/rollershutter`, and nobody told you. Now the server console says so.
+
+To update: replace the folder, then put your own `config.lua` and your files in `pictures` back, and `texts.lua` if you have changed it, and restart the server. Your shutters stay, the server keeps their list outside of this folder. The objects are the same, so your players download nothing again.
+
 ## 1.0.1
 
 - From inside a shop the see-through shutter now fits itself as from the street: the same width, at the same place. Inside a hall that is as wide as its door, for example Los Santos Customs in Burton, it did not find the door before, and the picture looked into the hall.

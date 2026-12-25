@@ -20,6 +20,7 @@ Texts.en = {
     no_right = 'You are not allowed to do that.', not_now = 'You cannot do that now.', too_far = 'Too far away', in_vehicle = 'Get out of the vehicle first', quick = 'One moment, please.',
     full = 'There are already too many shutters on this server.', gone = 'This shutter is gone.', moving = 'It is moving right now.', size = 'This size is not possible.', who = 'Choose at least one job.',
     hours = 'Look at the opening hours: two different times, for example 08:00 and 22:00.', too_long = 'This text is too long.', no_file = 'This picture is not in the folder "pictures".',
+    changed = 'Somebody has just changed this shutter. This is how it is now.',
     taken = 'Another shutter hangs here already', name_taken = 'Another shutter has this name already.', failed = 'That did not work. Try again.',
     broken = 'The 3D objects are missing. Take the ZIP from the Releases page, not the source code.',
 }
@@ -38,6 +39,7 @@ Texts.fr = {
     no_right = 'Vous n\'en avez pas le droit.', not_now = 'Impossible pour le moment.', too_far = 'Trop loin', in_vehicle = 'Descendez d\'abord du véhicule', quick = 'Un instant, s\'il vous plaît.',
     full = 'Il y a déjà trop de rideaux sur ce serveur.', gone = 'Ce rideau n\'est plus là.', moving = 'Il est en train de bouger.', size = 'Cette taille n\'est pas possible.', who = 'Choisissez au moins un métier.',
     hours = 'Vérifiez les horaires : deux heures différentes, par exemple 08:00 et 22:00.', too_long = 'Ce texte est trop long.', no_file = 'Cette image n\'est pas dans le dossier « pictures ».',
+    changed = 'Quelqu\'un vient de modifier ce rideau. Voici comment il est maintenant.',
     taken = 'Un autre rideau est déjà ici', name_taken = 'Un autre rideau porte déjà ce nom.', failed = 'Cela n\'a pas marché. Réessayez.',
     broken = 'Les objets 3D manquent. Prenez le ZIP de la page Releases, pas le code source.',
 }
@@ -56,6 +58,7 @@ Texts.de = {
     no_right = 'Das darfst du nicht.', not_now = 'Das geht gerade nicht.', too_far = 'Zu weit weg', in_vehicle = 'Steig erst aus dem Fahrzeug aus', quick = 'Einen Moment, bitte.',
     full = 'Auf diesem Server hängen schon zu viele Rolltore.', gone = 'Dieses Rolltor gibt es nicht mehr.', moving = 'Es bewegt sich gerade.', size = 'Diese Größe geht nicht.', who = 'Wähle mindestens einen Beruf.',
     hours = 'Prüf die Öffnungszeiten: zwei verschiedene Uhrzeiten, zum Beispiel 08:00 und 22:00.', too_long = 'Dieser Text ist zu lang.', no_file = 'Dieses Bild liegt nicht im Ordner „pictures“.',
+    changed = 'Jemand hat dieses Rolltor gerade geändert. So ist es jetzt.',
     taken = 'Hier hängt schon ein Rolltor', name_taken = 'Ein anderes Rolltor heißt schon so.', failed = 'Das hat nicht geklappt. Versuch es noch einmal.',
     broken = 'Die 3D-Objekte fehlen. Nimm das ZIP von der Seite Releases, nicht den Quellcode.',
 }
@@ -74,6 +77,7 @@ Texts.es = {
     no_right = 'No tienes permiso.', not_now = 'Ahora no puedes hacerlo.', too_far = 'Demasiado lejos', in_vehicle = 'Baja primero del vehículo', quick = 'Un momento, por favor.',
     full = 'Ya hay demasiadas persianas en este servidor.', gone = 'Esta persiana ya no está.', moving = 'Se está moviendo.', size = 'Este tamaño no es posible.', who = 'Elige al menos un trabajo.',
     hours = 'Revisa el horario: dos horas distintas, por ejemplo 08:00 y 22:00.', too_long = 'Este texto es demasiado largo.', no_file = 'Esta imagen no está en la carpeta «pictures».',
+    changed = 'Alguien acaba de cambiar esta persiana. Así está ahora.',
     taken = 'Ya hay otra persiana aquí', name_taken = 'Otra persiana ya tiene este nombre.', failed = 'No ha funcionado. Inténtalo otra vez.',
     broken = 'Faltan los objetos 3D. Usa el ZIP de la página Releases, no el código fuente.',
 }
@@ -92,6 +96,7 @@ Texts.pt = {
     no_right = 'Você não tem permissão.', not_now = 'Você não pode fazer isso agora.', too_far = 'Longe demais', in_vehicle = 'Saia do veículo primeiro', quick = 'Um momento, por favor.',
     full = 'Já há portas de enrolar demais neste servidor.', gone = 'Esta porta não está mais aqui.', moving = 'Ela está em movimento.', size = 'Este tamanho não é possível.', who = 'Escolha pelo menos um emprego.',
     hours = 'Confira o horário: duas horas diferentes, por exemplo 08:00 e 22:00.', too_long = 'Este texto é longo demais.', no_file = 'Esta imagem não está na pasta "pictures".',
+    changed = 'Alguém acabou de mudar esta porta. É assim que ela está agora.',
     taken = 'Já existe outra porta aqui', name_taken = 'Outra porta já tem este nome.', failed = 'Não deu certo. Tente de novo.',
     broken = 'Faltam os objetos 3D. Use o ZIP da página Releases, não o código-fonte.',
 }
@@ -110,6 +115,7 @@ Texts.it = {
     no_right = 'Non hai il permesso.', not_now = 'Adesso non puoi farlo.', too_far = 'Troppo lontano', in_vehicle = 'Prima scendi dal veicolo', quick = 'Un momento, per favore.',
     full = 'Ci sono già troppe serrande su questo server.', gone = 'Questa serranda non c\'è più.', moving = 'Si sta muovendo.', size = 'Questa misura non è possibile.', who = 'Scegli almeno un lavoro.',
     hours = 'Controlla l\'orario: due ore diverse, per esempio 08:00 e 22:00.', too_long = 'Questo testo è troppo lungo.', no_file = 'Questa immagine non è nella cartella «pictures».',
+    changed = 'Qualcuno ha appena modificato questa serranda. Ora è così.',
     taken = 'Qui c\'è già un\'altra serranda', name_taken = 'Un\'altra serranda ha già questo nome.', failed = 'Non ha funzionato. Riprova.',
     broken = 'Mancano gli oggetti 3D. Usa lo ZIP della pagina Releases, non il codice sorgente.',
 }
@@ -128,6 +134,7 @@ Texts.nl = {
     no_right = 'Dat mag je niet.', not_now = 'Dat kan nu niet.', too_far = 'Te ver weg', in_vehicle = 'Stap eerst uit het voertuig', quick = 'Een moment, alsjeblieft.',
     full = 'Er hangen al te veel rolluiken op deze server.', gone = 'Dit rolluik is er niet meer.', moving = 'Het beweegt nu.', size = 'Deze maat kan niet.', who = 'Kies minstens één beroep.',
     hours = 'Kijk naar de openingstijden: twee verschillende tijden, bijvoorbeeld 08:00 en 22:00.', too_long = 'Deze tekst is te lang.', no_file = 'Deze afbeelding staat niet in de map "pictures".',
+    changed = 'Iemand heeft dit rolluik net veranderd. Zo is het nu.',
     taken = 'Hier hangt al een rolluik', name_taken = 'Een ander rolluik heet al zo.', failed = 'Dat is niet gelukt. Probeer het nog eens.',
     broken = 'De 3D-objecten ontbreken. Neem de ZIP van de pagina Releases, niet de broncode.',
 }
@@ -146,6 +153,7 @@ Texts.pl = {
     no_right = 'Nie masz do tego uprawnień.', not_now = 'Teraz nie możesz tego zrobić.', too_far = 'Za daleko', in_vehicle = 'Najpierw wysiądź z pojazdu', quick = 'Chwileczkę.',
     full = 'Na tym serwerze jest już za dużo rolet.', gone = 'Tej rolety już nie ma.', moving = 'Właśnie się porusza.', size = 'Taki rozmiar jest niemożliwy.', who = 'Wybierz co najmniej jedną pracę.',
     hours = 'Sprawdź godziny otwarcia: dwie różne godziny, na przykład 08:00 i 22:00.', too_long = 'Ten tekst jest za długi.', no_file = 'Tego obrazu nie ma w folderze „pictures”.',
+    changed = 'Ktoś właśnie zmienił tę roletę. Teraz jest taka.',
     taken = 'Tu wisi już inna roleta', name_taken = 'Inna roleta ma już taką nazwę.', failed = 'Nie udało się. Spróbuj jeszcze raz.',
     broken = 'Brakuje obiektów 3D. Weź ZIP ze strony Releases, a nie kod źródłowy.',
 }
@@ -164,6 +172,7 @@ Texts.tr = {
     no_right = 'Buna yetkiniz yok.', not_now = 'Bu durumda olmaz.', too_far = 'Çok uzak', in_vehicle = 'Önce araçtan inin', quick = 'Bir saniye.',
     full = 'Bu sunucuda çok fazla kepenk var.', gone = 'Bu kepenk yok oldu.', moving = 'Hareket ediyor.', size = 'Bu boyut mümkün değil.', who = 'En az bir meslek seçin.',
     hours = 'Çalışma saatlerine bakın: iki farklı saat, örneğin 08:00 ve 22:00.', too_long = 'Bu metin çok uzun.', no_file = 'Bu resim "pictures" klasöründe yok.',
+    changed = 'Bu kepengi az önce biri güncelledi. Son hali bu.',
     taken = 'Burada zaten bir kepenk var', name_taken = 'Başka bir kepengin adı zaten bu.', failed = 'Hata oldu. Tekrar deneyin.',
     broken = '3D nesneler yok. Kaynak kodu yerine Releases içindeki ZIP gerekli.',
 }

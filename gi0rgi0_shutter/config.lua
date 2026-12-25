@@ -1,6 +1,6 @@
 Config = {}
 
--- The command for staff. It puts up a new shutter, or opens the settings of the one that they stand at.
+-- The command for staff, one word. It puts up a new shutter, or opens the settings of the one that they stand at.
 Config.Command = 'shutter'
 
 -- Staff are those with the permission "shutter.staff", for example in server.cfg: add_ace group.admin shutter.staff allow

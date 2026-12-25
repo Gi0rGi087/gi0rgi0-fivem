@@ -82,6 +82,7 @@ local function limit(value, most) return math.max(-most, math.min(most, value)) 
 function Film.frame(now)
     if not on then return false end
     HideHudAndRadarThisFrame()
+    ThefeedHideThisFrame()                             -- the lines above the map stand where the name of the speaker is, whoever sends them
     DisableAllControlActions(0)
     EnableControlAction(0, 249, true)                  -- the key for speaking
     EnableControlAction(0, 245, true)                  -- the chat
