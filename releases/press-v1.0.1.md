@@ -14,6 +14,8 @@ New here? Type one command, and a press conference stands there: a wall with you
 
 Tested in the game on Qbox, QBCore and ESX with version 1.0.0 and GTA V Legacy, not yet on GTA V Enhanced. How the voice sounds to a second player has not been tried yet. The people in the pictures are not part of it.
 
+**[Film](https://youtu.be/toafcufsm7I)** | **[All free scripts](https://github.com/Gi0rGi087/gi0rgi0-fivem)** | **[Store](https://gi0rgi0.tebex.store)** | **[Discord](https://discord.gg/ZjPdwwHEvv)**
+
 Licence: MIT for the code. The 3D objects and emblems are free to use on every server, but not for resale.
 Questions: [Discord](https://discord.gg/ZjPdwwHEvv) or gi0rgi087gaming@gmail.com
 

@@ -4,31 +4,10 @@ Free scripts for your FiveM server, with the source. Each one is a ready-to-use 
 
 **[Store](https://gi0rgi0.tebex.store)** | **[Discord](https://discord.gg/ZjPdwwHEvv)**: help, news, your ideas | **[YouTube](https://www.youtube.com/@gi0rgi0gaming)**: every script in the game | **[TikTok](https://www.tiktok.com/@gi0rgi0.gaming)** | **[Instagram](https://www.instagram.com/gi0rgi0gaming/)** | **[Cfx.re forum](https://forum.cfx.re/u/Gi0rGi087/activity/topics)**
 
+Do you use one of them? Press **Star** at the top of this page: that is how other server owners find it. **Watch, Custom, Releases** tells you about every update.
+
 <table>
 <tr>
-<td width="50%" valign="top">
-<a href="gi0rgi0_pricesign"><img src="media/covers/pricesign.jpg" alt="Price Sign: a tall LED sign with four prices at a petrol station in the evening"></a><br>
-<b><a href="gi0rgi0_pricesign">Price Sign</a></b><br>
-A sign at every petrol station that shows what the pumps charge, with the petrol script you have.<br>
-<sub>Qbox, QBCore, ESX or none</sub><br>
-<b><a href="https://github.com/Gi0rGi087/gi0rgi0-fivem/releases/download/pricesign-v1.0.1/gi0rgi0_pricesign-1.0.1.zip">Download 1.0.1</a></b> | <a href="https://youtu.be/EIypRtqEOcI">Film</a>
-</td>
-<td width="50%" valign="top">
-<a href="gi0rgi0_stickers"><img src="media/covers/stickers.jpg" alt="Car Stickers: a yellow van with a shark mouth and a chequered band"></a><br>
-<b><a href="gi0rgi0_stickers">Car Stickers</a></b><br>
-Your own PNG files as stickers on cars: look at the metal, click, and it is on.<br>
-<sub>Qbox, QBCore, ESX or none</sub><br>
-<b><a href="https://github.com/Gi0rGi087/gi0rgi0-fivem/releases/download/stickers-v1.0.0/gi0rgi0_stickers-1.0.0.zip">Download 1.0.0</a></b> | <a href="https://youtu.be/yMMU35ecMf0">Film</a>
-</td>
-</tr>
-<tr>
-<td width="50%" valign="top">
-<a href="gi0rgi0_roofsign"><img src="media/covers/roofsign.jpg" alt="Roof Sign: JUST DIVORCED on a pink sign on the roof of a white limousine"></a><br>
-<b><a href="gi0rgi0_roofsign">Roof Sign</a></b><br>
-A lit sign with your own words on the roof of any car, and every letter appears while you type.<br>
-<sub>Qbox, QBCore, ESX or none</sub><br>
-<b><a href="https://github.com/Gi0rGi087/gi0rgi0-fivem/releases/download/roofsign-v1.0.0/gi0rgi0_roofsign-1.0.0.zip">Download 1.0.0</a></b> | <a href="https://youtu.be/D76tSvQ85ps">Film</a>
-</td>
 <td width="50%" valign="top">
 <a href="gi0rgi0_shutter"><img src="media/covers/shutter.jpg" alt="Roller Shutter: a man pulls a steel shutter down, outside a police officer runs towards it"></a><br>
 <b><a href="gi0rgi0_shutter">Roller Shutter</a></b><br>
@@ -36,24 +15,6 @@ A steel shutter that players pull down by hand, with your own picture on it.<br>
 <sub>Qbox, QBCore, ESX or none</sub><br>
 <b><a href="https://github.com/Gi0rGi087/gi0rgi0-fivem/releases/download/shutter-v1.0.2/gi0rgi0_shutter-1.0.2.zip">Download 1.0.2</a></b> | <a href="https://youtu.be/l0YpojBKHgQ">Film</a>
 </td>
-</tr>
-<tr>
-<td width="50%" valign="top">
-<a href="gi0rgi0_press"><img src="media/covers/press.jpg" alt="Press Conference: a police chief speaks at a lectern with microphones, behind him a wall with the logo of the department"></a><br>
-<b><a href="gi0rgi0_press">Press Conference</a></b><br>
-One command, and a press conference stands there: your logo, chairs, cameras, and a lectern where your voice carries further.<br>
-<sub>Qbox, QBCore, ESX or none</sub><br>
-<b><a href="https://github.com/Gi0rGi087/gi0rgi0-fivem/releases/download/press-v1.0.1/gi0rgi0_press-1.0.1.zip">Download 1.0.1</a></b> | <a href="https://youtu.be/toafcufsm7I">Film</a>
-</td>
-<td width="50%" valign="top">
-<a href="gi0rgi0_banners"><img src="media/covers/banners.jpg" alt="Street Banners: own banners on the lamp posts of a street"></a><br>
-<b><a href="gi0rgi0_banners">Street Banners</a></b><br>
-Your own pictures on the lamp posts of a street, and five seasons that come by themselves.<br>
-<sub>Qbox, QBCore, ESX or none</sub><br>
-<b><a href="https://github.com/Gi0rGi087/gi0rgi0-fivem/releases/download/banners-v1.0.1/gi0rgi0_banners-1.0.1.zip">Download 1.0.1</a></b> | <a href="https://youtu.be/GOpoF6AF8q8">Film</a>
-</td>
-</tr>
-<tr>
 <td width="50%" valign="top">
 <a href="gi0rgi0_roofsiren"><img src="media/covers/roofsiren.jpg" alt="Roof Siren: an arm puts a blue flashing light on the roof of a car"></a><br>
 <b><a href="gi0rgi0_roofsiren">Roof Siren</a></b><br>
@@ -61,12 +22,21 @@ One key, and an arm puts a flashing siren on the roof of any car. With sound.<br
 <sub>Qbox, QBCore, ESX or none</sub><br>
 <b><a href="https://github.com/Gi0rGi087/gi0rgi0-fivem/releases/download/roofsiren-v1.0.1/gi0rgi0_roofsiren-1.0.1.zip">Download 1.0.1</a></b> | <a href="https://youtu.be/IigK9kmfl7Y">Film</a>
 </td>
+</tr>
+<tr>
 <td width="50%" valign="top">
 <a href="gi0rgi0_roadsign"><img src="media/covers/roadsign.jpg" alt="LED Road Sign: ZOMBIES AHEAD in amber letters beside a street at night"></a><br>
 <b><a href="gi0rgi0_roadsign">LED Road Sign</a></b><br>
 An LED sign for the road with your own text, for police and road works.<br>
 <sub>Qbox, QBCore, ESX or none</sub><br>
 <b><a href="https://github.com/Gi0rGi087/gi0rgi0-fivem/releases/download/roadsign-v1.0.2/gi0rgi0_roadsign-1.0.2.zip">Download 1.0.2</a></b> | <a href="https://youtu.be/dTyVPz8qn2I">Film</a>
+</td>
+<td width="50%" valign="top">
+<a href="gi0rgi0_press"><img src="media/covers/press.jpg" alt="Press Conference: a police chief speaks at a lectern with microphones, behind him a wall with the logo of the department"></a><br>
+<b><a href="gi0rgi0_press">Press Conference</a></b><br>
+One command, and a press conference stands there: your logo, chairs, cameras, and a lectern where your voice carries further.<br>
+<sub>Qbox, QBCore, ESX or none</sub><br>
+<b><a href="https://github.com/Gi0rGi087/gi0rgi0-fivem/releases/download/press-v1.0.1/gi0rgi0_press-1.0.1.zip">Download 1.0.1</a></b> | <a href="https://youtu.be/toafcufsm7I">Film</a>
 </td>
 </tr>
 <tr>
@@ -78,20 +48,52 @@ A complete car meet with one command, and its 34 objects for your own map.<br>
 <b><a href="https://github.com/Gi0rGi087/gi0rgi0-fivem/releases/download/carmeet-v1.0.3/gi0rgi0_carmeet-1.0.3.zip">Download 1.0.3</a></b> | <a href="https://youtu.be/eKtbVgjPoV8">Film</a>
 </td>
 <td width="50%" valign="top">
-<a href="gi0rgi0_restart"><img src="media/covers/restart.jpg" alt="Restart Clock: a red sign counts down the last seven seconds"></a><br>
-<b><a href="gi0rgi0_restart">Restart Clock</a></b><br>
-A live countdown before a server restart, which also says when it is cancelled.<br>
-<sub>Standalone, for txAdmin</sub><br>
-<b><a href="https://github.com/Gi0rGi087/gi0rgi0-fivem/releases/download/restart-v1.0.2/gi0rgi0_restart-1.0.2.zip">Download 1.0.2</a></b> | <a href="https://youtu.be/WKN-jyePv4k">Film</a>
-</td>
-</tr>
-<tr>
-<td width="50%" valign="top">
 <a href="gi0rgi0_kits"><img src="media/covers/kits.jpg" alt="Item Kits: a new player gets water and bandages"></a><br>
 <b><a href="gi0rgi0_kits">Item Kits</a></b><br>
 A starter pack for new players, once, and any kit by a staff command.<br>
 <sub>Qbox, QBCore, ESX Legacy</sub><br>
 <b><a href="https://github.com/Gi0rGi087/gi0rgi0-fivem/releases/download/kits-v1.3.1/gi0rgi0_kits-1.3.1-free.zip">Download 1.3.1</a></b> | <a href="https://youtu.be/69azWFk2mEQ">Film</a>
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+<a href="gi0rgi0_banners"><img src="media/covers/banners.jpg" alt="Street Banners: own banners on the lamp posts of a street"></a><br>
+<b><a href="gi0rgi0_banners">Street Banners</a></b><br>
+Your own pictures on the lamp posts of a street, and five seasons that come by themselves.<br>
+<sub>Qbox, QBCore, ESX or none</sub><br>
+<b><a href="https://github.com/Gi0rGi087/gi0rgi0-fivem/releases/download/banners-v1.0.1/gi0rgi0_banners-1.0.1.zip">Download 1.0.1</a></b> | <a href="https://youtu.be/GOpoF6AF8q8">Film</a>
+</td>
+<td width="50%" valign="top">
+<a href="gi0rgi0_pricesign"><img src="media/covers/pricesign.jpg" alt="Price Sign: a tall LED sign with four prices at a petrol station in the evening"></a><br>
+<b><a href="gi0rgi0_pricesign">Price Sign</a></b><br>
+A sign at every petrol station that shows what the pumps charge, with the petrol script you have.<br>
+<sub>Qbox, QBCore, ESX or none</sub><br>
+<b><a href="https://github.com/Gi0rGi087/gi0rgi0-fivem/releases/download/pricesign-v1.0.1/gi0rgi0_pricesign-1.0.1.zip">Download 1.0.1</a></b> | <a href="https://youtu.be/EIypRtqEOcI">Film</a>
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+<a href="gi0rgi0_stickers"><img src="media/covers/stickers.jpg" alt="Car Stickers: a yellow van with a shark mouth and a chequered band"></a><br>
+<b><a href="gi0rgi0_stickers">Car Stickers</a></b><br>
+Your own PNG files as stickers on cars: look at the metal, click, and it is on.<br>
+<sub>Qbox, QBCore, ESX or none</sub><br>
+<b><a href="https://github.com/Gi0rGi087/gi0rgi0-fivem/releases/download/stickers-v1.0.0/gi0rgi0_stickers-1.0.0.zip">Download 1.0.0</a></b> | <a href="https://youtu.be/yMMU35ecMf0">Film</a>
+</td>
+<td width="50%" valign="top">
+<a href="gi0rgi0_roofsign"><img src="media/covers/roofsign.jpg" alt="Roof Sign: JUST DIVORCED on a pink sign on the roof of a white limousine"></a><br>
+<b><a href="gi0rgi0_roofsign">Roof Sign</a></b><br>
+A lit sign with your own words on the roof of any car, and every letter appears while you type.<br>
+<sub>Qbox, QBCore, ESX or none</sub><br>
+<b><a href="https://github.com/Gi0rGi087/gi0rgi0-fivem/releases/download/roofsign-v1.0.0/gi0rgi0_roofsign-1.0.0.zip">Download 1.0.0</a></b> | <a href="https://youtu.be/D76tSvQ85ps">Film</a>
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+<a href="gi0rgi0_restart"><img src="media/covers/restart.jpg" alt="Restart Clock: a red sign counts down the last seven seconds"></a><br>
+<b><a href="gi0rgi0_restart">Restart Clock</a></b><br>
+A live countdown before a server restart, which also says when it is cancelled.<br>
+<sub>Standalone, for txAdmin</sub><br>
+<b><a href="https://github.com/Gi0rGi087/gi0rgi0-fivem/releases/download/restart-v1.0.2/gi0rgi0_restart-1.0.2.zip">Download 1.0.2</a></b> | <a href="https://youtu.be/WKN-jyePv4k">Film</a>
 </td>
 <td width="50%" valign="top">
 <a href="gi0rgi0_livery"><img src="media/covers/livery.jpg" alt="Livery Showcase: one car, half yellow, half in racing colours"></a><br>
@@ -128,10 +130,10 @@ A claim menu with pictures: daily and weekly kits, for jobs and VIPs, with items
 
 ## Support
 
-Ask on [Discord](https://discord.gg/ZjPdwwHEvv), open an issue on GitHub and start the title with the script name, for example `[Car meet] ...`, or email gi0rgi087gaming@gmail.com.
+Ask on [Discord](https://discord.gg/ZjPdwwHEvv), open an [issue](https://github.com/Gi0rGi087/gi0rgi0-fivem/issues/new/choose) here, or email gi0rgi087gaming@gmail.com.
 
 ## Licence
 
-MIT for every script in this repository, see `LICENSE`. The 3D objects and pictures of Price Sign, Car Stickers, Roof Sign, Roller Shutter, Press Conference, Street Banners, Roof Siren, LED Road Sign and Car Meet have their own licence: free on every server, not for resale, see the `LICENSE` in their folders. The pictures and films here are taken in Grand Theft Auto V, which belongs to Rockstar Games: no licence of ours covers the game that they show.
+MIT for every script in this repository, see `LICENSE`. The 3D objects and pictures of Roller Shutter, Roof Siren, LED Road Sign, Press Conference, Car Meet, Street Banners, Price Sign, Car Stickers and Roof Sign have their own licence: free on every server, not for resale, see the `LICENSE` in their folders. The pictures and films here are taken in Grand Theft Auto V, which belongs to Rockstar Games: no licence of ours covers the game that they show.
 
 This product is not approved, sponsored, or endorsed by Rockstar Games.

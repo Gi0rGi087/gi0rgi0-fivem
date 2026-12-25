@@ -18,6 +18,8 @@ New here? Put an LED sign on the road, type your own text, and every player read
 
 Tested in the game on Qbox, QBCore and ESX with GTA V Legacy, not on Enhanced.
 
+**[Film](https://youtu.be/dTyVPz8qn2I)** | **[All free scripts](https://github.com/Gi0rGi087/gi0rgi0-fivem)** | **[Store](https://gi0rgi0.tebex.store)** | **[Discord](https://discord.gg/ZjPdwwHEvv)**
+
 Support: [Discord](https://discord.gg/ZjPdwwHEvv), an [issue](https://github.com/Gi0rGi087/gi0rgi0-fivem/issues) with `[Road sign]` in its title, or gi0rgi087gaming@gmail.com
 Licence: MIT for the code. The 3D objects are free on every server, but not for resale. The letters on the signs come from Terminus Font (SIL Open Font License).
 

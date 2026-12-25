@@ -13,6 +13,8 @@ New here? A tall LED sign stands at each of the 27 petrol stations of the map, a
 
 Tested in the game on 24 December 2026 on Qbox with ox_fuel, on QBCore with qb-fuel and on ESX, with version 1.0.0, GTA V Legacy and one player, not on GTA V Enhanced. Cars were filled up only with ox_fuel. What 1.0.1 repairs and the other petrol scripts are played in our automatic tests.
 
+**[Film](https://youtu.be/EIypRtqEOcI)** | **[All free scripts](https://github.com/Gi0rGi087/gi0rgi0-fivem)** | **[Store](https://gi0rgi0.tebex.store)** | **[Discord](https://discord.gg/ZjPdwwHEvv)**
+
 Licence: MIT for the code. The signs (the 3D objects) are free to use on every server, but not for resale.
 Questions: [Discord](https://discord.gg/ZjPdwwHEvv) or gi0rgi087gaming@gmail.com
 

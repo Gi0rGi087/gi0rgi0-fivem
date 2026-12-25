@@ -1,0 +1,51 @@
+name: Something does not work
+description: A script does something wrong, or nothing at all
+title: "[Name of the script] "
+body:
+  - type: dropdown
+    id: script
+    attributes:
+      label: Which script?
+      options:
+        - Roller Shutter
+        - Roof Siren
+        - LED Road Sign
+        - Press Conference
+        - Car Meet
+        - Item Kits
+        - Street Banners
+        - Price Sign
+        - Car Stickers
+        - Roof Sign
+        - Restart Clock
+        - Livery Showcase
+        - Street Banners Pro
+        - Item Kits Pro
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Which version?
+      description: It stands in the script's fxmanifest.lua and in the name of the ZIP.
+  - type: dropdown
+    id: framework
+    attributes:
+      label: Your framework
+      options:
+        - Qbox
+        - QBCore
+        - ESX
+        - None, or another one
+  - type: textarea
+    id: what
+    attributes:
+      label: What happens, and what should happen?
+    validations:
+      required: true
+  - type: textarea
+    id: console
+    attributes:
+      label: Lines from the server console or from F8
+      description: Please take out passwords and licence keys first.
+      render: text

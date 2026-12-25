@@ -1,0 +1,11 @@
+name: An idea
+description: Something a script should be able to do, or a script that you miss
+title: "[Idea] "
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would you like?
+      description: Tell us what happens on your server that it would be good for.
+    validations:
+      required: true

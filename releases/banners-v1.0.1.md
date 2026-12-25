@@ -17,6 +17,10 @@ New here? Stand in a street as an admin and type `/banners`: the script finds th
 
 Tested in the game on Qbox, QBCore and ESX with version 1.0.0 and GTA V Legacy, not yet on GTA V Enhanced.
 
+More in **[Street Banners Pro](https://gi0rgi0.tebex.store/package/7906830)** (USD 9.99): up to 200 streets, banners across the road, a timetable for days and hours, and a panel in the game.
+
+**[Film](https://youtu.be/GOpoF6AF8q8)** | **[All free scripts](https://github.com/Gi0rGi087/gi0rgi0-fivem)** | **[Store](https://gi0rgi0.tebex.store)** | **[Discord](https://discord.gg/ZjPdwwHEvv)**
+
 Licence: MIT for the code. The 3D objects and pictures are free to use on every server, but not for resale.
 Questions: [Discord](https://discord.gg/ZjPdwwHEvv) or gi0rgi087gaming@gmail.com
 

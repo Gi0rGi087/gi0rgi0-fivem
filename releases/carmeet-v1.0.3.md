@@ -16,6 +16,8 @@ New here? Stand on a car park, type `/carmeet`, and a complete car meet is there
 
 Tested in the game on Qbox with GTA V Legacy, not on Enhanced. The versions before it were also tested on ESX.
 
+**[Film](https://youtu.be/eKtbVgjPoV8)** | **[All free scripts](https://github.com/Gi0rGi087/gi0rgi0-fivem)** | **[Store](https://gi0rgi0.tebex.store)** | **[Discord](https://discord.gg/ZjPdwwHEvv)**
+
 Support: [Discord](https://discord.gg/ZjPdwwHEvv), an [issue](https://github.com/Gi0rGi087/gi0rgi0-fivem/issues) with `[Car meet]` in its title, or gi0rgi087gaming@gmail.com
 Licence: free on every server, also one with a store. The objects are not for resale. The Lua files are MIT.
 

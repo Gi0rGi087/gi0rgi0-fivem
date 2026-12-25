@@ -16,6 +16,8 @@ New here? One key at the wheel: the window goes down, an arm comes out and puts 
 
 Tested in the game on Qbox, QBCore and ESX with GTA V Legacy, not on Enhanced.
 
+**[Film](https://youtu.be/IigK9kmfl7Y)** | **[All free scripts](https://github.com/Gi0rGi087/gi0rgi0-fivem)** | **[Store](https://gi0rgi0.tebex.store)** | **[Discord](https://discord.gg/ZjPdwwHEvv)**
+
 Support: [Discord](https://discord.gg/ZjPdwwHEvv), an [issue](https://github.com/Gi0rGi087/gi0rgi0-fivem/issues) with `[Roof Siren]` in its title, or gi0rgi087gaming@gmail.com
 Licence: MIT for the code. The 3D objects are free on every server, but not for resale.
 

@@ -13,6 +13,8 @@ New here? Stand in front of an opening as an admin and type `/shutter`: a see-th
 
 Tested in the game on Qbox, QBCore and ESX with GTA V Legacy, most of it with version 1.0.0. What 1.0.2 repairs is played in our automatic tests. Not tested: GTA V Enhanced, a second player in the game.
 
+**[Film](https://youtu.be/l0YpojBKHgQ)** | **[All free scripts](https://github.com/Gi0rGi087/gi0rgi0-fivem)** | **[Store](https://gi0rgi0.tebex.store)** | **[Discord](https://discord.gg/ZjPdwwHEvv)**
+
 Licence: MIT for the code. The 3D objects, sounds and graffiti are free to use on every server, but not for resale.
 Questions: [Discord](https://discord.gg/ZjPdwwHEvv) or gi0rgi087gaming@gmail.com
 

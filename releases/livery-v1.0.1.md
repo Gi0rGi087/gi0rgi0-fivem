@@ -16,6 +16,8 @@ New here? One command, and the vehicle you sit in shows all its liveries, one af
 
 Tested in the game on Qbox with GTA V Legacy, not on Enhanced.
 
+**[Film](https://youtu.be/zctzj_L7br0)** | **[All free scripts](https://github.com/Gi0rGi087/gi0rgi0-fivem)** | **[Store](https://gi0rgi0.tebex.store)** | **[Discord](https://discord.gg/ZjPdwwHEvv)**
+
 Support: [Discord](https://discord.gg/ZjPdwwHEvv), an [issue](https://github.com/Gi0rGi087/gi0rgi0-fivem/issues) with `[Livery]` in its title, or gi0rgi087gaming@gmail.com
 Licence: MIT
 
