@@ -13,7 +13,7 @@ Hang your own banners on the lamp posts of a street: your logo, your server's na
 
 Install: put the folder `gi0rgi0_banners` into `resources`, add `ensure gi0rgi0_banners` to `server.cfg` and restart the server. It needs OneSync. Then go to a street with lamp posts and type `/banners` as an admin. Everything else is in the README.
 
-Tested in the game on Qbox, QBCore and ESX with GTA V Legacy, not yet on GTA V Enhanced.
+Tested in the game on Qbox, QBCore and ESX with GTA V Legacy.
 
 Licence: MIT for the code. The 3D objects and pictures are free to use on every server, but not for resale.
 Questions: [Discord](https://discord.gg/ZjPdwwHEvv) or gi0rgi087gaming@gmail.com

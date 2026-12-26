@@ -15,7 +15,7 @@ A tall LED sign at each of the 27 petrol stations of the map, and it shows what 
 
 Install: put the folder `gi0rgi0_pricesign` into `resources`, add `ensure gi0rgi0_pricesign` to `server.cfg` above your petrol script, and restart the server. It needs OneSync. Everything else is in the README.
 
-Tested in the game on 24 December 2026 on Qbox with ox_fuel, on QBCore with qb-fuel and on ESX, with GTA V Legacy and one player, not yet on GTA V Enhanced. Cars were filled up only with ox_fuel. The other petrol scripts run with their own code in our automatic tests.
+Tested in the game on 24 December 2026 on Qbox with ox_fuel, on QBCore with qb-fuel and on ESX, with GTA V Legacy. Cars were filled up only with ox_fuel. The other petrol scripts run with their own code in our automatic tests.
 
 Licence: MIT for the code. The signs (the 3D objects) are free to use on every server, but not for resale.
 Questions: [Discord](https://discord.gg/ZjPdwwHEvv) or gi0rgi087gaming@gmail.com

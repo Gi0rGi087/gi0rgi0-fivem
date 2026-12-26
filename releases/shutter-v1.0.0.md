@@ -16,7 +16,7 @@ One key in front of the shop: he reaches up, pulls the steel shutter down by han
 
 Install: put the folder `gi0rgi0_shutter` into `resources`, add `ensure gi0rgi0_shutter` to `server.cfg` and restart the server. It needs OneSync. Then stand in front of an opening as an admin and type `/shutter`. Everything else is in the README.
 
-Tested in the game on Qbox, QBCore and ESX with GTA V Legacy and one player, not yet on GTA V Enhanced.
+Tested in the game on Qbox, QBCore and ESX with GTA V Legacy.
 
 Licence: MIT for the code. The 3D objects, sounds and graffiti are free to use on every server, but not for resale.
 Questions: [Discord](https://discord.gg/ZjPdwwHEvv) or gi0rgi087gaming@gmail.com

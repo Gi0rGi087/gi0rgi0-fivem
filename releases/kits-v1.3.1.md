@@ -14,7 +14,7 @@
 
 New here? Staff give any bundle of items with `/givekit`, and every player can claim one starter kit with `/starterkit`. For Qbox, QBCore and ESX Legacy, with ox_inventory, qb-inventory or ESX's own inventory. Put the folder `gi0rgi0_kits` into `resources`, add `ensure gi0rgi0_kits` to `server.cfg` after your framework and inventory, and restart the server. Everything else is in the README.
 
-Tested in the game on Qbox, QBCore and ESX Legacy; the versions are in the README. Not on GTA V Enhanced.
+Tested in the game on Qbox, QBCore and ESX Legacy; the versions are in the README.
 
 More in **[Item Kits Pro](https://gi0rgi0.tebex.store/package/7898993)** (USD 7.99): a claim menu with pictures: daily and weekly kits, for jobs and VIPs, with items and money.
 

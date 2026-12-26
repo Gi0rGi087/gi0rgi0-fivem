@@ -15,7 +15,7 @@
 
 New here? Stand in a street as an admin and type `/banners`: the script finds the lamp posts by itself and hangs your own pictures on them, up to eight that take turns. You see them while you choose, and Enter hangs them for everybody. Five seasons come and go by themselves, with pictures. Put the folder `gi0rgi0_banners` into `resources`, add `ensure gi0rgi0_banners` to `server.cfg` and restart the server. It needs OneSync. Qbox, QBCore, ESX or no framework. Everything else is in the README.
 
-Tested in the game on Qbox, QBCore and ESX with version 1.0.0 and GTA V Legacy, not yet on GTA V Enhanced.
+Tested in the game on Qbox, QBCore and ESX with version 1.0.0 and GTA V Legacy.
 
 More in **[Street Banners Pro](https://gi0rgi0.tebex.store/package/7906830)** (USD 9.99): up to 200 streets, banners across the road, a timetable for days and hours, and a panel in the game.
 
