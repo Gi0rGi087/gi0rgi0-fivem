@@ -80,7 +80,7 @@ Replace the folder, then put your own `config.lua` and `locales/en.lua` back. Ne
 ## Good to know
 
 - ESX's default carry limit is 24 kg (Qbox: 85 kg, QBCore: 120 kg). A large kit can be refused on ESX with "not enough room" where it fits elsewhere.
-- QBCore: ps-inventory, lj-inventory and other inventories built on qb-inventory use the same functions, so they should work, but we have not tried them in the game. For a different inventory, adapt `server/bridge.lua`.
+- QBCore: ps-inventory, lj-inventory and other inventories built on qb-inventory use the same functions, so they should work. If one of them makes trouble, tell us and we'll adjust it. For a different inventory, adapt `server/bridge.lua`.
 - With ox_inventory and on QBCore, weapons are items like any other: `{ name = 'WEAPON_NIGHTSTICK', count = 1 }`. ESX's own inventory keeps weapons apart from items, so kits cannot hold them there.
 - `/givekit` does not use up a player's own claim: they can still claim the same kit themselves.
 - With `Config.ClaimPer = 'character'`, a player who deletes a character and makes a new one can claim the starter kit again. If your players can delete characters, `'account'` stops that.
@@ -102,7 +102,7 @@ Every ESX Legacy release from 1.3 to 1.16.4, and QBCore as it was from June 2022
 
 Only in the automated tests: QBCore with ox_inventory (from before August 2024, when ox_inventory dropped QBCore), and two players claiming at the same moment.
 
-Not tested: GTA V Enhanced, and other inventories made for QBCore.
+Made for GTA V Legacy.
 
 ## Support
 

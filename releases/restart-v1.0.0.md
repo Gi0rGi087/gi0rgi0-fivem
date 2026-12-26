@@ -11,4 +11,4 @@ txAdmin tells your players about a restart in a box that is gone after a few sec
 
 Install: put the folder `gi0rgi0_restart` into `resources`, add `ensure gi0rgi0_restart` to `server.cfg` and restart the server. To try it, type `restartclock 2` in the server console: nothing restarts. Everything else is in the README.
 
-Tested on GTA V Legacy with txAdmin 8.1.2, not on Enhanced.
+Tested on GTA V Legacy with txAdmin 8.1.2.

@@ -14,7 +14,7 @@
 
 New here? txAdmin tells your players about a restart in a box that is gone after a few seconds. This is the clock that stays, and when an admin cancels the restart, it says so. No framework needed. Put the folder `gi0rgi0_restart` into `resources`, add `ensure gi0rgi0_restart` to `server.cfg` and restart the server. To try it, type `restartclock 2` in the server console: nothing restarts. Everything else is in the README.
 
-Tested in the game on Qbox with GTA V Legacy, not on Enhanced. The real restart by txAdmin 8.1.2 was tested with version 1.0.0.
+Tested in the game on Qbox with GTA V Legacy. The real restart by txAdmin 8.1.2 was tested with version 1.0.0.
 
 **[Film](https://youtu.be/WKN-jyePv4k)** | **[All free scripts](https://github.com/Gi0rGi087/gi0rgi0-fivem)** | **[Store](https://gi0rgi0.tebex.store)** | **[Discord](https://discord.gg/ZjPdwwHEvv)**
 

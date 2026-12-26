@@ -4,7 +4,7 @@ Put PNG files into a folder. Your players walk around a car, look at it, and a s
 
 ![Three cars with stickers: a van with a shark mouth, a black car with flames, a blue one with the number 27](../media/stickers/side.jpg)
 
-- **Works on 644 of the 650 cars of the game, with nothing to set up.** We tried a sticker of 60 cm on every one of them. The other six are two go-karts, two remote-controlled toys, a lawn mower and a tunnel drill. No livery, no template, no file of the car. It follows the shape of the body, and a dent in the metal bends it. Add-on cars: not tried yet.
+- **Works on 644 of the 650 cars of the game, with nothing to set up.** We tried a sticker of 60 cm on every one of them. The other six are two go-karts, two remote-controlled toys, a lawn mower and a tunnel drill. No livery, no template, no file of the car. It follows the shape of the body, and a dent in the metal bends it. If an add-on car makes trouble, tell us and we'll adjust it.
 - **Your own pictures, without OpenIV.** A PNG in the folder `pictures`, that is all. A folder in it is a set of its own.
 - **38 stickers of ours to begin with:** race numbers, stripes, flames, shapes and words.
 - **Both sides with one click:** the same picture on the other side, or mirrored, so that a flame points to the front on both.
@@ -23,7 +23,7 @@ Put PNG files into a folder. Your players walk around a car, look at it, and a s
 
 It speaks the language of your txAdmin: English, French, German, Spanish, Portuguese, Italian, Dutch, Polish and Turkish.
 
-Version 1.0.0. **Tested in the game: Qbox, QBCore, ESX** (GTA V Legacy, 24 December 2026). On all three with the real keys, in automatic runs: jobs, his own car, putting on and taking off, handcuffs, a restart of the script. On Qbox also by hand with mouse and keyboard, into its real garage and out again, after a repair, with open doors, and on cars, a van, a truck, a motorbike, a quad, a bicycle and a boat. A server without a framework and several players at once are covered by our automatic tests, but we have not seen them in the game yet. Not tested: Enhanced, add-on cars, helicopters and planes.
+Version 1.0.0. **Tested in the game: Qbox, QBCore, ESX** (GTA V Legacy, 24 December 2026). On all three with the real keys, in automatic runs: jobs, his own car, putting on and taking off, handcuffs, a restart of the script. On Qbox also by hand with mouse and keyboard, into its real garage and out again, after a repair, with open doors, and on cars, a van, a truck, a motorbike, a quad, a bicycle and a boat. Our automatic tests cover a server without a framework and several players at once. Made for GTA V Legacy. If you find an issue with an add-on car, or with loads of players at the same time, tell us and we'll adjust it.
 
 ## Install
 1. Download `gi0rgi0_stickers-1.0.0.zip` from the [Releases](https://github.com/Gi0rGi087/gi0rgi0-fivem/releases) page and put the `gi0rgi0_stickers` folder in your server's `resources` folder. Keep the name of the folder.
@@ -129,7 +129,7 @@ In the server console `stickers` says how many cars have some, and `stickers cle
 - **Open doors, bonnet and boot:** the stickers move along with them. After a repair, and for a player who comes just now, one that belongs on an open piece comes when that is shut. All others are there at once.
 - **Two on the same place:** the one that was put on last lies on top. So a number goes on after the circle behind it.
 - **Your own body:** in the usual view it would hide the place where you look. As long as it is in the way it is see-through, only for yourself.
-- **Not only cars:** motorbikes, quads, trucks and boats take stickers, too. A bicycle has hardly any room for one. Helicopters and planes: we have not tried enough of them to promise anything.
+- **Not only cars:** motorbikes, quads, trucks and boats take stickers, too. A bicycle has hardly any room for one. Helicopters and planes may work, we don't promise it.
 - **How many:** the game has 49 numbers for such pictures. So 49 different ones can be seen near a player at the same time, each on as many cars as you like. If there are more, the nearest cars come first.
 - **Performance:** while no car has a sticker, nothing runs in a player's game. The server has one short look every two seconds, whether a car whose stickers it keeps has come out of its garage. With 53 stickers on ten cars in sight our PC ran at 168 FPS, and at 173 without them. Whoever is looking for a place needs more, only he and only so long: with a see-through one of 186 x 73 cm it was 200 FPS instead of 202 on an empty runway on our Qbox server, 167 instead of 188 at the same place on QBCore, and 127 to 138 instead of 168 in the city.
 - **Another script with pictures on walls or cars** may use the same numbers, then one shows the pictures of the other. `Config.LeaveFree` in our settings keeps ours away from them.

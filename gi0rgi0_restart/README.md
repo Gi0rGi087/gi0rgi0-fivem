@@ -28,7 +28,7 @@ See and hear it: [37 seconds in the game](https://www.youtube.com/watch?v=WKN-jy
 - **Nothing runs** while no restart is near (with times of your own in `Config.Times` the server looks at its clock once a minute). The clock itself costs nothing that we could measure: 119 FPS with it and without it.
 - It changes no weather, kicks nobody and restarts nothing.
 
-Version 1.0.2. Tested in the game on 23 December 2026, with version 1.0.0 and a real restart in txAdmin that was planned, moved, cancelled and at last carried out: Qbox server, txAdmin 8.1.2, FXServer build 38435, GTA V Legacy, game build 3258. Version 1.0.2 was tested on the same server on 24 December 2026, without a real restart. We also ran it against the scheduler of txAdmin 8.1.3, 7.3.2 and 6.0.2 for 180 simulated days of six hours each. Not tested: GTA V Enhanced, and a server with many players. It uses nothing of ESX, QBCore or Qbox.
+Version 1.0.2. Tested in the game on 23 December 2026, with version 1.0.0 and a real restart in txAdmin that was planned, moved, cancelled and at last carried out: Qbox server, txAdmin 8.1.2, FXServer build 38435, GTA V Legacy, game build 3258. Version 1.0.2 was tested on the same server on 24 December 2026, without a real restart. We also ran it against the scheduler of txAdmin 8.1.3, 7.3.2 and 6.0.2 for 180 simulated days of six hours each. Made for GTA V Legacy. If you find an issue with loads of players at the same time, tell us and we'll adjust it. It uses nothing of ESX, QBCore or Qbox.
 
 ## Install
 1. Download `gi0rgi0_restart-1.0.2.zip` from the [Releases](https://github.com/Gi0rGi087/gi0rgi0-fivem/releases) page and put the `gi0rgi0_restart` folder in your server's `resources` folder.

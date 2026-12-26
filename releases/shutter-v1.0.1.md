@@ -8,7 +8,7 @@
 
 New here? Stand in front of an opening as an admin and type `/shutter`: a see-through shutter fits itself into it, then you choose colour, picture and name, who may use it, and opening hours. Players press E, reach up and pull the steel shutter down by hand. Put the folder `gi0rgi0_shutter` into `resources`, add `ensure gi0rgi0_shutter` to `server.cfg` and restart the server. It needs OneSync. Qbox, QBCore, ESX or no framework. Everything else is in the README.
 
-Tested in the game on Qbox, QBCore and ESX with GTA V Legacy, most of it with version 1.0.0, the new measuring on ESX. Not tested: GTA V Enhanced, a second player in the game.
+Tested in the game on Qbox, QBCore and ESX with GTA V Legacy, most of it with version 1.0.0, the new measuring on ESX. If you find an issue with loads of players at the same time, tell us and we'll adjust it.
 
 Licence: MIT for the code. The 3D objects, sounds and graffiti are free to use on every server, but not for resale.
 Questions: [Discord](https://discord.gg/ZjPdwwHEvv) or gi0rgi087gaming@gmail.com

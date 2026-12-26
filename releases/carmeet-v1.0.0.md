@@ -10,4 +10,4 @@ Stand on a car park, type `/carmeet`, and a complete car meet is there. The same
 
 Install: put the folder `gi0rgi0_carmeet` into `resources`, add `ensure gi0rgi0_carmeet` to `server.cfg` and restart the server. It needs OneSync. Everything else is in the README.
 
-Tested on GTA V Legacy, not on Enhanced.
+Tested on GTA V Legacy.

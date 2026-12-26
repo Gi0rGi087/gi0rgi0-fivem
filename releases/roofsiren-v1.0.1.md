@@ -14,7 +14,7 @@
 
 New here? One key at the wheel: the window goes down, an arm comes out and puts a flashing siren on the roof. Another key, and it wails. The script measures the roof itself, so there is no list of cars to keep. Works with Qbox, QBCore, ESX or no framework. Put the folder `gi0rgi0_roofsiren` into `resources`, add `ensure gi0rgi0_roofsiren` to `server.cfg` and restart the server. It needs OneSync. Then get into a car as an admin or with one of the jobs, and press J. Everything else is in the README.
 
-Tested in the game on Qbox, QBCore and ESX with GTA V Legacy, not on Enhanced.
+Tested in the game on Qbox, QBCore and ESX with GTA V Legacy.
 
 **[Film](https://youtu.be/IigK9kmfl7Y)** | **[All free scripts](https://github.com/Gi0rGi087/gi0rgi0-fivem)** | **[Store](https://gi0rgi0.tebex.store)** | **[Discord](https://discord.gg/ZjPdwwHEvv)**
 

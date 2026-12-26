@@ -15,7 +15,7 @@ One command, and a press conference stands there: a wall with your logo, a lecte
 
 Install: put the folder `gi0rgi0_press` into `resources`, add `ensure gi0rgi0_press` to `server.cfg` after your framework and pma-voice, and restart the server. It needs OneSync. Then type `/press` as an admin or with one of the jobs. Everything else is in the README.
 
-Tested in the game on Qbox, QBCore and ESX with GTA V Legacy, not yet on GTA V Enhanced. How the voice sounds to a second player has not been tried yet. The people in the pictures are not part of it.
+Tested in the game on Qbox, QBCore and ESX with GTA V Legacy. If you find an issue with the voice, or with loads of players at the same time, tell us and we'll adjust it. The people in the pictures are not part of it.
 
 Licence: MIT for the code. The 3D objects and emblems are free to use on every server, but not for resale.
 Questions: [Discord](https://discord.gg/ZjPdwwHEvv) or gi0rgi087gaming@gmail.com

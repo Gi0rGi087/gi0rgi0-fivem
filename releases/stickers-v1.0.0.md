@@ -15,7 +15,7 @@ Put PNG files into a folder. Your players look at a car, a see-through sticker l
 
 Install: put the folder `gi0rgi0_stickers` into `resources`, add `ensure gi0rgi0_stickers` to `server.cfg` after your framework, and restart the server. It needs OneSync. Then stand beside a car as an admin or a mechanic, look at it and type `/stickers`. Everything else is in the README.
 
-Tested in the game: Qbox, QBCore, ESX (GTA V Legacy). Not tested: add-on cars, GTA V Enhanced, a second player in the game.
+Tested in the game: Qbox, QBCore, ESX (GTA V Legacy). If you find an issue with an add-on car, or with loads of players at the same time, tell us and we'll adjust it.
 
 **[Film](https://youtu.be/yMMU35ecMf0)** | **[All free scripts](https://github.com/Gi0rGi087/gi0rgi0-fivem)** | **[Store](https://gi0rgi0.tebex.store)** | **[Discord](https://discord.gg/ZjPdwwHEvv)**
 

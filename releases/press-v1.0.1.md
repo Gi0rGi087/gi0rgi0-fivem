@@ -12,7 +12,7 @@
 
 New here? Type one command, and a press conference stands there: a wall with your logo, a lectern with microphones, flags, up to 40 chairs, lights and television cameras that your players can look through. At the lectern your voice carries further. The same command takes it all away. Put the folder `gi0rgi0_press` into `resources`, add `ensure gi0rgi0_press` to `server.cfg` after your framework and pma-voice, and restart the server. It needs OneSync. Then type `/press` as an admin or with one of the jobs. Qbox, QBCore, ESX or no framework. Everything else is in the README.
 
-Tested in the game on Qbox, QBCore and ESX with version 1.0.0 and GTA V Legacy, not yet on GTA V Enhanced. How the voice sounds to a second player has not been tried yet. The people in the pictures are not part of it.
+Tested in the game on Qbox, QBCore and ESX with version 1.0.0 and GTA V Legacy. If you find an issue with the voice, or with loads of players at the same time, tell us and we'll adjust it. The people in the pictures are not part of it.
 
 **[Film](https://youtu.be/toafcufsm7I)** | **[All free scripts](https://github.com/Gi0rGi087/gi0rgi0-fivem)** | **[Store](https://gi0rgi0.tebex.store)** | **[Discord](https://discord.gg/ZjPdwwHEvv)**
 

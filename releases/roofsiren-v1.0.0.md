@@ -14,4 +14,4 @@ One key at the wheel: the window goes down, an arm comes out and puts a flashing
 
 Install: put the folder `gi0rgi0_roofsiren` into `resources`, add `ensure gi0rgi0_roofsiren` to `server.cfg` and restart the server. It needs OneSync. Then get into a car as an admin or with one of the jobs, and press J. Everything else is in the README.
 
-Tested on GTA V Legacy, not on Enhanced.
+Tested on GTA V Legacy.

@@ -17,7 +17,7 @@ Stand on a car park, type `/carmeet`, and a whole car meet is there: entrance ar
 
 See it move: [40 seconds in the game](https://www.youtube.com/watch?v=eKtbVgjPoV8).
 
-Version 1.0.3. Used by hand on Qbox on 24 December 2026. Tested in the game on 23 and 24 December 2026 on a Qbox and an ESX server with the versions before this one, and on 24 December 2026 on Qbox with this one: FXServer build 38435, GTA V Legacy, game build 3258. Not tested: GTA V Enhanced, and a server with many players.
+Version 1.0.3. Used by hand on Qbox on 24 December 2026. Tested in the game on 23 and 24 December 2026 on a Qbox and an ESX server with the versions before this one, and on 24 December 2026 on Qbox with this one: FXServer build 38435, GTA V Legacy, game build 3258. Made for GTA V Legacy. If you find an issue with loads of players at the same time, tell us and we'll adjust it.
 
 ## Install
 1. Download `gi0rgi0_carmeet-1.0.3.zip` from the [Releases](https://github.com/Gi0rGi087/gi0rgi0-fivem/releases) page and put the `gi0rgi0_carmeet` folder in your server's `resources` folder.

@@ -11,7 +11,7 @@
 
 New here? Stand in front of an opening as an admin and type `/shutter`: a see-through shutter fits itself into it, then you choose colour, picture and name, who may use it, and opening hours. Players press E, reach up and pull the steel shutter down by hand. Put the folder `gi0rgi0_shutter` into `resources`, add `ensure gi0rgi0_shutter` to `server.cfg` and restart the server. It needs OneSync. Qbox, QBCore, ESX or no framework. Everything else is in the README.
 
-Tested in the game on Qbox, QBCore and ESX with GTA V Legacy, most of it with version 1.0.0. What 1.0.2 repairs is played in our automatic tests. Not tested: GTA V Enhanced, a second player in the game.
+Tested in the game on Qbox, QBCore and ESX with GTA V Legacy, most of it with version 1.0.0. What 1.0.2 repairs is played in our automatic tests. If you find an issue with loads of players at the same time, tell us and we'll adjust it.
 
 **[Film](https://youtu.be/l0YpojBKHgQ)** | **[All free scripts](https://github.com/Gi0rGi087/gi0rgi0-fivem)** | **[Store](https://gi0rgi0.tebex.store)** | **[Discord](https://discord.gg/ZjPdwwHEvv)**
 

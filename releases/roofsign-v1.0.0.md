@@ -15,7 +15,7 @@ A lit sign with your own words on the roof of any car. Get into a car, type `/ro
 
 Install: put the folder `gi0rgi0_roofsign` into `resources`, add `ensure gi0rgi0_roofsign` to `server.cfg` and restart the server. It needs OneSync. Then get into a car and type `/roofsign`. Everything else is in the README.
 
-Tested in the game on Qbox, QBCore and ESX with GTA V Legacy. Not yet tested: GTA V Enhanced, add-on cars, a second player.
+Tested in the game on Qbox, QBCore and ESX with GTA V Legacy. If you find an issue with an add-on car, or with loads of players at the same time, tell us and we'll adjust it.
 
 **[Film](https://youtu.be/D76tSvQ85ps)** | **[All free scripts](https://github.com/Gi0rGi087/gi0rgi0-fivem)** | **[Store](https://gi0rgi0.tebex.store)** | **[Discord](https://discord.gg/ZjPdwwHEvv)**
 

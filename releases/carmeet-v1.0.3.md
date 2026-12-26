@@ -14,7 +14,7 @@
 
 New here? Stand on a car park, type `/carmeet`, and a complete car meet is there. The same command takes it away. 34 own objects, 53 with all colours, no framework needed. Cars, people and music are not part of it. Put the folder `gi0rgi0_carmeet` into `resources`, add `ensure gi0rgi0_carmeet` to `server.cfg` and restart the server. It needs OneSync. Everything else is in the README.
 
-Tested in the game on Qbox with GTA V Legacy, not on Enhanced. The versions before it were also tested on ESX.
+Tested in the game on Qbox with GTA V Legacy. The versions before it were also tested on ESX.
 
 **[Film](https://youtu.be/eKtbVgjPoV8)** | **[All free scripts](https://github.com/Gi0rGi087/gi0rgi0-fivem)** | **[Store](https://gi0rgi0.tebex.store)** | **[Discord](https://discord.gg/ZjPdwwHEvv)**
 

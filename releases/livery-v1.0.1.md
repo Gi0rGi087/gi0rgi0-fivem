@@ -14,7 +14,7 @@
 
 New here? One command, and the vehicle you sit in shows all its liveries, one after the other, and everybody near it sees the same one. Or let display vehicles stand there from the start of the server. No framework needed. Put the folder `gi0rgi0_livery` into `resources`, add `ensure gi0rgi0_livery` to `server.cfg` and restart the server. To try it, sit in a `sultanrs` and type `/liverycycle`. Everything else is in the README.
 
-Tested in the game on Qbox with GTA V Legacy, not on Enhanced.
+Tested in the game on Qbox with GTA V Legacy.
 
 **[Film](https://youtu.be/zctzj_L7br0)** | **[All free scripts](https://github.com/Gi0rGi087/gi0rgi0-fivem)** | **[Store](https://gi0rgi0.tebex.store)** | **[Discord](https://discord.gg/ZjPdwwHEvv)**
 
