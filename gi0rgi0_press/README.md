@@ -125,6 +125,7 @@ In the game of a player: `exports.gi0rgi0_press:AtLectern()` says whether he sta
 **Your own framework?** `bridge.lua` asks for the job and the name of a player. It is short, and you can change it.
 
 ## Good to know
+- Live on the televisions of your city, seven more stages and your own: [Press Conference Pro](https://gi0rgi0.tebex.store/package/7912294).
 - After a restart of the server or of the script all of them are gone. For one that always stands there, use **Put** in a script of your own.
 - It stands in every routing bucket, so players in other "dimensions" see it too.
 - Wall, lectern and stage are solid, and so are the chairs as long as nobody sits on them.

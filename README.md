@@ -112,12 +112,21 @@ All versions are on the [Releases](https://github.com/Gi0rGi087/gi0rgi0-fivem/re
 <table>
 <tr>
 <td width="50%" valign="top">
+<a href="https://gi0rgi0.tebex.store/package/7912294"><img src="media/covers/press-pro.jpg" alt="Press Conference Pro: the mayor speaks, live on a television in the street"></a><br>
+<b><a href="https://gi0rgi0.tebex.store/package/7912294">Press Conference Pro</a></b><br>
+One command puts up a stage with your logo, and it is live on every television of the city. Nine stages, and your own.<br>
+<sub>Qbox, QBCore, ESX or none</sub><br>
+<b><a href="https://gi0rgi0.tebex.store/package/7912294">USD 9.99 in the store</a></b> | <a href="https://youtu.be/D9AOS5ePm08">Film</a>
+</td>
+<td width="50%" valign="top">
 <a href="https://gi0rgi0.tebex.store/package/7906830"><img src="media/covers/banners-pro.jpg" alt="Street Banners Pro: a banner across the same road in four seasons"></a><br>
 <b><a href="https://gi0rgi0.tebex.store/package/7906830">Street Banners Pro</a></b><br>
 Up to 200 streets, banners across the road, a timetable for days and hours, and a panel in the game.<br>
 <sub>Qbox, QBCore, ESX or none</sub><br>
 <b><a href="https://gi0rgi0.tebex.store/package/7906830">USD 9.99 in the store</a></b> | <a href="https://youtu.be/GOpoF6AF8q8">Film</a>
 </td>
+</tr>
+<tr>
 <td width="50%" valign="top">
 <a href="https://gi0rgi0.tebex.store/package/7898993"><img src="media/covers/kits-pro.jpg" alt="Item Kits Pro: water, a burger and a bandage arrive in the inventory"></a><br>
 <b><a href="https://gi0rgi0.tebex.store/package/7898993">Item Kits Pro</a></b><br>
@@ -125,6 +134,7 @@ A claim menu with pictures: daily and weekly kits, for jobs and VIPs, with items
 <sub>Qbox, QBCore, ESX Legacy</sub><br>
 <b><a href="https://gi0rgi0.tebex.store/package/7898993">USD 7.99 in the store</a></b> | <a href="https://youtu.be/TtOdxAQoZvU">Film</a>
 </td>
+<td width="50%"></td>
 </tr>
 </table>
 
