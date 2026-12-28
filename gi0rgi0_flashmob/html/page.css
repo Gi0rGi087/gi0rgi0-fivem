@@ -1,0 +1,87 @@
+/* A small list of songs at the left edge, one part for each style. Every style has its colour, the same as the light of the loudspeaker on the street. */
+@font-face { font-family: "Barlow Condensed"; font-weight: 500; src: url("BarlowCondensed-Medium.ttf"); }
+@font-face { font-family: "Barlow Condensed"; font-weight: 600; src: url("BarlowCondensed-SemiBold.ttf"); }
+
+:root {
+    --box: rgba(14, 16, 21, 0.94);
+    --row: rgba(255, 255, 255, 0.05);
+    --over: rgba(255, 255, 255, 0.10);
+    --edge: rgba(255, 255, 255, 0.14);
+    --text: #f3f4f6;
+    --soft: #b9c0ca;
+    --wrong: #ffb199;
+    --high: 2.3rem;                                     /* a song */
+    --head: 1.75rem;                                    /* the name of a style, and what is free above it */
+    --gap: 0.55rem;
+}
+/* Small screens: our eight songs fit without scrolling. */
+@media (max-height: 800px) { :root { --high: 2.15rem; --head: 1.5rem; --gap: 0.3rem; } }
+
+* { box-sizing: border-box; margin: 0; }
+
+/* Everything below is in rem, so it takes the same share of every screen: 16px at 1080p, 32px at 4K, and never too small to read. */
+html { font-size: max(13px, 1.4815vh); }
+html, body { height: 100%; background: transparent; overflow: hidden; color: var(--text); font-family: "Barlow Condensed", Arial, sans-serif; user-select: none; }
+button, input { font: inherit; color: inherit; }
+[hidden] { display: none !important; }
+
+#menu { position: absolute; top: 50%; left: 4vw; transform: translateY(-50%); display: flex; flex-direction: column; width: 23rem; max-height: 92vh; background: var(--box); animation: appear 0.14s ease-out; }
+@keyframes appear { from { opacity: 0; } }
+
+header { padding: 1rem 1.25rem 0.7rem; }
+h1 { font-size: 2rem; font-weight: 600; line-height: 1.1; }
+#note { min-height: 1.6rem; margin-top: 0.15rem; font-size: 1.2rem; font-weight: 500; line-height: 1.3; color: var(--soft); }
+#note.wrong { color: var(--wrong); }
+
+/* The songs. The real radio buttons do the work, so mouse and keyboard both work as everywhere. In a long list the name of the style stays at the top as long as one of its songs is there. */
+#songs { flex: 0 1 auto; overflow-y: auto; padding: 0 0.625rem; }
+#songs section { display: flex; flex-direction: column; gap: 2px; }
+#songs section + section { padding-top: var(--gap); }
+#songs h2 { position: sticky; top: 0; z-index: 1; height: var(--head); padding-left: 1.125rem; font-size: 1.25rem; font-weight: 600; line-height: var(--head); color: rgb(var(--colour)); background: #0e1015; box-shadow: 0 -3px #0e1015; }          /* the shadow: at some sizes a line of the song above would shine through */
+#songs label { position: relative; flex: none; display: grid; grid-template-columns: 0.375rem 1fr auto; align-items: center; column-gap: 0.75rem; height: var(--high); padding-right: 0.875rem; background: var(--row); cursor: pointer; scroll-margin-top: calc(var(--head) + 2px); }
+#songs label:hover { background: var(--over); }
+#songs input { position: absolute; opacity: 0; width: 1px; height: 1px; pointer-events: none; }
+#songs i { align-self: stretch; background: rgb(var(--colour)); opacity: 0.55; }
+/* Name and artist in one line, and the artist gives way first: he stands below the list as well. */
+#songs label > span:not(.columns) { display: flex; align-items: baseline; gap: 0.6rem; min-width: 0; white-space: nowrap; }
+#songs b, #songs small { overflow: hidden; text-overflow: ellipsis; }
+#songs b { flex: 0 1 auto; max-width: 100%; font-size: 1.3rem; font-weight: 600; line-height: 1.3; }
+#songs small { flex: 1 100000 0; min-width: 0; font-size: 1.05rem; font-weight: 500; line-height: 1.3; color: var(--soft); }
+#songs .columns { display: flex; align-items: flex-end; gap: 0.1875rem; width: 2.1rem; height: 1.3rem; visibility: hidden; }
+#songs .columns u { flex: 1; height: 100%; background: rgb(var(--colour)); transform: scaleY(0.12); transform-origin: bottom; }
+#songs label:has(input:checked) { background: rgba(var(--colour), 0.2); }
+#songs label:has(input:checked) i { opacity: 1; }
+#songs label:has(input:checked) .columns { visibility: visible; }
+#songs label:has(input:focus-visible) { outline: 2px solid rgb(var(--colour)); outline-offset: -2px; }
+#songs::-webkit-scrollbar { width: 0.375rem; }
+#songs::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.25); }
+
+/* Whose song is chosen. Room for four lines, so that nothing moves when he goes through the list. */
+#whose { flex: none; min-height: 5.9rem; margin: 0.5rem 0.625rem 0; padding: 0.35rem 0.875rem 0.45rem 0.75rem; border-left: 0.375rem solid rgb(var(--colour)); line-height: 1.22; overflow-wrap: anywhere; }
+#whose > * { display: block; }
+#whose b { font-size: 1.15rem; font-weight: 600; }
+#whose span { font-size: 1.05rem; font-weight: 500; }
+#whose small { font-size: 1rem; font-weight: 500; color: var(--soft); }
+#whose small.wrong { color: var(--wrong); }
+
+#next { align-self: flex-end; display: flex; align-items: center; gap: 0.5rem; margin: 0.4rem 0.625rem 0; padding: 0; font-size: 1.05rem; font-weight: 500; color: var(--soft); border: 0; background: none; cursor: pointer; }
+#next:hover { color: var(--text); }
+#next kbd { opacity: 0.8; }
+
+#ears { display: grid; grid-template-columns: auto 1fr 3.4rem; align-items: center; gap: 0.75rem; padding: 0.9rem 1.25rem 0.2rem; font-size: 1.2rem; font-weight: 500; color: var(--soft); }
+#ears b { text-align: right; font-weight: 600; color: var(--text); font-variant-numeric: tabular-nums; white-space: nowrap; }
+#volume { appearance: none; width: 100%; height: 1.4rem; background: transparent; cursor: pointer; }
+#volume::-webkit-slider-runnable-track { height: 0.25rem; background: linear-gradient(to right, var(--text) var(--part, 50%), var(--edge) var(--part, 50%)); }
+#volume::-webkit-slider-thumb { appearance: none; width: 0.55rem; height: 1.3rem; margin-top: -0.525rem; background: var(--text); }
+#volume:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
+
+footer { display: flex; gap: 0.625rem; padding: 0.9rem 1.25rem 1.2rem; }
+footer button { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; padding: 0.45rem 0.7rem 0.5rem 0.9rem; font-size: 1.35rem; font-weight: 600; border: 0; background: var(--over); cursor: pointer; }
+#go { flex: 1; color: #14161b; background: var(--text); }
+#go:hover { background: #fff; }
+#go:disabled { color: var(--soft); background: var(--row); cursor: default; }
+#close:hover { background: rgba(255, 255, 255, 0.18); }
+footer button:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
+kbd { font: 500 1rem "Barlow Condensed", Arial, sans-serif; opacity: 0.65; border: 1px solid currentColor; padding: 0 0.4rem 0.1rem; }
+
+@media (prefers-reduced-motion: reduce) { #menu { animation: none; } }

@@ -7,6 +7,7 @@ body:
     attributes:
       label: Which script?
       options:
+        - Flash Mob
         - Roller Shutter
         - Roof Siren
         - LED Road Sign
@@ -19,6 +20,7 @@ body:
         - Roof Sign
         - Restart Clock
         - Livery Showcase
+        - Flash Mob Pro
         - Press Conference Pro
         - Street Banners Pro
         - Item Kits Pro

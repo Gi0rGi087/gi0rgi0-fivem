@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Flash Mob</title>
+<link rel="stylesheet" href="page.css">
+</head>
+<body>
+<main id="menu" role="dialog" aria-labelledby="title" hidden>
+    <header>
+        <h1 id="title"></h1>
+        <p id="note" role="status"></p>
+    </header>
+    <div id="songs" role="radiogroup" aria-labelledby="title"></div>
+    <button id="next" type="button"><kbd>Tab</kbd><span id="style-name"></span></button>
+    <p id="whose" aria-live="polite"><b></b><span></span><small></small></p>
+    <label id="ears"><span id="ears-name"></span><input id="volume" type="range" min="0" max="100" step="5"><b id="percent"></b></label>
+    <footer>
+        <button id="go" type="button"><span id="go-name"></span><kbd>Enter</kbd></button>
+        <button id="close" type="button"><span id="close-name"></span><kbd>Esc</kbd></button>
+    </footer>
+</main>
+<script src="music.js"></script>
+<script src="page.js"></script>
+</body>
+</html>
