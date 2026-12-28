@@ -260,7 +260,6 @@ function wake()
     local mine = shift
     CreateThread(function()
         while shift == mine and next(all) do Wait(look()) end
-        if shift == mine then Curtain.hear(math.huge) end
     end)
 end
 Roll.wake = wake
@@ -383,7 +382,6 @@ AddEventHandler('onResourceStop', function(name)
         end
     end
     Paint.stop()
-    Curtain.hear(math.huge)
     for hash in pairs(kept) do SetModelAsNoLongerNeeded(hash) end
     RemoveAnimDict(MOVE)
 end)

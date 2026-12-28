@@ -158,28 +158,29 @@ local MOTOR = {
     bang = { 'DOOR_GARAGE', 'CLOSED' },
 }
 
--- By hand there is no motor, and the game has nothing that sounds like it. So the rail plays short sounds of our own while it moves: as long as it is slow, every slat
+-- By hand there is no motor, and the game has nothing that sounds like it. So the rail plays short sounds of our own (sound.lua) while it moves: as long as it is slow, every slat
 -- knocks for itself; when it is fast, nobody can tell them apart, and one piece of rattling follows the other. When the rail stops, it is quiet.
-local BANK, HANDS = 'gi0_shutter_audio/gi0_shutter', 'gi0_shutter_sounds'
+local HEARD = 40.0                                     -- metres: so far away one hears our own sounds
+local HOW = { near = 5.5, open = true }                -- full loudness up to 5.5 metres; it hangs in the opening, so no wall is in between, whether he stands inside or outside
 local SLAT, FAST, AGAIN = .077, 1.6, 140               -- metres from one slat to the next; metres a second; milliseconds from one piece of rattling to the next
 
-local asked, ready = false, false                      -- the file with our sounds
+local fetched = false                                  -- has the page been asked for our sounds?
 
--- Part of every look around: how many metres is it to the nearest shutter? The game has room for a few such files, for all scripts together. So ours is there only while
--- one is near. If there is no room, one hears the motor.
+-- Part of every look around: how many metres is it to the nearest shutter? The page fetches our sounds when he comes near one for the first time, and keeps them.
 function Curtain.hear(metres)
-    if metres < (asked and 70 or 50) then
-        asked, ready = true, RequestScriptAudioBank(BANK, false) and true or false
-    elseif asked then
-        asked, ready = false, false
-        ReleaseNamedScriptAudioBank(BANK)
-    end
+    if fetched or metres >= 50 then return end
+    fetched = true
+    Sound.prepare('slat1', 'slat2', 'slat3', 'run1', 'run2', 'run3', 'bang', 'clack')
 end
 
--- up = metres above the ground
+-- A sound of the game, or one of our own. up = metres above the ground
 local function play(sh, id, set, name, up)
     local x, y, z = Moves.place(sh, 0.0, 0.0, up)
     PlaySoundFromCoord(id, name, x, y, z, set, false, 25, false)
+end
+local function own(sh, name, up)
+    local x, y, z = Moves.place(sh, 0.0, 0.0, up)
+    Sound.play(name, vector3(x, y, z), HEARD, false, HOW)
 end
 
 local function quiet(sh)
@@ -212,10 +213,10 @@ local function knock(sh, drop, ms)
     sh.knocked = { slat = slat, drop = drop, ms = ms, ran = last and last.ran or -AGAIN }
     if not last then return end                        -- there it hangs before it begins
     if math.abs(drop - last.drop) * 1000 / math.max(1, ms - last.ms) < FAST then
-        play(sh, -1, HANDS, part('slat'), sh.high)
+        own(sh, part('slat'), sh.high)
     elseif ms - last.ran >= AGAIN then
         sh.knocked.ran = ms
-        play(sh, -1, HANDS, part('run'), sh.high)
+        own(sh, part('run'), sh.high)
     end
 end
 
@@ -254,10 +255,10 @@ local function step(sh)
         if sh.own then knock(sh, drop, ms) end
         if sh.shut and ms >= sh.bang then
             sh.heard = true
-            if sh.own then play(sh, -1, HANDS, 'bang', .1) else play(sh, -1, MOTOR.bang[1], MOTOR.bang[2], 1.2) end
+            if sh.own then own(sh, 'bang', .1) else play(sh, -1, MOTOR.bang[1], MOTOR.bang[2], 1.2) end
         elseif not sh.shut and drop <= OPEN then       -- the rail meets the box
             sh.heard = true
-            if sh.own then play(sh, -1, HANDS, 'clack', sh.high) end
+            if sh.own then own(sh, 'clack', sh.high) end
         end
     end
     if there then return finish(sh) end
@@ -295,7 +296,7 @@ end
 
 -- The server says that it begins to move. by = the player who pulls or pushes it, 0 = it moves by itself. ms = so long ago.
 function Curtain.begin(sh, shut, from, by, ms)
-    if not (sh.path and sh.parts) then sh.own = by ~= 0 and ready end        -- if it turns round on the way, it sounds on as it did
+    if not (sh.path and sh.parts) then sh.own = by ~= 0 end        -- if it turns round on the way, it sounds on as it did
     sh.knocked = nil
     sh.jump = sh.parts and sh.path and sh.drop and sh.drop - from or 0.0
     sh.shut, sh.since, sh.held, sh.looked, sh.heard = shut, GetGameTimer() - ms, nil, nil, ms > 300

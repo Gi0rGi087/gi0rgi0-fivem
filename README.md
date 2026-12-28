@@ -20,7 +20,7 @@ One command, and the people of the street dance with you, all of them on the bea
 <b><a href="gi0rgi0_shutter">Roller Shutter</a></b><br>
 A steel shutter that players pull down by hand, with your own picture on it.<br>
 <sub>Qbox, QBCore, ESX or none</sub><br>
-<b><a href="https://github.com/Gi0rGi087/gi0rgi0-fivem/releases/download/shutter-v1.0.2/gi0rgi0_shutter-1.0.2.zip">Download 1.0.2</a></b> | <a href="https://youtu.be/l0YpojBKHgQ">Film</a>
+<b><a href="https://github.com/Gi0rGi087/gi0rgi0-fivem/releases/download/shutter-v1.0.3/gi0rgi0_shutter-1.0.3.zip">Download 1.0.3</a></b> | <a href="https://youtu.be/l0YpojBKHgQ">Film</a>
 </td>
 </tr>
 <tr>

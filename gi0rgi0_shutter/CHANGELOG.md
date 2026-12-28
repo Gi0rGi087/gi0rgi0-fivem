@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.0.3
+
+- **Sounds:** on servers with many sound files ours stayed silent. They come out of the script's own page now. In the game on Qbox all eight play in full length: from 10 metres the bang has two thirds of its loudness, from 24 metres one third, and in front of a shop it is as loud as inside.
+- **A weapon of ox_inventory came back into his hand** while he pulled the shutter down or pushed it up. Now it stays away until he takes it out again.
+
+To update: replace the folder, then put your own `config.lua` and your files in `pictures` back, and `texts.lua` if you have changed it, and restart the server. Your shutters stay, the server keeps their list outside of this folder. The objects are the same.
+
 ## 1.0.2
 
 - **No shutters after joining:** while somebody joins a server with many scripts, FiveM can lose the question with which his game asks for the shutters. Then he saw none until he joined again, and walked through those that were shut. Now his game asks again every ten seconds until the server has answered. The same at a shutter: if the question what he may do there gets lost, his game asks again after one second. Before, it took ten.

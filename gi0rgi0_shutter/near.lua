@@ -138,6 +138,8 @@ local function use(sh)
         local ped = PlayerPedId()
         if Near.unable(ped) then return end
         Roll.moves(BODY)
+        -- ox_inventory puts a weapon that it has given out back into his hand every 200 milliseconds, unless it hears of this.
+        if GetResourceState('ox_inventory') == 'started' then TriggerEvent('ox_inventory:disarm', true) end
         SetCurrentPedWeapon(ped, joaat('WEAPON_UNARMED'), true)
         spot = step(sh, ped)
         if all[sh.id] ~= sh or Near.unable(ped) then return end
