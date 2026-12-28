@@ -134,7 +134,7 @@ Put the files of the new version over the old ones, but keep those that you have
 ## Support
 Ask on [Discord](https://discord.gg/ZjPdwwHEvv), open an [issue](https://github.com/Gi0rGi087/gi0rgi0-fivem/issues) and start the title with `[Flash Mob]`, or email gi0rgi087gaming@gmail.com.
 
-Your own songs, and a Latin style: Flash Mob Pro.
+Dance battles, crowds in costume, your own songs and a Latin style: [Flash Mob Pro](https://gi0rgi0.tebex.store/package/7912597).
 
 ## Licence
 The code is MIT. Our song, the applause and the loudspeaker are free on every server and in streams and videos, but not for resale: `LICENSE`. The songs by other artists have their own licences: `MUSIC-SOURCES.md`. The letters are Barlow Condensed, under the SIL Open Font License, see `html/FONT-LICENSE.txt`.
