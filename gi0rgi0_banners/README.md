@@ -138,7 +138,7 @@ Use `AddEventHandler` as shown and not `RegisterNetEvent`, or players could send
 - More than one street, banners across the road, a timetable and a panel in the game: that is [Street Banners Pro](https://gi0rgi0.tebex.store/package/7906830).
 
 ## Support
-Ask on [Discord](https://discord.gg/ZjPdwwHEvv), open an [issue](https://github.com/Gi0rGi087/gi0rgi0-fivem/issues) and start the title with `[Street Banners]`, or email gi0rgi087gaming@gmail.com.
+Ask on [Discord](https://discord.gg/ZjPdwwHEvv), open an [issue](https://github.com/Gi0rGi087/gi0rgi0-fivem/issues) and start the title with `[Street Banners]`, or email gi0rgi087gaming@gmail.com. All about it on our website, with questions and answers: [gi0rgi0gaming.com](https://gi0rgi0gaming.com/gh/street-banners).
 
 ## Licence
 The code is MIT. The banners (the 3D objects in `stream`) and our pictures are free on every server and in your own maps, but not for resale. Both stand in `LICENSE`.

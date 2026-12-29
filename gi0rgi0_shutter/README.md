@@ -114,7 +114,7 @@ end)
 - Rockstar's rules for FiveM forbid advertising for real companies in the game. That is true for shutters as well.
 
 ## Support
-Ask on [Discord](https://discord.gg/ZjPdwwHEvv), open an [issue](https://github.com/Gi0rGi087/gi0rgi0-fivem/issues) and start the title with `[Roller Shutter]`, or email gi0rgi087gaming@gmail.com.
+Ask on [Discord](https://discord.gg/ZjPdwwHEvv), open an [issue](https://github.com/Gi0rGi087/gi0rgi0-fivem/issues) and start the title with `[Roller Shutter]`, or email gi0rgi087gaming@gmail.com. All about it on our website, with questions and answers: [gi0rgi0gaming.com](https://gi0rgi0gaming.com/gh/roller-shutter).
 
 ## Licence
 The code is MIT. The shutter (the 3D objects and movements in `stream`, the sounds in `html/sounds`) and the two graffiti are free on every server and in your own maps, but not for resale. Both stand in `LICENSE`. The letters on the shutters are the font Bungee, under the SIL Open Font License, see `FONT-LICENSE.txt`.

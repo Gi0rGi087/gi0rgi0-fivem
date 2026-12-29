@@ -18,7 +18,7 @@ Tested in the game on Qbox, QBCore and ESX Legacy; the versions are in the READM
 
 More in **[Item Kits Pro](https://gi0rgi0.tebex.store/package/7898993)** (USD 7.99): a claim menu with pictures: daily and weekly kits, for jobs and VIPs, with items and money.
 
-**[Film](https://youtu.be/69azWFk2mEQ)** | **[All free scripts](https://github.com/Gi0rGi087/gi0rgi0-fivem)** | **[Store](https://gi0rgi0.tebex.store)** | **[Discord](https://discord.gg/ZjPdwwHEvv)**
+**[Film](https://youtu.be/69azWFk2mEQ)** | **[Website](https://gi0rgi0gaming.com/gh/item-kits)** | **[All free scripts](https://github.com/Gi0rGi087/gi0rgi0-fivem)** | **[Store](https://gi0rgi0.tebex.store)** | **[Discord](https://discord.gg/ZjPdwwHEvv)**
 
 Support: [Discord](https://discord.gg/ZjPdwwHEvv), an [issue](https://github.com/Gi0rGi087/gi0rgi0-fivem/issues) with `[Kits]` in its title, or gi0rgi087gaming@gmail.com
 Licence: MIT

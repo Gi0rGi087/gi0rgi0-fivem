@@ -123,7 +123,7 @@ end)
 - Rockstar's rules for FiveM forbid advertising for real companies in the game. That is true for roof signs as well.
 
 ## Support
-Ask on [Discord](https://discord.gg/ZjPdwwHEvv), open an [issue](https://github.com/Gi0rGi087/gi0rgi0-fivem/issues) and start the title with `[Roof Sign]`, or email gi0rgi087gaming@gmail.com.
+Ask on [Discord](https://discord.gg/ZjPdwwHEvv), open an [issue](https://github.com/Gi0rGi087/gi0rgi0-fivem/issues) and start the title with `[Roof Sign]`, or email gi0rgi087gaming@gmail.com. All about it on our website, with questions and answers: [gi0rgi0gaming.com](https://gi0rgi0gaming.com/gh/roof-sign).
 
 ## Licence
 The code is MIT. The signs (the 3D objects in `stream`) are free on every server and in your own maps, but not for resale. Both stand in `LICENSE`. The letters come from the font Roboto and are under the SIL Open Font License, see `LETTERS-LICENSE.txt`.

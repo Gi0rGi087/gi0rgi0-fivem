@@ -20,7 +20,7 @@ Tested in the game on Qbox, QBCore and ESX (GTA V Legacy). More than 600 automat
 
 More in **[Flash Mob Pro](https://gi0rgi0.tebex.store/package/7912597)** (USD 9.99): two crews dance against each other, and the crowd walks over to the better one. With crowds in costume and your own songs.
 
-**[Film](https://youtu.be/abcXrlRKihM)** | **[All free scripts](https://github.com/Gi0rGi087/gi0rgi0-fivem)** | **[Store](https://gi0rgi0.tebex.store)** | **[Discord](https://discord.gg/ZjPdwwHEvv)**
+**[Film](https://youtu.be/abcXrlRKihM)** | **[Website](https://gi0rgi0gaming.com/gh/flash-mob)** | **[All free scripts](https://github.com/Gi0rGi087/gi0rgi0-fivem)** | **[Store](https://gi0rgi0.tebex.store)** | **[Discord](https://discord.gg/ZjPdwwHEvv)**
 
 Licence: MIT for the code. Our own song, the applause and the loudspeaker are free to use on every server, but not for resale. The other seven songs are CC0: `MUSIC-SOURCES.md`.
 Questions: [Discord](https://discord.gg/ZjPdwwHEvv) or gi0rgi087gaming@gmail.com

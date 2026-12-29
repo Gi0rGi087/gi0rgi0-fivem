@@ -17,7 +17,7 @@ Install: put the folder `gi0rgi0_stickers` into `resources`, add `ensure gi0rgi0
 
 Tested in the game: Qbox, QBCore, ESX (GTA V Legacy). If you find an issue with an add-on car, or with loads of players at the same time, tell us and we'll adjust it.
 
-**[Film](https://youtu.be/yMMU35ecMf0)** | **[All free scripts](https://github.com/Gi0rGi087/gi0rgi0-fivem)** | **[Store](https://gi0rgi0.tebex.store)** | **[Discord](https://discord.gg/ZjPdwwHEvv)**
+**[Film](https://youtu.be/yMMU35ecMf0)** | **[Website](https://gi0rgi0gaming.com/gh/car-stickers)** | **[All free scripts](https://github.com/Gi0rGi087/gi0rgi0-fivem)** | **[Store](https://gi0rgi0.tebex.store)** | **[Discord](https://discord.gg/ZjPdwwHEvv)**
 
 Licence: MIT for the code. The pictures are free to use on every server, but not for resale.
 Questions: [Discord](https://discord.gg/ZjPdwwHEvv) or gi0rgi087gaming@gmail.com

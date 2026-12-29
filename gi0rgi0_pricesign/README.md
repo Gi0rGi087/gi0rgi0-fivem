@@ -190,7 +190,7 @@ The signs show them from its start on and after every change. Changing them stay
 - Rockstar's rules for FiveM forbid real brands and advertising for real companies. That is true for the name and the picture at the top as well.
 
 ## Support
-Ask on [Discord](https://discord.gg/ZjPdwwHEvv), open an [issue](https://github.com/Gi0rGi087/gi0rgi0-fivem/issues) and start the title with `[Price Sign]`, or email gi0rgi087gaming@gmail.com.
+Ask on [Discord](https://discord.gg/ZjPdwwHEvv), open an [issue](https://github.com/Gi0rGi087/gi0rgi0-fivem/issues) and start the title with `[Price Sign]`, or email gi0rgi087gaming@gmail.com. All about it on our website, with questions and answers: [gi0rgi0gaming.com](https://gi0rgi0gaming.com/gh/gas-price-sign).
 
 ## Licence
 The code is MIT. The signs (the 3D objects in `stream`) are free on every server and in your own maps, but not for resale. Both stand in `LICENSE`. The letters on the signs come from the font Fira Sans Condensed and are under the SIL Open Font License, see `LETTERS-LICENSE.txt`.

@@ -132,7 +132,7 @@ Put the files of the new version over the old ones, but keep those that you have
 - Players in another routing bucket see and hear nothing of it.
 
 ## Support
-Ask on [Discord](https://discord.gg/ZjPdwwHEvv), open an [issue](https://github.com/Gi0rGi087/gi0rgi0-fivem/issues) and start the title with `[Flash Mob]`, or email gi0rgi087gaming@gmail.com.
+Ask on [Discord](https://discord.gg/ZjPdwwHEvv), open an [issue](https://github.com/Gi0rGi087/gi0rgi0-fivem/issues) and start the title with `[Flash Mob]`, or email gi0rgi087gaming@gmail.com. All about it on our website, with questions and answers: [gi0rgi0gaming.com](https://gi0rgi0gaming.com/gh/flash-mob).
 
 Dance battles, crowds in costume, your own songs and a Latin style: [Flash Mob Pro](https://gi0rgi0.tebex.store/package/7912597).
 

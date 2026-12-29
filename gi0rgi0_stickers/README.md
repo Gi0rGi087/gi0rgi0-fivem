@@ -137,7 +137,7 @@ In the server console `stickers` says how many cars have some, and `stickers cle
 - **Every player loads all pictures** when he joins. Ours are 1.6 MB together, and the console says how many yours are. What he sees on a car also takes 1 to 2 MB of his graphics card for each picture, until he leaves. Larger ones are made smaller for that, so more than about 700 x 700 pixels are of no use.
 
 ## Support
-Ask on [Discord](https://discord.gg/ZjPdwwHEvv), open an [issue](https://github.com/Gi0rGi087/gi0rgi0-fivem/issues) and start the title with `[Car Stickers]`, or email gi0rgi087gaming@gmail.com.
+Ask on [Discord](https://discord.gg/ZjPdwwHEvv), open an [issue](https://github.com/Gi0rGi087/gi0rgi0-fivem/issues) and start the title with `[Car Stickers]`, or email gi0rgi087gaming@gmail.com. All about it on our website, with questions and answers: [gi0rgi0gaming.com](https://gi0rgi0gaming.com/gh/car-stickers).
 
 ## Licence
 The code is MIT. Our pictures are free on every server, but not for resale. Both stand in `LICENSE`. What you put into the folder is yours.

@@ -13,7 +13,7 @@ Tested in the game on Qbox with GTA V Legacy. Versions before it were also teste
 
 More in **[Car Meet Pro](https://gi0rgi0.tebex.store/package/7919182)** (USD 9.99): a car show that runs by itself: players sign up with one key, everybody votes, and the winner drives onto the stage.
 
-**[Film](https://youtu.be/eKtbVgjPoV8)** | **[All free scripts](https://github.com/Gi0rGi087/gi0rgi0-fivem)** | **[Store](https://gi0rgi0.tebex.store)** | **[Discord](https://discord.gg/ZjPdwwHEvv)**
+**[Film](https://youtu.be/eKtbVgjPoV8)** | **[Website](https://gi0rgi0gaming.com/gh/car-meet)** | **[All free scripts](https://github.com/Gi0rGi087/gi0rgi0-fivem)** | **[Store](https://gi0rgi0.tebex.store)** | **[Discord](https://discord.gg/ZjPdwwHEvv)**
 
 Support: [Discord](https://discord.gg/ZjPdwwHEvv), an [issue](https://github.com/Gi0rGi087/gi0rgi0-fivem/issues) with `[Car meet]` in its title, or gi0rgi087gaming@gmail.com
 Licence: free on every server, also one with a store. The objects are not for resale. The Lua files are MIT.

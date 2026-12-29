@@ -106,7 +106,7 @@ Made for GTA V Legacy.
 
 ## Support
 
-Bug reports and questions: ask on [Discord](https://discord.gg/ZjPdwwHEvv), open an issue on GitHub (start the title with [Kits]), or email gi0rgi087gaming@gmail.com.
+Bug reports and questions: ask on [Discord](https://discord.gg/ZjPdwwHEvv), open an issue on GitHub (start the title with [Kits]), or email gi0rgi087gaming@gmail.com. All about it on our website, with questions and answers: [gi0rgi0gaming.com](https://gi0rgi0gaming.com/gh/item-kits).
 
 ## Paid edition
 

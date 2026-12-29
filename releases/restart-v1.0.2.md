@@ -16,7 +16,7 @@ New here? txAdmin tells your players about a restart in a box that is gone after
 
 Tested in the game on Qbox with GTA V Legacy. The real restart by txAdmin 8.1.2 was tested with version 1.0.0.
 
-**[Film](https://youtu.be/WKN-jyePv4k)** | **[All free scripts](https://github.com/Gi0rGi087/gi0rgi0-fivem)** | **[Store](https://gi0rgi0.tebex.store)** | **[Discord](https://discord.gg/ZjPdwwHEvv)**
+**[Film](https://youtu.be/WKN-jyePv4k)** | **[Website](https://gi0rgi0gaming.com/gh/restart-clock)** | **[All free scripts](https://github.com/Gi0rGi087/gi0rgi0-fivem)** | **[Store](https://gi0rgi0.tebex.store)** | **[Discord](https://discord.gg/ZjPdwwHEvv)**
 
 Support: [Discord](https://discord.gg/ZjPdwwHEvv), an [issue](https://github.com/Gi0rGi087/gi0rgi0-fivem/issues) with `[Restart]` in its title, or gi0rgi087gaming@gmail.com
 Licence: MIT. The typeface Overpass is under the SIL Open Font License.
