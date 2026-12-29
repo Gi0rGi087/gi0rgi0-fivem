@@ -9,6 +9,7 @@ Stand on a car park, type `/carmeet`, and a whole car meet is there: entrance ar
 - **Your own logo without 3D software.** Put a PNG into a folder and it is on the tents, flags, signs or the LED wall.
 - **Easy on your server.** While no meet stands, no script is running (only a web page on the LED wall asks every two seconds whether a wall is near). While one stands, one small check per second. 22 MB in total, at most 7,644 triangles per object, three distance versions each.
 - **Solid.** Players and cars are stopped where they should be, and a car can drive onto the stage and over the cable ramp.
+- With sign-up, votes and a winner on the stage: [Car Meet Pro](https://gi0rgi0.tebex.store/package/7919182).
 
 | | |
 |---|---|
@@ -17,10 +18,10 @@ Stand on a car park, type `/carmeet`, and a whole car meet is there: entrance ar
 
 See it move: [40 seconds in the game](https://www.youtube.com/watch?v=eKtbVgjPoV8).
 
-Version 1.0.3. Used by hand on Qbox on 24 December 2026. Tested in the game on 23 and 24 December 2026 on a Qbox and an ESX server with the versions before this one, and on 24 December 2026 on Qbox with this one: FXServer build 38435, GTA V Legacy, game build 3258. Made for GTA V Legacy. If you find an issue with loads of players at the same time, tell us and we'll adjust it.
+Version 1.0.4. Tested in the game on 26 December 2026 on Qbox with this version, and on 23 and 24 December 2026 on Qbox and ESX with the versions before it: FXServer build 38435, GTA V Legacy, game build 3258. Made for GTA V Legacy. If you find an issue with loads of players at the same time, tell us and we'll adjust it.
 
 ## Install
-1. Download `gi0rgi0_carmeet-1.0.3.zip` from the [Releases](https://github.com/Gi0rGi087/gi0rgi0-fivem/releases) page and put the `gi0rgi0_carmeet` folder in your server's `resources` folder.
+1. Download `gi0rgi0_carmeet-1.0.4.zip` from the [Releases](https://github.com/Gi0rGi087/gi0rgi0-fivem/releases) page and put the `gi0rgi0_carmeet` folder in your server's `resources` folder.
 2. Add `ensure gi0rgi0_carmeet` to `server.cfg`.
 3. Restart the server. It needs OneSync. With txAdmin that is on, unless you have switched it off.
 

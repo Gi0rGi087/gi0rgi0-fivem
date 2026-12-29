@@ -18,6 +18,10 @@ Install: put the folder `gi0rgi0_flashmob` into `resources`, add `ensure gi0rgi0
 
 Tested in the game on Qbox, QBCore and ESX (GTA V Legacy). More than 600 automatic tests check it as well, among them several players who have to be in step. If you find an issue with loads of players at the same time, tell us and we'll adjust it.
 
+More in **[Flash Mob Pro](https://gi0rgi0.tebex.store/package/7912597)** (USD 9.99): two crews dance against each other, and the crowd walks over to the better one. With crowds in costume and your own songs.
+
+**[Film](https://youtu.be/abcXrlRKihM)** | **[All free scripts](https://github.com/Gi0rGi087/gi0rgi0-fivem)** | **[Store](https://gi0rgi0.tebex.store)** | **[Discord](https://discord.gg/ZjPdwwHEvv)**
+
 Licence: MIT for the code. Our own song, the applause and the loudspeaker are free to use on every server, but not for resale. The other seven songs are CC0: `MUSIC-SOURCES.md`.
 Questions: [Discord](https://discord.gg/ZjPdwwHEvv) or gi0rgi087gaming@gmail.com
 

@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.4
+
+- **Nobody gets stuck in the meet any more.** When it came up around a player who stood there, he could be caught in the DJ desk and not even jump out of it. Now an object that comes up around you is not solid for you until you have left it.
+
+To update: replace the folder, then put your own `config.lua`, `layout.lua` and the PNGs in `pictures` back, and restart the server. The objects are the same, so your players download nothing again.
+
 ## 1.0.3
 
 - **Your own logo:** a picture whose name was only nearly right (`gi0_flag.PNG`, `flag.png`, `gi0_flag.png.png`) was ignored without a word. Now the server console says how to call it. For this your server has to be FXServer 12078 or newer.

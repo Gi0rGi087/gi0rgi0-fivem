@@ -14,6 +14,8 @@ New here? Type one command, and a press conference stands there: a wall with you
 
 Tested in the game on Qbox, QBCore and ESX with version 1.0.0 and GTA V Legacy. If you find an issue with the voice, or with loads of players at the same time, tell us and we'll adjust it. The people in the pictures are not part of it.
 
+More in **[Press Conference Pro](https://gi0rgi0.tebex.store/package/7912294)** (USD 9.99): one command puts up a stage with your logo, and it is live on every television of the city. Nine stages, and your own.
+
 **[Film](https://youtu.be/toafcufsm7I)** | **[All free scripts](https://github.com/Gi0rGi087/gi0rgi0-fivem)** | **[Store](https://gi0rgi0.tebex.store)** | **[Discord](https://discord.gg/ZjPdwwHEvv)**
 
 Licence: MIT for the code. The 3D objects and emblems are free to use on every server, but not for resale.

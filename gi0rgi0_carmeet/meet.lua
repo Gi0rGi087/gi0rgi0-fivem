@@ -68,6 +68,34 @@ local function plan(mine, anyway)
     return list
 end
 
+-- Is he in the middle of it? Nobody asks the other players before a meet comes up, and nobody gets out of a solid desk.
+-- What lies on the ground holds nobody, and on top of a thing he is not in it.
+local ON_FOOT, IN_CAR = 0.5, 2.5          -- metres that he needs around him
+local function inside(thing)
+    local low, high = GetModelDimensions(thing.model)
+    if high.z <= FLAT then return false end
+    local ped = PlayerPedId()
+    local at, room = GetEntityCoords(ped), IsPedInAnyVehicle(ped, false) and IN_CAR or ON_FOOT
+    local s, c = math.sin(math.rad(thing.turn)), math.cos(math.rad(thing.turn))
+    local dx, dy = at.x - thing.x, at.y - thing.y
+    local right, ahead = dx * c + dy * s, dy * c - dx * s
+    return right > low.x - room and right < high.x + room and ahead > low.y - room and ahead < high.y + room
+        and at.z - 1.0 < thing.z + high.z - 0.1 and at.z + 1.0 > thing.z + low.z        -- his middle is a metre above his feet
+end
+
+-- He has left it: now it is as solid for him as for everybody else. Returns whether he is still in one.
+local function settle()
+    local still = false
+    for _, one in ipairs(objects) do
+        if one.loose and DoesEntityExist(one.object) then
+            one.loose = inside(one.thing)
+            if not one.loose then SetEntityCollision(one.object, true, true) end
+            still = still or one.loose
+        end
+    end
+    return still
+end
+
 -- Makes everything whose file is there and returns the rest. If all files come within three seconds, all of it appears at once.
 -- Otherwise piece by piece: at the first visit the game still has to download them.
 local function put(list, since)
@@ -84,7 +112,9 @@ local function put(list, since)
         local object = CreateObjectNoOffset(thing.model, thing.x, thing.y, thing.z, false, false, false)
         SetEntityRotation(object, thing.pitch, thing.roll, thing.turn, 2, true)
         FreezeEntityPosition(object, true)
-        objects[#objects + 1] = { object = object, thing = thing }
+        local loose = object ~= 0 and inside(thing)
+        if loose then SetEntityCollision(object, false, false) end       -- only in his own game: every game has objects of its own
+        objects[#objects + 1] = { object = object, thing = thing, loose = loose }
     end
     for _, thing in ipairs(ready) do SetModelAsNoLongerNeeded(thing.model) end
     return rest
@@ -154,7 +184,8 @@ local function follow(mine)
         end
         if todo and #todo == 0 then todo = lost() end
         if todo and #todo > 0 then todo = put(todo, since) end
-        Wait(todo and #todo > 0 and 100 or 1000)
+        local still = settle()
+        Wait((still or todo and #todo > 0) and 100 or 1000)
     end
 end
 
