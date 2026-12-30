@@ -1,5 +1,7 @@
 # gi0rgi0_flashmob: Flash Mob, one command, and the street dances with you
 
+**Works on Qbox, QBCore and ESX, and without a framework.** The script finds out by itself which one your server runs.
+
 ![A police officer dances in the middle of the road, and everybody behind the officer does the same step](../media/flashmob/cover.jpg)
 
 You type `/flashmob`, choose a song, and your character puts a loudspeaker on the pavement and begins to dance. The people around you look up, come over and dance the same steps. Half a minute later there are forty.
@@ -135,6 +137,18 @@ Put the files of the new version over the old ones, but keep those that you have
 Ask on [Discord](https://discord.gg/ZjPdwwHEvv), open an [issue](https://github.com/Gi0rGi087/gi0rgi0-fivem/issues) and start the title with `[Flash Mob]`, or email gi0rgi087gaming@gmail.com. All about it on our website, with questions and answers: [gi0rgi0gaming.com](https://gi0rgi0gaming.com/gh/flash-mob).
 
 Dance battles, crowds in costume, your own songs and a Latin style: [Flash Mob Pro](https://gi0rgi0.tebex.store/package/7912597).
+
+## More from Gi0rGi0
+| Pro edition | What it does | Store |
+|---|---|---|
+| [Car Meet Pro](https://gi0rgi0gaming.com/gh/car-meet-pro) | A car show that runs by itself: players sign up with one key, everybody votes, and the winner drives onto the stage. | [USD 9.99](https://gi0rgi0.tebex.store/package/7919182) |
+| [Flash Mob Pro](https://gi0rgi0gaming.com/gh/flash-mob-pro) | Two crews dance against each other, and the crowd walks over to the better one. With crowds in costume and your own songs. | [USD 9.99](https://gi0rgi0.tebex.store/package/7912597) |
+| [Press Conference Pro](https://gi0rgi0gaming.com/gh/press-conference-pro) | One command puts up a stage with your logo, and it is live on every television of the city. Nine stages, and your own. | [USD 9.99](https://gi0rgi0.tebex.store/package/7912294) |
+| [Street Banners Pro](https://gi0rgi0gaming.com/gh/street-banners-pro) | Up to 200 streets, banners across the road, a timetable for days and hours, and a panel in the game. | [USD 9.99](https://gi0rgi0.tebex.store/package/7906830) |
+| [Item Kits Pro](https://gi0rgi0gaming.com/gh/item-kits-pro) | A claim menu with pictures: daily and weekly kits, for jobs and VIPs, with items and money. | [USD 7.99](https://gi0rgi0.tebex.store/package/7898993) |
+| [Pro Bundle](https://gi0rgi0gaming.com/gh/pro-bundle) | All five Pro editions in one purchase. | [USD 29.99](https://gi0rgi0.tebex.store/package/7926811) |
+
+[All 13 free scripts](https://github.com/Gi0rGi087/gi0rgi0-fivem), each with its source code.
 
 ## Licence
 The code is MIT. Our song, the applause and the loudspeaker are free on every server and in streams and videos, but not for resale: `LICENSE`. The songs by other artists have their own licences: `MUSIC-SOURCES.md`. The letters are Barlow Condensed, under the SIL Open Font License, see `html/FONT-LICENSE.txt`.

@@ -1,5 +1,7 @@
 # gi0rgi0_shutter: a steel roller shutter that players pull down by hand
 
+**Works on Qbox, QBCore and ESX, and without a framework.** The script finds out by itself which one your server runs.
+
 One key in front of the shop. He reaches up, takes the rail with both hands and pulls the shutter down behind him or in front of him. It rattles, lands with a bang, and the shop is shut. On the steel stands your own picture.
 
 - **You see him do it.** The rail comes down with his hands. He pushes it up over his head again, from inside or from outside.
@@ -115,6 +117,18 @@ end)
 
 ## Support
 Ask on [Discord](https://discord.gg/ZjPdwwHEvv), open an [issue](https://github.com/Gi0rGi087/gi0rgi0-fivem/issues) and start the title with `[Roller Shutter]`, or email gi0rgi087gaming@gmail.com. All about it on our website, with questions and answers: [gi0rgi0gaming.com](https://gi0rgi0gaming.com/gh/roller-shutter).
+
+## More from Gi0rGi0
+| Pro edition | What it does | Store |
+|---|---|---|
+| [Car Meet Pro](https://gi0rgi0gaming.com/gh/car-meet-pro) | A car show that runs by itself: players sign up with one key, everybody votes, and the winner drives onto the stage. | [USD 9.99](https://gi0rgi0.tebex.store/package/7919182) |
+| [Flash Mob Pro](https://gi0rgi0gaming.com/gh/flash-mob-pro) | Two crews dance against each other, and the crowd walks over to the better one. With crowds in costume and your own songs. | [USD 9.99](https://gi0rgi0.tebex.store/package/7912597) |
+| [Press Conference Pro](https://gi0rgi0gaming.com/gh/press-conference-pro) | One command puts up a stage with your logo, and it is live on every television of the city. Nine stages, and your own. | [USD 9.99](https://gi0rgi0.tebex.store/package/7912294) |
+| [Street Banners Pro](https://gi0rgi0gaming.com/gh/street-banners-pro) | Up to 200 streets, banners across the road, a timetable for days and hours, and a panel in the game. | [USD 9.99](https://gi0rgi0.tebex.store/package/7906830) |
+| [Item Kits Pro](https://gi0rgi0gaming.com/gh/item-kits-pro) | A claim menu with pictures: daily and weekly kits, for jobs and VIPs, with items and money. | [USD 7.99](https://gi0rgi0.tebex.store/package/7898993) |
+| [Pro Bundle](https://gi0rgi0gaming.com/gh/pro-bundle) | All five Pro editions in one purchase. | [USD 29.99](https://gi0rgi0.tebex.store/package/7926811) |
+
+[All 13 free scripts](https://github.com/Gi0rGi087/gi0rgi0-fivem), each with its source code.
 
 ## Licence
 The code is MIT. The shutter (the 3D objects and movements in `stream`, the sounds in `html/sounds`) and the two graffiti are free on every server and in your own maps, but not for resale. Both stand in `LICENSE`. The letters on the shutters are the font Bungee, under the SIL Open Font License, see `FONT-LICENSE.txt`.

@@ -1,5 +1,7 @@
 # gi0rgi0_livery — livery showcase
 
+**Works on every server, with Qbox, QBCore or ESX and without them.** It needs no framework.
+
 ![Livery Showcase cycling a Sultan RS](../media/livery/livery-cycle.gif)
 
 Cycles a vehicle's liveries on a timer so everyone nearby sees the same one. For showrooms, car meets and screenshots. Standalone: no framework needed.
@@ -41,6 +43,18 @@ Everything is in `config.lua`, with a comment on each line: command name, timing
 
 ## Support
 Ask on [Discord](https://discord.gg/ZjPdwwHEvv), open an [issue](https://github.com/Gi0rGi087/gi0rgi0-fivem/issues) and start the title with `[Livery]`, or email gi0rgi087gaming@gmail.com. All about it on our website, with questions and answers: [gi0rgi0gaming.com](https://gi0rgi0gaming.com/gh/livery-showcase).
+
+## More from Gi0rGi0
+| Pro edition | What it does | Store |
+|---|---|---|
+| [Car Meet Pro](https://gi0rgi0gaming.com/gh/car-meet-pro) | A car show that runs by itself: players sign up with one key, everybody votes, and the winner drives onto the stage. | [USD 9.99](https://gi0rgi0.tebex.store/package/7919182) |
+| [Flash Mob Pro](https://gi0rgi0gaming.com/gh/flash-mob-pro) | Two crews dance against each other, and the crowd walks over to the better one. With crowds in costume and your own songs. | [USD 9.99](https://gi0rgi0.tebex.store/package/7912597) |
+| [Press Conference Pro](https://gi0rgi0gaming.com/gh/press-conference-pro) | One command puts up a stage with your logo, and it is live on every television of the city. Nine stages, and your own. | [USD 9.99](https://gi0rgi0.tebex.store/package/7912294) |
+| [Street Banners Pro](https://gi0rgi0gaming.com/gh/street-banners-pro) | Up to 200 streets, banners across the road, a timetable for days and hours, and a panel in the game. | [USD 9.99](https://gi0rgi0.tebex.store/package/7906830) |
+| [Item Kits Pro](https://gi0rgi0gaming.com/gh/item-kits-pro) | A claim menu with pictures: daily and weekly kits, for jobs and VIPs, with items and money. | [USD 7.99](https://gi0rgi0.tebex.store/package/7898993) |
+| [Pro Bundle](https://gi0rgi0gaming.com/gh/pro-bundle) | All five Pro editions in one purchase. | [USD 29.99](https://gi0rgi0.tebex.store/package/7926811) |
+
+[All 13 free scripts](https://github.com/Gi0rGi087/gi0rgi0-fivem), each with its source code.
 
 ## Licence
 MIT: see `LICENSE`.

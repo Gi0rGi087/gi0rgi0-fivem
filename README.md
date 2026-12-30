@@ -164,6 +164,8 @@ A claim menu with pictures: daily and weekly kits, for jobs and VIPs, with items
 </tr>
 </table>
 
+**[Pro Bundle](https://gi0rgi0.tebex.store/package/7926811)**: all five Pro editions in one purchase, USD 29.99. [What is in it](https://gi0rgi0gaming.com/gh/pro-bundle)
+
 ## Support
 
 Ask on [Discord](https://discord.gg/ZjPdwwHEvv), open an [issue](https://github.com/Gi0rGi087/gi0rgi0-fivem/issues/new/choose) here, or email gi0rgi087gaming@gmail.com.

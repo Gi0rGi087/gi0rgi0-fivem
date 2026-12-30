@@ -1,5 +1,7 @@
 # gi0rgi0_carmeet — a complete car meet with one command, and 34 objects for your own
 
+**Works on every server, with Qbox, QBCore or ESX and without them.** It needs no framework.
+
 ![The car meet at night, seen through the entrance arch](../media/carmeet/meet-night.jpg)
 
 Stand on a car park, type `/carmeet`, and a whole car meet is there: entrance arch, four places for show cars and one for car care, a stage with an LED wall, a DJ desk, a tent with trophies and a photo corner. The same command takes it away. Or use the 34 objects (53 with all colours) on a map of your own. No framework needed.
@@ -152,6 +154,18 @@ All shapes and graphics are our own, written as code with the help of AI and bak
 
 ## Support
 Ask on [Discord](https://discord.gg/ZjPdwwHEvv), open an [issue](https://github.com/Gi0rGi087/gi0rgi0-fivem/issues) and start the title with `[Car meet]`, or email gi0rgi087gaming@gmail.com. All about it on our website, with questions and answers: [gi0rgi0gaming.com](https://gi0rgi0gaming.com/gh/car-meet).
+
+## More from Gi0rGi0
+| Pro edition | What it does | Store |
+|---|---|---|
+| [Car Meet Pro](https://gi0rgi0gaming.com/gh/car-meet-pro) | A car show that runs by itself: players sign up with one key, everybody votes, and the winner drives onto the stage. | [USD 9.99](https://gi0rgi0.tebex.store/package/7919182) |
+| [Flash Mob Pro](https://gi0rgi0gaming.com/gh/flash-mob-pro) | Two crews dance against each other, and the crowd walks over to the better one. With crowds in costume and your own songs. | [USD 9.99](https://gi0rgi0.tebex.store/package/7912597) |
+| [Press Conference Pro](https://gi0rgi0gaming.com/gh/press-conference-pro) | One command puts up a stage with your logo, and it is live on every television of the city. Nine stages, and your own. | [USD 9.99](https://gi0rgi0.tebex.store/package/7912294) |
+| [Street Banners Pro](https://gi0rgi0gaming.com/gh/street-banners-pro) | Up to 200 streets, banners across the road, a timetable for days and hours, and a panel in the game. | [USD 9.99](https://gi0rgi0.tebex.store/package/7906830) |
+| [Item Kits Pro](https://gi0rgi0gaming.com/gh/item-kits-pro) | A claim menu with pictures: daily and weekly kits, for jobs and VIPs, with items and money. | [USD 7.99](https://gi0rgi0.tebex.store/package/7898993) |
+| [Pro Bundle](https://gi0rgi0gaming.com/gh/pro-bundle) | All five Pro editions in one purchase. | [USD 29.99](https://gi0rgi0.tebex.store/package/7926811) |
+
+[All 13 free scripts](https://github.com/Gi0rGi087/gi0rgi0-fivem), each with its source code.
 
 ## Licence
 Free for every server, also one with a store. Please don't sell the objects or upload them elsewhere as your own. The Lua files are MIT. See `LICENSE`.
