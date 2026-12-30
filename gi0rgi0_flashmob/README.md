@@ -139,7 +139,7 @@ Ask on [Discord](https://discord.gg/ZjPdwwHEvv), open an [issue](https://github.
 Dance battles, crowds in costume, your own songs and a Latin style: [Flash Mob Pro](https://gi0rgi0.tebex.store/package/7912597).
 
 ## More from Gi0rGi0
-| Pro edition | What it does | Store |
+| Pro edition | What it does | Store, tax included |
 |---|---|---|
 | [Car Meet Pro](https://gi0rgi0gaming.com/gh/car-meet-pro) | A car show that runs by itself: players sign up with one key, everybody votes, and the winner drives onto the stage. | [USD 9.99](https://gi0rgi0.tebex.store/package/7919182) |
 | [Flash Mob Pro](https://gi0rgi0gaming.com/gh/flash-mob-pro) | Two crews dance against each other, and the crowd walks over to the better one. With crowds in costume and your own songs. | [USD 9.99](https://gi0rgi0.tebex.store/package/7912597) |

@@ -113,7 +113,7 @@ Bug reports and questions: ask on [Discord](https://discord.gg/ZjPdwwHEvv), open
 The paid edition adds a claim menu with pictures of the items (command, key or NPC), cooldown kits, job and VIP kits, money in kits, four languages that each player can pick, a claim log and a reset command: https://gi0rgi0.tebex.store
 
 ## More from Gi0rGi0
-| Pro edition | What it does | Store |
+| Pro edition | What it does | Store, tax included |
 |---|---|---|
 | [Car Meet Pro](https://gi0rgi0gaming.com/gh/car-meet-pro) | A car show that runs by itself: players sign up with one key, everybody votes, and the winner drives onto the stage. | [USD 9.99](https://gi0rgi0.tebex.store/package/7919182) |
 | [Flash Mob Pro](https://gi0rgi0gaming.com/gh/flash-mob-pro) | Two crews dance against each other, and the crowd walks over to the better one. With crowds in costume and your own songs. | [USD 9.99](https://gi0rgi0.tebex.store/package/7912597) |
