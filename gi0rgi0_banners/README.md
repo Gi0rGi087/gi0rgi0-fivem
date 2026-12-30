@@ -17,10 +17,10 @@ An admin stands in a street and types `/banners`. The script finds the lamp post
 
 It speaks the language of your txAdmin: English, French, German, Spanish, Portuguese, Italian, Dutch, Polish and Turkish.
 
-Version 1.0.1. Tested in the game with version 1.0.0, on Qbox (GTA V Legacy): fifteen streets from Vinewood to Paleto Bay, every choice in the list, day, dusk and night up to 300 metres, other pictures while the banners hang, `/banners off` and `on`, a truck against a lamp, a restart of the script, 1 kilometre away and back. On QBCore and ESX: a street with 32 banners, another set of pictures, handcuffs, and everything away again. More than 1,000 automatic tests check the rest and what 1.0.1 repairs: the rules of the server on Qbox, QBCore and ESX, every day of two hundred years, several players who do anything at any moment, and players who join later. If you find an issue with loads of players at the same time, tell us and we'll adjust it.
+Version 1.0.2. Tested in the game with version 1.0.0, on Qbox (GTA V Legacy): fifteen streets from Vinewood to Paleto Bay, every choice in the list, day, dusk and night up to 300 metres, other pictures while the banners hang, `/banners off` and `on`, a truck against a lamp, a restart of the script, 1 kilometre away and back. On QBCore and ESX: a street with 32 banners, another set of pictures, handcuffs, and everything away again. More than 1,000 automatic tests check the rest and what 1.0.1 repairs: the rules of the server on Qbox, QBCore and ESX, every day of two hundred years, several players who do anything at any moment, and players who join later. If you find an issue with loads of players at the same time, tell us and we'll adjust it.
 
 ## Install
-1. Download `gi0rgi0_banners-1.0.1.zip` from the [Releases](https://github.com/Gi0rGi087/gi0rgi0-fivem/releases) page and put the `gi0rgi0_banners` folder in your server's `resources` folder. Keep the name of the folder.
+1. Download `gi0rgi0_banners-1.0.2.zip` from the [Releases](https://github.com/Gi0rGi087/gi0rgi0-fivem/releases) page and put the `gi0rgi0_banners` folder in your server's `resources` folder. Keep the name of the folder.
 2. Add `ensure gi0rgi0_banners` to `server.cfg`.
 3. Restart the server. It needs OneSync. With txAdmin that is on, unless you have switched it off.
 
@@ -140,7 +140,7 @@ Use `AddEventHandler` as shown and not `RegisterNetEvent`, or players could send
 - More than one street, banners across the road, a timetable and a panel in the game: that is [Street Banners Pro](https://gi0rgi0.tebex.store/package/7906830).
 
 ## Support
-Ask on [Discord](https://discord.gg/ZjPdwwHEvv), open an [issue](https://github.com/Gi0rGi087/gi0rgi0-fivem/issues) and start the title with `[Street Banners]`, or email gi0rgi087gaming@gmail.com. All about it on our website, with questions and answers: [gi0rgi0gaming.com](https://gi0rgi0gaming.com/gh/street-banners).
+Ask on [Discord](https://discord.gg/ZjPdwwHEvv), open an [issue](https://github.com/Gi0rGi087/gi0rgi0-fivem/issues) and start the title with `[Street Banners]`, or email gi0rgi087gaming@gmail.com.
 
 ## More from Gi0rGi0
 | Pro edition | What it does | Store, tax included |

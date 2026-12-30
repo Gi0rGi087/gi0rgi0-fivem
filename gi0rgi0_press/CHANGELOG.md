@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.0.2
+
+- **Through a wall:** whoever pressed E at a lectern, a chair or a camera that stood on the other side of a wall was put there after a few seconds all the same. Now he stays where he is and reads "Something is in the way".
+- **A weapon of ox_inventory came back into his hand** at the lectern, on a chair and at a camera. Now it stays away until he takes it out again.
+- **A name with a sign that turns a row round** stood backwards in the picture of the television camera. Now such signs are left out of names.
+- **Staff who got their rights while they played** read nothing at a lectern where somebody else spoke, until they joined again. Now it asks again every few seconds while they stand there.
+
+To update: replace the folder and put your own `config.lua` and your files in `pictures` back, and `texts.lua`, `layout.lua` and `bridge.lua` if you have changed them. The objects are the same, so your players download nothing again.
+
 ## 1.0.1
 
 - **An object could be missing for half a minute,** for example the wall, and the F8 console asked whether the folder "stream" is complete, although it was. That happened to whoever walked away, or pressed Backspace, before the game had loaded the object, and came back more than a minute later. Now it stands there as soon as the game has it.

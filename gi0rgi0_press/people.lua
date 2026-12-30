@@ -5,7 +5,10 @@ People = {}
 
 local LOOK, HINT = 250, 7000                           -- milliseconds between two looks, and of the hint
 local STRAY, FAR = 1.5, 8.0                            -- metres: so far he may be from his place, and on the way to it. Beyond that somebody has moved him
-local QUICK, SLOW = 2500, 4500                         -- milliseconds for the way to a chair, and to the lectern or a camera. Then he goes there all the same
+local QUICK, SLOW = 2500, 4500                         -- milliseconds for the way to a chair, and to the lectern or a camera
+local NEAR, OVER = .5, 1.3                             -- metres: from so near he glides to his place; and from so far onto a chair, over its back
+local CHEST = 1.1                                      -- metres over the ground, above the back of every chair
+local MAP, ALL = 1, 1 + 2 + 16                         -- what a ray stops at: the map; the map, cars and objects
 local ROUND = 900                                      -- milliseconds that he has at the end of the way to turn round by himself
 local PATIENCE = 1000                                  -- and so long he waits for his movement, which the game has to load the first time
 local GLIDE = 450                                      -- milliseconds from standing before it to his place, and back
@@ -146,7 +149,18 @@ local function lost(me)
     return (his.x - me.x) ^ 2 + (his.y - me.y) ^ 2 + (his.z - me.z) ^ 2 > (me.on and STRAY or FAR) ^ 2
 end
 
--- He walks there by himself, around the lectern if he comes from the front. Whoever cannot get there is there after a while all the same.
+-- He has not got there by himself: a wall, a car or somebody stands in his way. Then he is not put there, behind a wall may be a room that is locked. Only
+-- between two rows of chairs he may stand behind the one that he wants: he gets onto it over its back, if nothing higher is in between.
+local function barred(me, x, y)
+    local his = GetEntityCoords(me.ped)
+    local near = (his.x - x) ^ 2 + (his.y - y) ^ 2 <= NEAR ^ 2
+    if not near and (me.kind ~= 'chair' or (his.x - me.x) ^ 2 + (his.y - me.y) ^ 2 > OVER ^ 2) then return true end
+    local high = me.spot.z + CHEST
+    local _, hit = GetShapeTestResult(StartExpensiveSynchronousShapeTestLosProbe(his.x, his.y, high, me.x, me.y, high, near and MAP or ALL, me.ped, 4))
+    return hit == 1 or hit == true
+end
+
+-- He walks there by himself, around the lectern if he comes from the front. Returns whether he may take his place.
 local function walk(me)
     local x, y = me.x, me.y
     if me.kind == 'chair' then x, y = point(me.spot, 0.0, -.42) end
@@ -160,7 +174,8 @@ local function walk(me)
     end
     me.way = true
     for n, stop in ipairs(stops) do
-        TaskGoStraightToCoord(ped, stop.x, stop.y, me.spot.z + 1.0, 1.0, math.max(1, ends - GetGameTimer()), me.heading, .1)
+        -- The task gets more time than he has: when its own is over the game puts him there, through whatever is in his way.
+        TaskGoStraightToCoord(ped, stop.x, stop.y, me.spot.z + 1.0, 1.0, math.max(1, ends - GetGameTimer()) + 2000, me.heading, .1)
         local look, there = 0, nil
         while mine == me and GetGameTimer() < ends do
             Keys.quiet(true)
@@ -181,6 +196,11 @@ local function walk(me)
     while mine == me and not HasAnimDictLoaded(me.dict) and GetGameTimer() < ends do Keys.quiet(true) Wait(0) end
     if mine ~= me then return false end
     if lost(me) then leave(true) return false end
+    if barred(me, x, y) then
+        leave(true)
+        Press.say('blocked')
+        return false
+    end
     return true
 end
 
@@ -203,6 +223,8 @@ local function stay(me)
     local ped = me.ped
     RequestAnimDict(me.dict)
     if me.kind == 'lectern' then RequestAnimDict(HANDS) me.hands = true end
+    -- ox_inventory puts a weapon that it has given out back into his hand every 200 milliseconds, unless it hears of this.
+    if GetResourceState('ox_inventory') == 'started' then TriggerEvent('ox_inventory:disarm', true) end
     SetCurrentPedWeapon(ped, joaat('WEAPON_UNARMED'), true)
     if not walk(me) then return end
     me.held = true

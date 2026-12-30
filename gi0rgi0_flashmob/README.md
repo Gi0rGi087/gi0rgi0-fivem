@@ -24,10 +24,10 @@ The pictures show eighty people (`Config.Dancers = 80`). As it comes, the script
 
 It speaks the language of your txAdmin: English, French, German, Spanish, Portuguese, Italian, Dutch, Polish and Turkish.
 
-Version 1.0.0. Tested in the game on Qbox, QBCore and ESX (GTA V Legacy, FXServer 38435). On all three: the menu, a flash mob from the first beat to the applause, people of the street who come, the loudspeaker, another move, out with one step and in again with E, a start by another script, and that nothing is left over. On Qbox also: every move, the crowd on Legion Square and in the middle of Vinewood Boulevard with its cars, a hundred dancers, a shot beside them, and a restart of the script in the middle. More than 600 automatic tests check the rest: the rules of the server on Qbox, QBCore and ESX, several players with a game of their own each who have to be in step, players who do anything at any moment, and the menu in nine languages at six screen sizes. If you find an issue with loads of players at the same time, tell us and we'll adjust it.
+Version 1.0.1. Tested in the game on Qbox, QBCore and ESX with version 1.0.0 (GTA V Legacy, FXServer 38435). On all three: the menu, a flash mob from the first beat to the applause, people of the street who come, the loudspeaker, another move, out with one step and in again with E, a start by another script, and that nothing is left over. On Qbox also: every move, the crowd on Legion Square and in the middle of Vinewood Boulevard with its cars, a hundred dancers, a shot beside them, and a restart of the script in the middle. More than 600 automatic tests check the rest: the rules of the server on Qbox, QBCore and ESX, several players with a game of their own each who have to be in step, players who do anything at any moment, and the menu in nine languages at six screen sizes. If you find an issue with loads of players at the same time, tell us and we'll adjust it.
 
 ## Install
-1. Download `gi0rgi0_flashmob-1.0.0.zip` from the [Releases](https://github.com/Gi0rGi087/gi0rgi0-fivem/releases) page and put the `gi0rgi0_flashmob` folder in your server's `resources` folder. Keep the name of the folder.
+1. Download `gi0rgi0_flashmob-1.0.1.zip` from the [Releases](https://github.com/Gi0rGi087/gi0rgi0-fivem/releases) page and put the `gi0rgi0_flashmob` folder in your server's `resources` folder. Keep the name of the folder.
 2. Add `ensure gi0rgi0_flashmob` to `server.cfg`, after your framework if you have one.
 3. Restart the server. It needs OneSync. With txAdmin that is on, unless you have switched it off.
 
@@ -131,10 +131,11 @@ Put the files of the new version over the old ones, but keep those that you have
 - A game can have 256 people at the same time, players and drivers included. From 200 on this script makes no more of them. So with two flash mobs of 120 in sight of each other some are missing, until the first one is over.
 - On a road the cars of the game wait in front of them. Whoever drives into them stops as at a wall: nobody is hurt, and the dance goes on.
 - After a restart of the server or of the script all flash mobs are gone.
+- A weapon goes away when somebody begins to dance, also one of ox_inventory. He takes it out again himself.
 - Players in another routing bucket see and hear nothing of it.
 
 ## Support
-Ask on [Discord](https://discord.gg/ZjPdwwHEvv), open an [issue](https://github.com/Gi0rGi087/gi0rgi0-fivem/issues) and start the title with `[Flash Mob]`, or email gi0rgi087gaming@gmail.com. All about it on our website, with questions and answers: [gi0rgi0gaming.com](https://gi0rgi0gaming.com/gh/flash-mob).
+Ask on [Discord](https://discord.gg/ZjPdwwHEvv), open an [issue](https://github.com/Gi0rGi087/gi0rgi0-fivem/issues) and start the title with `[Flash Mob]`, or email gi0rgi087gaming@gmail.com.
 
 Dance battles, crowds in costume, your own songs and a Latin style: [Flash Mob Pro](https://gi0rgi0.tebex.store/package/7912597).
 

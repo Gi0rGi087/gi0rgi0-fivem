@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.2
+
+- **"Fancy" letters in the name of a street or a season** got a word past `Config.BadWords`: bold, circled or very wide letters, letters with strokes, or a sign that turns the row round. Now they are read like plain letters.
+
+To update: replace the folder and put your own `config.lua` and your pictures back, and `texts.lua` and `bridge.lua` if you have changed them. Your streets stay, and the objects are the same, so your players download nothing again.
+
 ## 1.0.1
 
 - **A player could see no banners until he joined again.** While he joins a server with many scripts, FiveM throws away what his game says when it is very much at once. Our script asked for the banners only once. Now it asks every ten seconds until it has them.

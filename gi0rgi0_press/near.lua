@@ -4,9 +4,11 @@
 local REACH = { lectern = 1.7, chair = 1.15, camera = 1.4 }        -- metres
 local AWAY = 2.2                                       -- metres for the target scripts, which look from the eyes
 local E = 38                                           -- INPUT_PICKUP
+local AGAIN = 5000                                     -- milliseconds: so often he asks whether he is staff, while he stands where somebody else speaks
 local TEXTS = { lectern = 'speak', chair = 'sit', camera = 'film', send = 'send' }                          -- send: a lectern where somebody else speaks
 local ICONS = { lectern = 'fas fa-microphone', chair = 'fas fa-chair', camera = 'fas fa-video', send = 'fas fa-microphone-slash' }
 
+local knows                                            -- when he last asked whether he is staff
 local standing, asked = nil, 0                         -- the place whose hint is on the screen: { stand =, n =, what = }; when he last asked for one
 
 -- Down or handcuffed: on QBCore and Qbox that is an animation, and for the game he is alive and free. They tell his game about every change, QBCore
@@ -42,6 +44,10 @@ end
 local function can(stand, n)
     local kind = Plan.lines[stand.size][n].kind
     if not stand.used[n] then return kind end
+    if kind == 'lectern' and stand.used[n] ~= Press.id() and not (knows and GetGameTimer() - knows < AGAIN) then
+        knows = GetGameTimer()
+        TriggerServerEvent('gi0rgi0_press:rights')
+    end
     return kind == 'lectern' and (Press.staff or Press.own == stand.id) and stand.used[n] ~= Press.id() and 'send' or nil
 end
 

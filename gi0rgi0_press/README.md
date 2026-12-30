@@ -25,10 +25,10 @@ The people in the pictures are not part of it. Your players bring them.
 
 It speaks the language of your txAdmin: English, French, German, Spanish, Portuguese, Italian, Dutch, Polish and Turkish.
 
-Version 1.0.1. Tested in the game on Qbox, QBCore and ESX with version 1.0.0 (GTA V Legacy, FXServer 38435): who may use it and the look of each job, the large one with the command, the lectern with the name and the job of whoever speaks, handcuffed at the lectern, the television camera, looking for a second place and leaving it again, and `/press off`. On Qbox, with ox_target and pma-voice, also the small one, in front of the city hall and in the lobby of a police station, the chairs, the panel, four looks by day, in the evening and at night, a restart of the script while somebody stands at the lectern, and more than a kilometre away and back. Putting it up, the lectern and the camera with its panel were also used by hand, with real keys and clicks. More than 900 automatic tests check the rest and the four repairs of 1.0.1: the rules of the server on Qbox, QBCore and ESX, several players who do anything at any moment, who hears whom, and the page in a browser at six screen sizes. Made for GTA V Legacy. If you find an issue with loads of players at the same time, tell us and we'll adjust it.
+Version 1.0.2. Tested in the game on Qbox, QBCore and ESX with version 1.0.0 (GTA V Legacy, FXServer 38435): who may use it and the look of each job, the large one with the command, the lectern with the name and the job of whoever speaks, handcuffed at the lectern, the television camera, looking for a second place and leaving it again, and `/press off`. On Qbox, with ox_target and pma-voice, also the small one, in front of the city hall and in the lobby of a police station, the chairs, the panel, four looks by day, in the evening and at night, a restart of the script while somebody stands at the lectern, and more than a kilometre away and back. Putting it up, the lectern and the camera with its panel were also used by hand, with real keys and clicks. More than 900 automatic tests check the rest and the repairs since then: the rules of the server on Qbox, QBCore and ESX, several players who do anything at any moment, who hears whom, and the page in a browser at six screen sizes. Made for GTA V Legacy. If you find an issue with loads of players at the same time, tell us and we'll adjust it.
 
 ## Install
-1. Download `gi0rgi0_press-1.0.1.zip` from the [Releases](https://github.com/Gi0rGi087/gi0rgi0-fivem/releases) page and put the `gi0rgi0_press` folder in your server's `resources` folder. Keep the name of the folder.
+1. Download `gi0rgi0_press-1.0.2.zip` from the [Releases](https://github.com/Gi0rGi087/gi0rgi0-fivem/releases) page and put the `gi0rgi0_press` folder in your server's `resources` folder. Keep the name of the folder.
 2. Add `ensure gi0rgi0_press` to `server.cfg`, after your framework and pma-voice.
 3. Restart the server. It needs OneSync. With txAdmin that is on, unless you have switched it off.
 
@@ -42,7 +42,7 @@ Then type `/press` in the game.
 | beside one, up to 10 metres | `/press off` takes it away: yours, or that of a colleague with the same job |
 | while you look for the place | look where it should stand, turn it with the mouse wheel, G changes the size, Enter puts it up, Backspace leaves it. Red lines on the ground: something is in the way there |
 | at the lectern | E, and it is yours: hold the key for your voice as always. E again, and you leave. If somebody else speaks at your press conference, E sends him away |
-| at a chair | E sits down, E gets up |
+| at a chair | E sits down, E gets up. If there is a wall between him and the chair, the lectern or the camera, he stays where he is and reads "Something is in the way" |
 | at a television camera | E looks through it. The mouse turns, the wheel zooms, G opens a small panel for your own name and line, E leaves |
 
 With ox_target or qb-target the three places are in its list instead. Whoever is dead, handcuffed or in a vehicle can do none of this, and if it happens to him at his place, he leaves it.
@@ -135,7 +135,7 @@ In the game of a player: `exports.gi0rgi0_press:AtLectern()` says whether he sta
 - Rockstar's rules for FiveM forbid advertising for real companies in the game. That is true for a press wall as well.
 
 ## Support
-Ask on [Discord](https://discord.gg/ZjPdwwHEvv), open an [issue](https://github.com/Gi0rGi087/gi0rgi0-fivem/issues) and start the title with `[Press]`, or email gi0rgi087gaming@gmail.com. All about it on our website, with questions and answers: [gi0rgi0gaming.com](https://gi0rgi0gaming.com/gh/press-conference).
+Ask on [Discord](https://discord.gg/ZjPdwwHEvv), open an [issue](https://github.com/Gi0rGi087/gi0rgi0-fivem/issues) and start the title with `[Press]`, or email gi0rgi087gaming@gmail.com.
 
 ## More from Gi0rGi0
 | Pro edition | What it does | Store, tax included |

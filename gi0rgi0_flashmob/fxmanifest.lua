@@ -4,7 +4,8 @@ game 'gta5'
 name 'gi0rgi0_flashmob'
 author 'Gi0rGi0'
 description 'Flash mob: one command, and the whole street dances in step with you'
-version '1.0.0'
+version '1.0.1'
+url 'https://gi0rgi0gaming.com/scripts/flash-mob'
 
 -- The server looks where a player stands, and that needs OneSync (on by default).
 dependency '/onesync'

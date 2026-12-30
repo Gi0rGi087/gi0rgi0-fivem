@@ -153,6 +153,12 @@ local function dance(me)
     if movie then SetScaleformMovieAsNoLongerNeeded(movie) end
 end
 
+-- Nobody dances with a weapon in his hand. ox_inventory puts one that it has given out back into it every 200 milliseconds, unless it hears of this.
+function Dance.unarm(ped)
+    if GetResourceState('ox_inventory') == 'started' then TriggerEvent('ox_inventory:disarm', true) end
+    SetCurrentPedWeapon(ped, joaat('WEAPON_UNARMED'), true)
+end
+
 -- The server says that he dances: with his own flash mob, or because he has pressed E.
 function Dance.begin(mob)
     local ped = PlayerPedId()
@@ -161,7 +167,7 @@ function Dance.begin(mob)
     if Flash.unable(ped) then return TriggerServerEvent('gi0rgi0_flashmob:leave') end          -- something has happened to him in the meantime
     local me = { mob = mob, leads = mob.player == Flash.id() and not mob.rules, body = { ped = ped, woman = not IsPedMale(ped) } }
     mine = me
-    SetCurrentPedWeapon(ped, joaat('WEAPON_UNARMED'), true)
+    Dance.unarm(ped)
     CreateThread(function() dance(me) end)
 end
 

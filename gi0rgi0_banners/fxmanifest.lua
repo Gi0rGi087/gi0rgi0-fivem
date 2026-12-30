@@ -4,7 +4,8 @@ game 'gta5'
 name 'gi0rgi0_banners'
 author 'Gi0rGi0'
 description 'Street Banners: your own pictures on the lamp posts of a street, and they change with the season'
-version '1.0.1'
+version '1.0.2'
+url 'https://gi0rgi0gaming.com/scripts/street-banners'
 
 -- The server looks where a player stands, and that needs OneSync (on by default).
 dependency '/onesync'

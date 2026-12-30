@@ -43,8 +43,8 @@ Config.Distance = 350
 Config.Posts = {}
 
 -- Words that may not stand in a name that somebody gives, for example in that of a season. Capitals, spaces, dots and accents make no difference, nor do
--- numbers and marks in the place of a letter: 'fuck' also finds "F.U C K", "FUCK1NG" and "F*CK". A word is found inside longer ones too. If that hits
--- harmless names, write it with a space before and after: ' ass ' forbids ASS, but not PASS and GRASS. All these are only examples: add what your server
+-- numbers, marks and "fancy" letters in the place of a letter: 'fuck' also finds "F.U C K", "FUCK1NG" and "F*CK". A word is found inside longer ones too. If
+-- that hits harmless names, write it with a space before and after: ' ass ' forbids ASS, but not PASS and GRASS. All these are only examples: add what your server
 -- does not want to read, in its language.
 Config.BadWords = {
     'fuck', 'fucking', 'fucker', 'motherfucker', 'shit', 'shitty', 'bitch', 'bitches', 'asshole', ' ass ', 'porn', 'hitler',

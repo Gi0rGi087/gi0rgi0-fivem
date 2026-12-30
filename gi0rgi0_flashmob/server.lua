@@ -356,6 +356,7 @@ listen('move', function(player, id, move)
     local bar = Plan.next(mob, GetGameTimer() + SOON)
     if bar >= mob.last then return end
     local before = mob.moves[#mob.moves]
+    if before and before[1] >= bar and before[2] == move then return end                       -- everybody knows
     if before and before[1] >= bar then mob.moves[#mob.moves] = { bar, move } else mob.moves[#mob.moves + 1] = { bar, move } end
     while #mob.moves > 3 do table.remove(mob.moves, 1) end
     say(-1, 'moves', id, mob.moves)

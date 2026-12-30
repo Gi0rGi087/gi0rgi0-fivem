@@ -80,7 +80,7 @@ local function again(player, what, wait)
 end
 
 -- Without colours and line breaks: a name must not be able to write lines of its own into the console.
-function Banners.clean(text) return (text:gsub('[%c%^~<>]', '')) end
+function Banners.clean(text) return (Words.shown(text):gsub('[%c%^~<>]', '')) end
 
 -- Who has done it, for the console: a player, the console itself or another script.
 function Banners.who(player)

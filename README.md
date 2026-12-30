@@ -13,7 +13,7 @@ Do you use one of them? Press **Star** at the top of this page: that is how othe
 <b><a href="gi0rgi0_flashmob">Flash Mob</a></b><br>
 One command, and the people of the street dance with you, all of them on the beat.<br>
 <sub>Qbox, QBCore, ESX or none</sub><br>
-<b><a href="https://github.com/Gi0rGi087/gi0rgi0-fivem/releases/download/flashmob-v1.0.0/gi0rgi0_flashmob-1.0.0.zip">Download 1.0.0</a></b> | <a href="https://gi0rgi0gaming.com/gh/flash-mob">Website</a> | <a href="https://youtu.be/abcXrlRKihM">Film</a>
+<b><a href="https://github.com/Gi0rGi087/gi0rgi0-fivem/releases/download/flashmob-v1.0.1/gi0rgi0_flashmob-1.0.1.zip">Download 1.0.1</a></b> | <a href="https://gi0rgi0gaming.com/gh/flash-mob">Website</a> | <a href="https://youtu.be/abcXrlRKihM">Film</a>
 </td>
 <td width="50%" valign="top">
 <a href="gi0rgi0_shutter"><img src="media/covers/shutter.jpg" alt="Roller Shutter: a man pulls a steel shutter down, outside a police officer runs towards it"></a><br>
@@ -45,7 +45,7 @@ An LED sign for the road with your own text, for police and road works.<br>
 <b><a href="gi0rgi0_press">Press Conference</a></b><br>
 One command, and a press conference stands there: your logo, chairs, cameras, and a lectern where your voice carries further.<br>
 <sub>Qbox, QBCore, ESX or none</sub><br>
-<b><a href="https://github.com/Gi0rGi087/gi0rgi0-fivem/releases/download/press-v1.0.1/gi0rgi0_press-1.0.1.zip">Download 1.0.1</a></b> | <a href="https://gi0rgi0gaming.com/gh/press-conference">Website</a> | <a href="https://youtu.be/toafcufsm7I">Film</a>
+<b><a href="https://github.com/Gi0rGi087/gi0rgi0-fivem/releases/download/press-v1.0.2/gi0rgi0_press-1.0.2.zip">Download 1.0.2</a></b> | <a href="https://gi0rgi0gaming.com/gh/press-conference">Website</a> | <a href="https://youtu.be/toafcufsm7I">Film</a>
 </td>
 <td width="50%" valign="top">
 <a href="gi0rgi0_carmeet"><img src="media/covers/carmeet.jpg" alt="Car Meet: a red car on a turntable in front of an LED wall"></a><br>
@@ -68,7 +68,7 @@ A starter pack for new players, once, and any kit by a staff command.<br>
 <b><a href="gi0rgi0_banners">Street Banners</a></b><br>
 Your own pictures on the lamp posts of a street, and five seasons that come by themselves.<br>
 <sub>Qbox, QBCore, ESX or none</sub><br>
-<b><a href="https://github.com/Gi0rGi087/gi0rgi0-fivem/releases/download/banners-v1.0.1/gi0rgi0_banners-1.0.1.zip">Download 1.0.1</a></b> | <a href="https://gi0rgi0gaming.com/gh/street-banners">Website</a> | <a href="https://youtu.be/GOpoF6AF8q8">Film</a>
+<b><a href="https://github.com/Gi0rGi087/gi0rgi0-fivem/releases/download/banners-v1.0.2/gi0rgi0_banners-1.0.2.zip">Download 1.0.2</a></b> | <a href="https://gi0rgi0gaming.com/gh/street-banners">Website</a> | <a href="https://youtu.be/GOpoF6AF8q8">Film</a>
 </td>
 </tr>
 <tr>

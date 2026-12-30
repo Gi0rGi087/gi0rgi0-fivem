@@ -4,7 +4,8 @@ game 'gta5'
 name 'gi0rgi0_press'
 author 'Gi0rGi0'
 description 'Press conference: one command, a whole room with your logo, and a lectern where your voice carries'
-version '1.0.1'
+version '1.0.2'
+url 'https://gi0rgi0gaming.com/scripts/press-conference'
 
 -- The server looks where a player stands, and that needs OneSync (on by default).
 dependency '/onesync'

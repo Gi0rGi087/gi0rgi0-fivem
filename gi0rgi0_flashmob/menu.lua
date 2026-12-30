@@ -38,6 +38,19 @@ local function shut()
 end
 function Menu.stop() shut() end
 
+-- Whoever is hit or handcuffed while he looks for a song has other worries. before = why he could not dance when it opened: that he reads in the menu.
+local function guard()
+    local before = Flash.unable(PlayerPedId())
+    CreateThread(function()
+        while open do
+            local why = Flash.unable(PlayerPedId())
+            if why == 'not_now' and before ~= why then return shut() end
+            before = why
+            Wait(250)
+        end
+    end)
+end
+
 -- He wants this one. Returns nothing when it has begun, otherwise why not.
 local function start(n)
     local ped = PlayerPedId()
@@ -72,6 +85,7 @@ end
 RegisterNetEvent('gi0rgi0_flashmob:menu', function(why, value)
     if IsPauseMenuActive() or open or asks then return end
     show(why and Flash.text(why, value) or nil)
+    guard()
 end)
 
 -- /flashmob house: without the menu

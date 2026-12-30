@@ -32,10 +32,16 @@ end
 
 local function licence(player) return GetPlayerIdentifierByType(player, 'license') or 'player:' .. player end
 
+local GONE = {}                                        -- signs that turn a row round, so that it reads backwards, or take room and show nothing
+for _, row in ipairs({ { 0xAD, 0xAD }, { 0x61C, 0x61C }, { 0x200B, 0x200B }, { 0x200E, 0x200F }, { 0x2028, 0x202E }, { 0x2060, 0x206F }, { 0xFEFF, 0xFEFF } }) do
+    for code = row[1], row[2] do GONE[utf8.char(code)] = true end
+end
+
 -- Without colours, line breaks and signs of the game, and not longer than this: a name must not be able to write lines of its own anywhere.
 local function clean(text, most)
     text = type(text) == 'string' and text:gsub('%^%d', ''):gsub('[%c%^~]', '') or ''
     if not utf8.len(text) then return (text:gsub('[^\32-\126]', ''):sub(1, most)) end
+    text = text:gsub(utf8.charpattern, function(sign) return GONE[sign] and '' or nil end)
     local cut = utf8.offset(text, most + 1)
     return cut and text:sub(1, cut - 1) or text
 end
@@ -209,6 +215,9 @@ listen('hello', function(player)
     for n, stand in ipairs(all()) do list[n] = forPlayers(stand) end
     say(player, 'list', language(), list, mine and mine.id or false, rights(player) == 'staff')
 end)
+
+-- He stands at a lectern where somebody else speaks: is he staff? His game asks again and again, because an owner gives and takes rights while people play.
+listen('rights', function(player) if not again(player, 'rights', 2000) then say(player, 'staff', rights(player) == 'staff') end end)
 
 -- On ESX an admin has his rights only with his character, and that comes long after "hello", or with /setgroup while he plays. ESX tells of the second before
 -- the rights have changed, so we look when it is through with it.
