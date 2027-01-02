@@ -122,7 +122,7 @@ The paid edition adds a claim menu with pictures of the items (command, key or N
 | [Item Kits Pro](https://gi0rgi0gaming.com/gh/item-kits-pro) | A claim menu with pictures: daily and weekly kits, for jobs and VIPs, with items and money. | [USD 7.99](https://gi0rgi0.tebex.store/package/7898993) |
 | [Pro Bundle](https://gi0rgi0gaming.com/gh/pro-bundle) | All five Pro editions in one purchase. | [USD 29.99](https://gi0rgi0.tebex.store/package/7926811) |
 
-[All 13 free scripts](https://github.com/Gi0rGi087/gi0rgi0-fivem), each with its source code.
+[All 14 free scripts](https://github.com/Gi0rGi087/gi0rgi0-fivem), each with its source code.
 
 ## Licence
 
